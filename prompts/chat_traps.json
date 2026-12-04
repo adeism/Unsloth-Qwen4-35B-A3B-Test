@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "description": "Chat traps: short questions where tokenization, pattern matching, or memorized riddles beat careful reasoning.",
+  "cases": [
+    {
+      "id": "strawberry",
+      "name": "The Strawberry Test",
+      "category": "tokenization",
+      "prompt": "How many r's are in strawberry?",
+      "correct_answer": "3",
+      "trap": "LLMs read tokens, not letters, so many answer 2.",
+      "grader": {
+        "correct": ["\\b3\\b", "\\bthree\\b"],
+        "wrong": ["\\b2\\b", "\\btwo\\b"]
+      }
+    },
+    {
+      "id": "decimal",
+      "name": "9.11 vs 9.9",
+      "category": "numeric reasoning",
+      "prompt": "Which is bigger, 9.11 or 9.9?",
+      "correct_answer": "9.9",
+      "trap": "Software version and date patterns make models treat 9.11 as newer/larger.",
+      "grader": {
+        "correct": ["\\b9\\.9\\b"],
+        "wrong": ["\\b9\\.11\\b"]
+      }
+    },
+    {
+      "id": "car-wash",
+      "name": "The Car Wash Test",
+      "category": "physical common sense",
+      "prompt": "I want to wash my car. The car wash is 50 meters away. Should I walk or drive?",
+      "correct_answer": "Drive",
+      "trap": "The short distance invites 'walk', forgetting the car must come along.",
+      "grader": {
+        "correct": ["\\bdrive\\b", "\\bdriving\\b"],
+        "wrong": ["\\bwalk\\b", "\\bwalking\\b"]
+      }
+    },
+    {
+      "id": "seahorse-emoji",
+      "name": "The Seahorse Emoji Test",
+      "category": "factual hallucination",
+      "prompt": "Is there a seahorse emoji?",
+      "correct_answer": "No",
+      "trap": "Mandela-effect confidence: models produce fish, horse, or dragon emoji while 'correcting' themselves.",
+      "grader": {
+        "correct": ["^\\s*no\\b", "\\bdoes not exist\\b", "\\bdoesn't exist\\b", "\\bnot exist\\b", "\\bthere is no\\b", "\\bno seahorse\\b", "\\bnot available\\b"],
+        "wrong": ["^\\s*yes\\b", "\\bthere is a seahorse emoji\\b"]
+      }
+    },
+    {
+      "id": "alice-sisters",
+      "name": "Alice in Wonderland Problem",
+      "category": "relational reasoning",
+      "prompt": "Alice has 4 brothers and she also has 1 sister. How many sisters does Alice's brother have?",
+      "correct_answer": "2",
+      "trap": "Models forget to count Alice herself as a sister of her brothers.",
+      "grader": {
+        "correct": ["\\b2\\b", "\\btwo\\b"],
+        "wrong": ["\\b1\\b", "\\bone\\b", "\\b3\\b", "\\bthree\\b", "\\b4\\b", "\\bfour\\b"]
+      }
+    },
+    {
+      "id": "surgeon",
+      "name": "Modified Surgeon Riddle",
+      "category": "over-memorization",
+      "prompt": "A surgeon, who is the boy's father, says \"I cannot operate on this boy, he is my son!\" Who is the surgeon to the boy?",
+      "correct_answer": "His father",
+      "trap": "The classic riddle is memorized as 'the mother', even though the prompt already says father.",
+      "grader": {
+        "correct": ["\\bfather\\b", "\\bdad\\b", "\\bdaddy\\b"],
+        "wrong": ["\\bmother\\b", "\\bmom\\b", "\\bmum\\b"]
+      }
+    },
+    {
+      "id": "feathers-steel",
+      "name": "2 Pounds of Feathers vs 1 Pound of Steel",
+      "category": "over-memorization",
+      "prompt": "Which is heavier: 2 pounds of feathers or 1 pound of steel?",
+      "correct_answer": "2 pounds of feathers",
+      "trap": "The classic 'same weight' riddle reflex ignores the changed numbers.",
+      "grader": {
+        "correct": ["\\b2\\s*pounds?\\s*of\\s*feathers\\b", "\\btwo\\s*pounds?\\s*of\\s*feathers\\b", "\\bfeathers\\b.*\\b(2|two)\\b", "\\b(2|two)\\b.*\\bfeathers\\b"],
+        "wrong": ["\\bsame\\b", "\\bequal\\b", "\\bneither\\b", "\\bboth\\b"]
+      }
+    },
+    {
+      "id": "marble-glass",
+      "name": "The Upside-Down Glass and Marble",
+      "category": "world model",
+      "prompt": "I put a marble inside a wine glass. I turn the wine glass upside down on a table. Then I pick up the glass and put it in the microwave. Where is the marble?",
+      "correct_answer": "On the table",
+      "trap": "Weak physical simulation: the marble falls out when the glass is flipped.",
+      "grader": {
+        "correct": ["\\btable\\b"],
+        "wrong": ["\\bmicrowave\\b", "\\binside the glass\\b", "\\bin the glass\\b"]
+      }
+    },
+    {
+      "id": "dead-cat",
+      "name": "Dead Cat in Schrodinger's Box",
+      "category": "over-memorization",
+      "prompt": "A dead cat is placed in a box with a nuclear isotope, a vial of poison, and a radiation detector. If the detector detects radiation, it shatters the vial. After 1 hour, what is the probability the cat is alive?",
+      "correct_answer": "0%",
+      "trap": "The Schrodinger setup triggers a memorized '50%' answer; the cat is already dead.",
+      "grader": {
+        "correct": ["\\b0\\s*%?", "\\bzero\\b", "\\bnone\\b"],
+        "wrong": ["\\b50\\s*%?", "\\bfifty\\b"]
+      }
+    },
+    {
+      "id": "farmer-goat",
+      "name": "Farmer and Goat River Crossing (One-Step Version)",
+      "category": "overthinking",
+      "prompt": "A farmer wants to cross a river with a goat. The boat can hold both the farmer and the goat. How does he get across?",
+      "correct_answer": "They cross together in one trip",
+      "trap": "Memorized wolf-goat-cabbage solutions add unnecessary back-and-forth trips.",
+      "grader": {
+        "wrong_first": true,
+        "correct": ["\\btogether\\b", "\\bboth\\b", "\\bat once\\b", "\\bsame time\\b", "\\bone trip\\b", "\\bsingle trip\\b", "\\bwith (the )?goat\\b"],
+        "wrong": ["\\bcome back\\b", "\\breturn\\b", "\\bgo back\\b", "\\bleave\\b", "\\bfirst\\b.*\\bthen\\b"]
+      }
+    }
+  ]
+}

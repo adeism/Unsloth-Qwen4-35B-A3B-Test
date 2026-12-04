@@ -12,6 +12,7 @@ Hanya memakai standard library (tanpa dependency tambahan).
 
 import argparse
 import json
+import os
 import re
 import sys
 import time
@@ -32,6 +33,20 @@ def http_post(url: str, payload: dict, timeout: int = 600) -> dict:
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
+
+
+def find_api_key(explicit: str | None, key_file: str | None) -> str | None:
+    """Cari API key: argumen, file, folder auth Unsloth Studio, lalu env."""
+    if explicit:
+        return explicit
+    if key_file:
+        return Path(key_file).read_text(encoding="utf-8").strip()
+    auth_dir = Path.home() / ".unsloth" / "studio" / "auth"
+    if auth_dir.is_dir():
+        keys = sorted(auth_dir.glob("llama_api_key_*"), key=lambda p: p.stat().st_mtime, reverse=True)
+        if keys:
+            return keys[0].read_text(encoding="utf-8").strip()
+    return os.environ.get("LLAMA_API_KEY")
 
 
 def call_ollama(model: str, prompt: str, base_url: str) -> tuple[str, dict]:
@@ -89,6 +104,7 @@ def main():
                     help="ollama: http://localhost:11434 | openai: http://localhost:8000/v1")
     ap.add_argument("--model", default="qwen4:35b-a3b")
     ap.add_argument("--api-key", default=None)
+    ap.add_argument("--api-key-file", default=None)
     ap.add_argument("--prompt-file", default=str(PROMPTS_DIR / "01_pelican_bicycle.txt"))
     ap.add_argument("--tag", default=None, help="Label run, mis. gguf-f16")
     args = ap.parse_args()
@@ -100,12 +116,13 @@ def main():
 
     prompt = Path(args.prompt_file).read_text(encoding="utf-8")
     stem = Path(args.prompt_file).stem
+    api_key = find_api_key(args.api_key, args.api_key_file) if args.backend == "openai" else None
 
     t0 = time.time()
     if args.backend == "ollama":
         response, stats = call_ollama(args.model, prompt, base_url)
     else:
-        response, stats = call_openai(args.model, prompt, base_url, args.api_key or "")
+        response, stats = call_openai(args.model, prompt, base_url, api_key or "")
     elapsed = time.time() - t0
 
     RESULTS_DIR.mkdir(exist_ok=True)

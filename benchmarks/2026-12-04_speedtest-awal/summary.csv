@@ -1,0 +1,5 @@
+scenario,prompt_tokens_median,completion_tokens_median,prefill_tps_median,prefill_tps_min,prefill_tps_max,decode_tps_median,decode_tps_min,decode_tps_max,wall_sec_median,ttft_proxy_ms_median,runs
+short,81,128,202.6,201.1,203.8,98.3,89.9,101.9,1.71,397.9,3
+medium,485,256,722.2,681.0,727.5,94.0,90.8,98.8,3.4,671.6,3
+long,1731,256,1403.0,1398.1,1678.9,92.5,83.4,92.9,4.02,1233.8,3
+xlong,6708,128,2221.4,2157.5,2424.1,100.2,90.5,104.7,4.28,3019.7,3
