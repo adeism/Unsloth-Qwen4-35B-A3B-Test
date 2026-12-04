@@ -3,13 +3,14 @@
 Run: **2026-12-04 16:17 SE Asia Standard Time**  
 Backend: Unsloth Studio Desktop (llama.cpp)  
 Model: `unsloth/Qwen4-35B-A3B-GGUF` (Q4_K - Medium)  
-Max output: 12288 token · temperature 0 · one sample per prompt/mode
+Max output: 12288 token · temperature 0 · off: 6 prompts · xhigh: bicycle only
 
 ## Summary
 
 | Mode | Valid SVG | Avg structural score | Total tokens | Median latency | Total time |
 |---|---:|---:|---:|---:|---:|
 | off | 5/6 | 83% | 29,176 | 32.69 s | 287.2 s |
+| xhigh (bicycle only) | 1/1 | 100% | 4,532 | 43.18 s | 43.2 s |
 
 ## Structural checks
 
@@ -44,10 +45,11 @@ Max output: 12288 token · temperature 0 · one sample per prompt/mode
 | Mode | Valid | Score | Tokens | Time | Finish | SVG size |
 |---|---:|---:|---:|---:|---|---:|
 | off | yes | 2/2 | 2441 | 23.34 s | stop | 5,176 |
+| xhigh | yes | 2/2 | 4532 | 43.18 s | stop | 3,982 |
 
-| Thinking off |
-|---|
-| ![bicycle off](previews/off/bicycle.png) |
+| Thinking off | xhigh |
+|---|---|
+| ![bicycle off](previews/off/bicycle.png) | ![bicycle xhigh](xhigh-bicycle/bicycle.png) |
 
 ### Xbox Controller
 
@@ -139,18 +141,8 @@ Max output: 12288 token · temperature 0 · one sample per prompt/mode
 Raw answers and extracted SVGs are in `raw/` and `svg/`.
 
 
-## Appendix: first xhigh sample (bicycle only)
+## xhigh note
 
-The xhigh run was stopped after this first prompt by request, so this is the only
-xhigh sample. The remaining xhigh prompts were not executed.
-
-| Mode | Valid | Score | Tokens | Time | Finish |
-|---|---|---:|---:|---:|---|
-| xhigh | yes | 2/2 | 4,532 | 43.18 s | stop |
-
-![bicycle xhigh](xhigh-bicycle/bicycle.png)
-
-Compared with the off sample (2,441 tokens, 23.34 s), xhigh used ~86% more
-tokens and took ~1.85x longer for the same 2/2 structural score. Both bicycles
-look plausible; the xhigh version has a cleaner silhouette but no drivetrain
-detail, while the off version includes chain, chainring, and spokes.
+One xhigh sample was completed: the bicycle. It is included in the Bicycle
+section above. The remaining xhigh prompts were not run, so the off set remains
+the main comparison.

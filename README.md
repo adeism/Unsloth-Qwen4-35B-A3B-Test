@@ -42,7 +42,8 @@ the exact commands to reproduce every number.
 ## What's new
 
 - **SVG generation:** 5/6 valid, chessboard in **222 tokens**, cyberpunk hit the
-  12,288-token cap with no closed SVG.
+  12,288-token cap with no closed SVG. One completed xhigh bicycle is included
+  side-by-side with the off version.
 - **Thinking off vs on:** 17/20 vs 20/20, with ~60% fewer tokens when thinking
   is off.
 - **Context scaling:** 12/12 needle recall at 4k–32k, 32k prefill in **9.9 s**.
@@ -307,9 +308,8 @@ Raw data: [`report.md`](benchmarks/2026-12-04_thinking-off-vs-on/report.md),
 
 ## SVG generation (thinking off)
 
-Six zero-shot/structured SVG prompts, run with thinking off. The xhigh run was
-stopped after its first prompt at your request, so the table includes the full
-off set plus one xhigh bicycle sample. Cap: 12,288 tokens.
+Six zero-shot/structured SVG prompts, run with thinking off. The xhigh side is
+represented by one completed example: the bicycle. Cap: 12,288 tokens.
 
 | Prompt | Mode | Valid | Checks | Tokens | Time | Note |
 |---|---|---|---:|---:|---:|---|
@@ -337,6 +337,19 @@ off set plus one xhigh bicycle sample. Cap: 12,288 tokens.
 
 Preview images are rendered with headless Chrome; animations show their first
 frame. Structural checks measure presence, not aesthetics.
+
+### The completed xhigh example: bicycle
+
+| Thinking off | xhigh |
+|---|---|
+| ![bicycle off](benchmarks/2026-12-04_svg-off/previews/off/bicycle.png) | ![bicycle xhigh](benchmarks/2026-12-04_svg-off/xhigh-bicycle/bicycle.png) |
+| 2,441 tokens · 23.3 s · 2/2 | 4,532 tokens · 43.2 s · 2/2 |
+
+The off version has more mechanical detail: chain, chainring, spokes, and a
+full drivetrain. The xhigh version is cleaner and more confident in silhouette,
+but it spent ~86% more tokens and ~1.85× the time for the same structural score.
+Raw files: [off SVG](benchmarks/2026-12-04_svg-off/svg/off/bicycle.svg) ·
+[xhigh SVG](benchmarks/2026-12-04_svg-off/xhigh-bicycle/bicycle.svg).
 
 Report: [`benchmarks/2026-12-04_svg-off/report.md`](benchmarks/2026-12-04_svg-off/report.md).
 
