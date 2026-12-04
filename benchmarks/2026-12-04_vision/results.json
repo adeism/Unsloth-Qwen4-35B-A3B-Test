@@ -1,0 +1,55 @@
+{
+  "tag": "2026-12-04_vision",
+  "rows": [
+    {
+      "id": "login-html",
+      "answer": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Sign in</title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        body {\n            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;\n            background-color: #e8ecf1;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            min-height: 100vh;\n        }\n\n        .card {\n            background: #ffffff;\n            border-radius: 16px;\n            padding: 40px;\n            width: 380px;\n            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);\n        }\n\n        .card h1 {\n            font-size: 26px;\n            font-weight: 700;\n            color: #1a2332;\n            margin-bottom: 28px;\n        }\n\n        .form-group {\n            margin-bottom: 16px;\n        }\n\n        .form-group input {\n            width: 100%;\n            padding: 14px 16px;\n            border: 1px solid #d1d5db;\n            border-radius: 8px;\n            font-size: 15px;\n            color: #333;\n            outline: none;\n            transition: border-color 0.2s;\n        }\n\n        .form-group input::placeholder {\n            color: #9ca3af;\n        }\n\n        .form-group input:focus {\n            border-color: #3b6ef5;\n        }\n\n        .btn {\n            width: 100%;\n            padding: 14px;\n            background-color: #3b6ef5;\n            color: #ffffff;\n            border: none;\n            border-radius: 8px;\n            font-size: 16px;\n            font-weight: 600;\n            cursor: pointer;\n            margin-top: 4px;\n            transition: background-color 0.2s;\n        }\n\n        .btn:hover {\n            background-color: #2b5ce5;\n        }\n    </style>\n</head>\n<body>\n    <div class=\"card\">\n        <h1>Sign in</h1>\n        <form>\n            <div class=\"form-group\">\n                <input type=\"email\" placeholder=\"Email\" />\n            </div>\n            <div class=\"form-group\">\n                <input type=\"password\" placeholder=\"Password\" />\n            </div>\n            <button type=\"submit\" class=\"btn\">Sign in</button>\n        </form>\n    </div>\n</body>\n</html>\n```",
+      "elapsed_sec": 10.13,
+      "checks": {
+        "<input": true,
+        "type=\"password\"": true,
+        "<button": true,
+        "placeholder": true
+      },
+      "passed": true
+    },
+    {
+      "id": "invoice-json",
+      "answer": "```json\n{\n  \"invoice\": \"INV-2048\",\n  \"date\": \"2026-12-04\",\n  \"customer\": \"PT Maju Jaya\",\n  \"total\": \"$1,250.00\"\n}\n```",
+      "elapsed_sec": 4.11,
+      "checks": {
+        "invoice": true,
+        "date": true,
+        "customer": true,
+        "total": true
+      },
+      "passed": true
+    },
+    {
+      "id": "chart-json",
+      "answer": "```json\n{\n    \"A\": 12,\n    \"B\": 27,\n    \"C\": 19,\n    \"D\": 34\n}\n```",
+      "elapsed_sec": 3.37,
+      "checks": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true
+      },
+      "passed": true
+    }
+  ],
+  "environment": {
+    "os": "Microsoft Windows 11 Pro Education (10.0.26200)",
+    "python": "3.11.11",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900K",
+    "ram_gib": 127.8,
+    "cpu_cores": 24,
+    "cpu_threads": 32,
+    "motherboard": "Micro-Star International Co., Ltd. MEG Z790 ACE (MS-7D86)",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "gpu_driver": "616.92",
+    "gpu_name": "NVIDIA GeForce RTX 4090",
+    "vram_mib": 24564.0,
+    "gpu_power_limit_w": 450.0
+  }
+}

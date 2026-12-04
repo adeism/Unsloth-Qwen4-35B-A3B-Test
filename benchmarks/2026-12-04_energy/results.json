@@ -1,0 +1,35 @@
+{
+  "tag": "2026-12-04_energy",
+  "tokens": 1024,
+  "wall_sec": 10.26,
+  "gpu": {
+    "gpu_util_pct_avg": 76.3,
+    "gpu_util_pct_max": 98.0,
+    "vram_used_mib_avg": 23742.0,
+    "vram_used_mib_max": 23742.0,
+    "temp_c_avg": 46.4,
+    "temp_c_max": 48.0,
+    "power_w_avg": 176.4,
+    "power_w_max": 208.4,
+    "clock_mhz_avg": 2491.6,
+    "clock_mhz_max": 2760.0
+  },
+  "energy_wh": 0.502755660399911,
+  "kwh_per_m": 0.4909723246092881,
+  "cost_idr_per_m": 736.4584869139321,
+  "rate_idr_per_kwh": 1500.0,
+  "environment": {
+    "os": "Microsoft Windows 11 Pro Education (10.0.26200)",
+    "python": "3.11.11",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900K",
+    "ram_gib": 127.8,
+    "cpu_cores": 24,
+    "cpu_threads": 32,
+    "motherboard": "Micro-Star International Co., Ltd. MEG Z790 ACE (MS-7D86)",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "gpu_driver": "616.92",
+    "gpu_name": "NVIDIA GeForce RTX 4090",
+    "vram_mib": 24564.0,
+    "gpu_power_limit_w": 450.0
+  }
+}

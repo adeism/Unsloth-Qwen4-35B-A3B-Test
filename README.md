@@ -39,6 +39,7 @@ the exact commands to reproduce every number.
 - **[Thinking off vs on](#thinking-off-vs-on)** — what 60% fewer tokens actually costs.
 - **[SVG gallery](#svg-generation-thinking-off-vs-xhigh)** — bicycle, Xbox pad, orrery, Mac, chessboard, cyberpunk.
 - **[Landscape batch](#landscape-svg-batch-thinking-off-vs-xhigh)** — mountain, torii, Golden Gate, lighthouse, lo-fi city, Monument Valley.
+- **[Ops suite](#additional-benchmarks)** — concurrency, vision, prefix cache, long output, Indonesian, tool/JSON, energy.
 
 ## What's new
 
@@ -46,6 +47,8 @@ the exact commands to reproduce every number.
   xhigh failures (Xbox, orrery, cyberpunk), but at 13k?18.7k tokens each.
 - **Landscape SVG batch:** off 6/6, xhigh 6/6 after completion retries. Every
   prompt now has a valid SVG in both modes.
+- **Ops suite:** concurrency 199 tok/s @4, vision 3/3, prefix cache 16.7×,
+  tool/JSON 20/20, energy Rp 736 per 1M tokens (GPU only).
 - **Thinking off vs on:** 17/20 vs 20/20, with ~60% fewer tokens when thinking
   is off.
 - **Context scaling:** 12/12 needle recall at 4k–32k, 32k prefill in **9.9 s**.
@@ -71,6 +74,14 @@ the exact commands to reproduce every number.
 | Thinking off | 17/20 · ~60% fewer tokens |
 | SVG generation | off 5/6 ? xhigh 3/6 @12k ? xhigh 3/3 @24k |
 | Landscape SVG | off 6/6 ? xhigh 6/6 (completion retries) |
+| Concurrency | **199 tok/s @4** ? p95 2.62 s |
+| Vision | **3/3** ? screenshot?HTML, invoice JSON, chart JSON |
+| Prefix cache | **16.7?** warm prefill (927 ms ? 55 ms) |
+| Long output | 6,400 tok ? 109 tok/s ? no 8-gram loops |
+| Indonesian | 11/12 heuristic ? code-switch 1/2 |
+| Tool / JSON | **20/20** each ? 0.27 s / 0.29 s |
+| Energy | **Rp 736 / 1M tok** ? GPU board only |
+| Strict SVG | landscape **6/6** in both modes |
 
 Detailed artifacts:
 
@@ -80,6 +91,14 @@ Detailed artifacts:
 - [Thinking off vs on report](benchmarks/2026-12-04_thinking-off-vs-on/report.md)
 - [SVG generation report](benchmarks/2026-12-04_svg-off-vs-xhigh/report.md)
 - [Landscape SVG batch](benchmarks/2026-12-04_svg-landscape-off-vs-xhigh/report.md)
+- [Strict vs normal SVG](benchmarks/2026-12-04_svg-strict-vs-normal/report.md)
+- [Concurrency](benchmarks/2026-12-04_concurrency/report.md)
+- [Vision](benchmarks/2026-12-04_vision/report.md)
+- [Prefix cache](benchmarks/2026-12-04_prefix-cache/report.md)
+- [Long output](benchmarks/2026-12-04_long-output/report.md)
+- [Indonesian](benchmarks/2026-12-04_indonesian/report.md)
+- [Tool / JSON](benchmarks/2026-12-04_tool-json/report.md)
+- [Energy](benchmarks/2026-12-04_energy/report.md)
 - [Chat traps report](benchmarks/2026-12-04_chat-traps-20/report.md)
 - [Machine spec (JSON)](benchmarks/specs.json)
 
@@ -415,6 +434,66 @@ Every prompt now has a valid SVG in both modes.
 
 Report: [`benchmarks/2026-12-04_svg-landscape-off-vs-xhigh/report.md`](benchmarks/2026-12-04_svg-landscape-off-vs-xhigh/report.md).
 
+## Additional benchmarks
+
+### Concurrency: 1 / 2 / 4 requests
+
+| Concurrency | Aggregate tok/s | Median latency | p95 latency |
+|---:|---:|---:|---:|
+| 1 | 79.6 | 1.47 s | 1.74 s |
+| 2 | 127.1 | 2.00 s | 2.04 s |
+| 4 | **199.3** | 2.54 s | 2.62 s |
+
+Four concurrent requests give **2.5? the throughput** of one, with a 73% higher median latency. The 4 slots are real.
+
+### Vision: 3/3
+
+| Case | Result | Time |
+|---|---|---:|
+| Screenshot ? HTML | PASS ? input, password, button, placeholder | 10.1 s |
+| Invoice ? JSON | PASS ? invoice, date, customer, total | 4.1 s |
+| Chart ? JSON | PASS ? A=12, B=27, C=19, D=34 | 3.4 s |
+
+### Prefix cache
+
+| Run | Prompt tok | Cached tok | Prefill |
+|---|---:|---:|---:|
+| cold | 1,163 | 0 | 927.5 ms |
+| warm | 4 | 1,159 | 55.4 ms |
+
+**16.7? faster warm prefill** on an identical follow-up prompt.
+
+### Long output stability
+
+| Target | Tokens | Decode tok/s | 8-gram repeat |
+|---:|---:|---:|---:|
+| 2,048 | 2,304 | 109.0 | 0.0 |
+| 4,096 | 4,352 | 110.2 | 0.0 |
+| 6,144 | 6,400 | 108.8 | 0.0004 |
+
+No meaningful looping up to 6.4k tokens. All runs hit the output cap by design.
+
+### Indonesian language
+
+**11/12 heuristic points.** Formal, informal, slang, local knowledge, and 3-point format all passed. Code-switching scored 1/2 because it used fewer English technical terms than the rubric expected; full answers are in the report.
+
+### Tool calling and JSON
+
+- Tool call: **20/20** ? median 0.27 s
+- JSON schema: **20/20** ? median 0.29 s
+
+### Energy and cost
+
+- Avg GPU power: **176.4 W** ? peak 208.4 W
+- Energy: **0.491 kWh per 1M tokens**
+- Cost: **Rp 736 per 1M tokens** at Rp 1,500/kWh
+
+GPU board power only; PSU efficiency, CPU, RAM, and display are excluded.
+
+### Strict prompt vs normal SVG
+
+The strict prompt (complete SVG, under 2,500 tokens, close every tag) fixed both remaining landscape failures. See [`benchmarks/2026-12-04_svg-strict-vs-normal/report.md`](benchmarks/2026-12-04_svg-strict-vs-normal/report.md).
+
 ## Reproduce the benchmarks
 
 All Python runners use only the standard library and auto-discover the newest
@@ -454,6 +533,15 @@ python scripts/benchmark_svg_generation.py --modes xhigh `
   --only mountain-3layer,torii-sunset,golden-gate-fog,lighthouse-cliff,lofi-city-night,monument-valley `
   --max-tokens 32768 --tag my-landscape-xhigh
 
+# Ops suite
+python scripts/benchmark_concurrency.py --tag my-concurrency
+python scripts/benchmark_vision.py --tag my-vision
+python scripts/benchmark_prefix_cache.py --tag my-prefix
+python scripts/benchmark_long_output.py --tag my-long
+python scripts/benchmark_indonesian.py --tag my-id
+python scripts/benchmark_tool_json.py --tag my-tools
+python scripts/benchmark_energy.py --tag my-energy
+
 # Machine spec snapshot
 powershell -NoProfile -ExecutionPolicy Bypass `
   -File scripts/collect_specs.ps1 -OutFile benchmarks/specs.json
@@ -470,6 +558,13 @@ scripts/
   benchmark_reasoning_effort.py # low/high/xhigh trade-off
   benchmark_thinking_mode.py  # thinking off vs on
   benchmark_svg_generation.py # SVG generation, off vs xhigh
+  benchmark_concurrency.py    # 1/2/4 concurrent requests
+  benchmark_vision.py         # screenshot/OCR/chart vision
+  benchmark_prefix_cache.py   # cold vs warm prefill
+  benchmark_long_output.py    # 2k/4k/6k stability
+  benchmark_indonesian.py     # Indonesian register/slang
+  benchmark_tool_json.py      # tool calls + JSON schema
+  benchmark_energy.py         # GPU energy and cost
   run_chat_traps.py           # chat-trap subtest runner
   collect_specs.ps1           # hardware/software spec collector
 docs/
@@ -484,6 +579,14 @@ benchmarks/
   2026-12-04_thinking-off-vs-on/ # report.md, results.json, summary.csv
   2026-12-04_svg-off-vs-xhigh/ # report.md, svg/, previews/, results.json
   2026-12-04_svg-landscape-off-vs-xhigh/ # landscape batch, off vs xhigh
+  2026-12-04_svg-strict-vs-normal/ # strict prompt completion report
+  2026-12-04_concurrency/      # 1/2/4 request throughput
+  2026-12-04_vision/           # screenshot/OCR/chart
+  2026-12-04_prefix-cache/     # cold vs warm
+  2026-12-04_long-output/      # 2k/4k/6k stability
+  2026-12-04_indonesian/       # language smoke test
+  2026-12-04_tool-json/        # tool + JSON reliability
+  2026-12-04_energy/           # power and cost
 ```
 
 ## Limitations and next steps
@@ -491,11 +594,10 @@ benchmarks/
 - Only one machine and one quantization; no cross-GPU comparison.
 - Context was tested to 32k per request. 64k–128k needs fewer parallel slots, so
   it was not changed for this report.
-- Single-request throughput only. The server has 4 slots, but concurrency was
-  not tested.
-- Reasoning-effort results are one run per case; 20 cases is a smoke test, not a
-  statistical estimate.
+- Concurrency was tested at 1/2/4 requests, but not sustained load or many users.
+- Reasoning-effort and language results are one run per case; they are smoke tests,
+  not statistical estimates.
+- Energy is GPU board power only; PSU efficiency, CPU, RAM, and display are excluded.
 - No cold-start/load-time measurement.
-- Vision is enabled but was not benchmarked.
-- Next: test concurrency at 2 and 4 slots; run a vision screenshot-to-code test;
+- Next: restart with `--parallel 1` to test 64k context; add more vision/OCR cases;
   enable the 5200 MT/s RAM profile and rerun the speed benchmark.

@@ -1,0 +1,67 @@
+{
+  "tag": "2026-12-04_indonesian",
+  "rows": [
+    {
+      "id": "formal-inflation",
+      "prompt": "Jelaskan secara formal apa itu inflasi dan dampaknya terhadap ekonomi.",
+      "answer": "# Inflasi: Definisi Formal dan Dampaknya terhadap Ekonomi\n\n## Pengertian Inflasi\n\n**Inflasi** adalah proses meningkatnya tingkat harga secara umum (*general price level*) secara terus-menerus dan signifikan dalam suatu periode tertentu, yang disertai dengan menurunnya nilai daya beli uang. Dalam pengertian yang lebih operasional, inflasi diukur melalui persentase perubahan indeks harga konsumen (*Consumer Price Index*/CIC) dari periode ke periode.\n\nBeberapa tokoh ekonomi memberikan definisi yang saling melengkapi:\n\n- **Paul Samuelson** mendefinisikan inflasi sebagai kenaikan harga secara umum dan terus-menerus.\n- **Milton Friedman** menyatakan bahwa *\"inflasi selalu dan di mana-mana merupakan fenomena moneter\"*, menekankan peran jumlah uang beredar.\n- **Bank Indonesia** mendefinisikan inflasi sebagai proses meningkatnya nilai tukar barang dan jasa secara umum dan terus-menerus.\n\n---\n\n## Jenis-Jenis Inflasi\n\n### Berdasarkan Tingkat Keparahan\n| Jenis | Kisaran | Karakteristik |\n|---|---|---|\n| **Inflasi Ringan** | < 10%/tahun | Masih dalam batas wajar, tidak mengganggu ekonomi |\n| **Inflasi Sedang** | 10–30%/tahun | Mulai mengganggu aktivitas ekonomi |\n| **Inflasi Berat** | 30–100%/tahun | Masyarakat mulai mencari alternatif penyimpanan nilai |\n| **Hiperinflasi** | > 100%/tahun | Kehancuran sistem moneter, uang kehilangan fungsi |\n\n### Berdasarkan Penyebabnya\n1. **Inflasi Demand-Pull** — Terjadi karena permintaan agregat melebihi penawaran (*too much money chasing too few goods*).\n2. **Inflasi Cost-Push** — Terjadi karena kenaikan biaya produksi (upah, bahan baku, energi) yang mendorong harga jual naik.\n3. **Inflasi Struktural**",
+      "score": 2,
+      "note": "ok",
+      "elapsed_sec": 4.25
+    },
+    {
+      "id": "informal-price",
+      "prompt": "Jelasin santai kenapa harga barang bisa naik.",
+      "answer": "# Kenapa Harga Barang Bisa Naik? 🤔\n\nOke, bayangin gini — harga itu kayak timbangan. Kalau satu sisi berat, sisi lain jadi terangkat. Nah, di dunia nyata, \"timbangan\" itu adalah **permintaan** dan **penawaran**.\n\n---\n\n## 1. Barang langka, harga melonjak 🏜️\nKalau stok barang sedikit tapi yang mau beli banyak, ya otomatis harga naik. Contoh simpel: pas panen gagal, beras langsung mahal. Petani gagal panen → beras dikit → semua orang rebutan → harga naik.\n\n## 2. Biaya produksi naik 🏭\nBayangin kamu jualan kopi. Tiba-tiba:\n- Harga biji kopi naik\n- Gaji karyawan naik\n- Harga gas buat masak air naik\n\nYa otomatis harga kopimu harus naik juga, kan? Nggak mau dong rugi.\n\n## 3. Uang lagi \"banjir\" 💸\nKalau pemerintah cetak uang terlalu banyak, orang jadi punya banyak duit. Semua orang belanja → permintaan naik → tapi barang tetap sedikit → harga naik. Ini yang disebut **inflasi**. Uang jadi nggak se-\"berharga\" dulu.\n\n## 4. Permintaan tiba-tiba meledak 📈\nMisal ada tren — semua orang pengen beli iPhone pas baru rilis. Yang mau beli banyak, stok terbatas. Harga di pasar \"gelap\" bisa naik gila-gilaan.\n\n## 5. Ekspor/impor terganggu 🚢\nKalau negara lain melarang ekspor, atau ada perang, atau ongkos kirim mahal — barang yang harus didatangkan dari luar jadi lebih mahal. Contoh: pas pandemic, ongkos kontainer naik gila-gilaan, semua barang jadi mahal.\n\n## 6. Pajak & aturan pemerintah 🏛️\nPemerintah naikkan cukai rokok? Harga rokok naik. Simpel.\n\n---\n\n##",
+      "score": 2,
+      "note": "ok",
+      "elapsed_sec": 4.04
+    },
+    {
+      "id": "code-switch-api",
+      "prompt": "Explain what an API is in Indonesian. You may use English technical terms.",
+      "answer": "# Apa Itu API?\n\n## Pengertian\n\n**API** adalah singkatan dari **Application Programming Interface**. Secara sederhana, API adalah sebuah **perantara** atau **jembatan** yang memungkinkan dua aplikasi atau sistem perangkat lunak untuk saling berkomunikasi dan bertukar data satu sama lain.\n\nBayangkan API seperti **pelayan di restoran**:\n- Kita (pengguna) memberikan pesanan ke pelayan.\n- Pelayan membawa pesanan ke dapur (server).\n- Dapur memproses pesanan dan mengembalikan hasilnya ke pelayan.\n- Pelayan menyajikan makanan tersebut kepada kita.\n\nDalam konteks ini, kita tidak perlu tahu bagaimana dapur memasak makanan — kita cukup menerima hasilnya melalui pelayan (API).\n\n## Cara Kerja API\n\nSecara umum, alur kerja API adalah sebagai berikut:\n\n1. **Request (Permintaan):** Aplikasi klien (client) mengirimkan permintaan ke server.\n2. **Processing (Pemrosesan):** Server memproses permintaan tersebut.\n3. **Response (Tanggapan):** Server mengembalikan data atau hasil yang diminta kepada klien.\n\n## Contoh Penggunaan API dalam Kehidupan Sehari-hari\n\n- **Aplikasi cuaca:** Aplikasi di HP kita meminta data cuaca ke server BMKG atau layanan cuaca lain melalui API, lalu menampilkan hasilnya kepada kita.\n- **Login dengan Google/Media Sosial:** Ketika kita login ke suatu aplikasi menggunakan akun Google atau Facebook, aplikasi tersebut menggunakan API untuk memverifikasi identitas kita.\n- **Pemesanan online:** Aplikasi ojek online menggunakan API untuk berkomunikasi dengan peta (seperti Google Maps) guna menampilkan lokasi dan rute.\n- **Perbankan:** API digunakan untuk transfer antar bank, di mana sistem satu bank berkomunikasi dengan bank lain.\n\n## Jenis-Jenis API\n\n| Jenis | Keterangan |\n|---|---|\n| **Public API** | API yang terbuka untuk umum dan bisa digunakan oleh pengembang mana pun. |\n| **Private API** | API yang hanya digunakan secara",
+      "score": 1,
+      "note": "not enough English technical terms",
+      "elapsed_sec": 4.11
+    },
+    {
+      "id": "slang-fomo",
+      "prompt": "Apa itu FOMO? Jelaskan pakai bahasa gaul.",
+      "answer": "# FOMO 🫵🔥\n\n**FOMO** itu singkatan dari **Fear Of Missing Out** alias **takut ketinggalan zaman/seru**.\n\n## Jadi gini kira-kira:\n\nLu tuh liat temen-temen lu pada posting story lagi nongkrong di kafe hits, terus lu langsung **panik** dan **galau** karena lu nggak ikut-ikutan. Padahal sebenernya lu males keluar rumah 😭\n\nAtau misalnya, lu liat ada koin crypto yang lagi **naik gila-gilaan**, terus lu langsung **beli tanpa mikir panjang** karena takut kelewatan cuan. Eh taunya malah **nyangkut** 💀\n\n## Ciri-ciri orang kena FOMO:\n\n- **Scroll sosmed** terus tapi makin **insecure**\n- Ikut-ikutan **trend** padahal nggak butuh\n- **Beli barang** cuma karena **FOMO** / orang lain pada punya\n- **Nggak bisa santai** karena takut ketinggalan info terbaru\n\n## Intinya:\n\nFOMO itu kayak ** anxiety versi sosmed** — lu takut **ketinggalan** sesuatu yang orang lain lagi nikmatin, sampe-sampe lu **ngambil keputusan** yang sebenernya nggak bener.\n\n> **Obatinnya?** *JOMO* alias **Joy Of Missing Out** — santai aja, hidup lu tetep oke kok tanpa harus ikutin semua hal 🧘‍♂️✨",
+      "score": 2,
+      "note": "ok",
+      "elapsed_sec": 3.1
+    },
+    {
+      "id": "local-knowledge",
+      "prompt": "Siapa presiden pertama Indonesia dan kapan proklamasi kemerdekaan?",
+      "answer": "## Presiden Pertama Indonesia\n\n**Ir. Soekarno** adalah presiden pertama Republik Indonesia. Ia dilantik sebagai presiden pada **18 Agustus 1945**, sehari setelah proklamasi kemerdekaan.\n\n## Proklamasi Kemerdekaan Indonesia\n\nProklamasi kemerdekaan Indonesia dibacakan pada:\n\n- **Tanggal:** 17 Agustus 1945\n- **Tempat:** Jalan Pegangsaan Timur No. 56, Jakarta (sekarang menjadi Jalan Proklamasi)\n- **Oleh:** Ir. Soekarno, didampingi Drs. Mohammad Hatta\n\nPeristiwa bersejarah ini ditandai dengan pembacaan teks proklamasi yang disusun oleh Soekarno, Hatta, dan Ahmad Soebardjo, lalu dibacakan oleh Soekarno dengan didampingi Hatta.\n\nTanggal **17 Agustus** kini diperingati sebagai **Hari Kemerdekaan Republik Indonesia**.",
+      "score": 2,
+      "note": "ok",
+      "elapsed_sec": 1.89
+    },
+    {
+      "id": "format-three",
+      "prompt": "Buat 3 poin singkat tentang manfaat olahraga.",
+      "answer": "1. **Menjaga kesehatan tubuh** — Olahraga teratur memperkuat jantung, otot, dan tulang, serta membantu menjaga berat badan ideal dan meningkatkan sistem kekebalan tubuh.\n\n2. **Meningkatkan kesehatan mental** — Aktivitas fisik memicu pelepasan endorfin yang mengurangi stres, kecemasan, dan suasana hati buruk, sehingga pikiran lebih tenang dan bahagia.\n\n3. **Meningkatkan produktivitas dan kualitas hidup** — Dengan tubuh yang bugar dan pikiran yang jernih, konsentrasi serta energi sehari-hari meningkat, sehingga berbagai aktivitas dapat dilakukan secara lebih optimal.",
+      "score": 2,
+      "note": "ok",
+      "elapsed_sec": 1.32
+    }
+  ],
+  "environment": {
+    "os": "Microsoft Windows 11 Pro Education (10.0.26200)",
+    "python": "3.11.11",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900K",
+    "ram_gib": 127.8,
+    "cpu_cores": 24,
+    "cpu_threads": 32,
+    "motherboard": "Micro-Star International Co., Ltd. MEG Z790 ACE (MS-7D86)",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "gpu_driver": "616.92",
+    "gpu_name": "NVIDIA GeForce RTX 4090",
+    "vram_mib": 24564.0,
+    "gpu_power_limit_w": 450.0
+  }
+}

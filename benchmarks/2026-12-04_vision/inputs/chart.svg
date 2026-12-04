@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500">
+<rect width="800" height="500" fill="#fff"/><text x="400" y="50" text-anchor="middle" font-family="Arial" font-size="26" font-weight="bold">Quarterly Sales</text>
+<line x1="100" y1="420" x2="740" y2="420" stroke="#111" stroke-width="2"/>
+<line x1="100" y1="80" x2="100" y2="420" stroke="#111" stroke-width="2"/>
+<rect x="150" y="300" width="90" height="120" fill="#2563eb"/><text x="195" y="455" text-anchor="middle" font-family="Arial" font-size="20">A</text><text x="195" y="290" text-anchor="middle" font-family="Arial" font-size="18">12</text>
+<rect x="290" y="150" width="90" height="270" fill="#16a34a"/><text x="335" y="455" text-anchor="middle" font-family="Arial" font-size="20">B</text><text x="335" y="140" text-anchor="middle" font-family="Arial" font-size="18">27</text>
+<rect x="430" y="230" width="90" height="190" fill="#dc2626"/><text x="475" y="455" text-anchor="middle" font-family="Arial" font-size="20">C</text><text x="475" y="220" text-anchor="middle" font-family="Arial" font-size="18">19</text>
+<rect x="570" y="80" width="90" height="340" fill="#9333ea"/><text x="615" y="455" text-anchor="middle" font-family="Arial" font-size="20">D</text><text x="615" y="70" text-anchor="middle" font-family="Arial" font-size="18">34</text>
+</svg>

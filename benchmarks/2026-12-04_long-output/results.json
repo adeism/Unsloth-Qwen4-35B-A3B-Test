@@ -1,0 +1,61 @@
+{
+  "tag": "2026-12-04_long-output",
+  "rows": [
+    {
+      "target": 2048,
+      "completion_tokens": 2304,
+      "finish_reason": "length",
+      "wall_sec": 21.53,
+      "decode_tps": 109.0,
+      "repetition": {
+        "words": 1817,
+        "unique_8grams": 1810,
+        "total_8grams": 1810,
+        "repeat_8gram_ratio": 0.0,
+        "duplicate_lines": 5
+      }
+    },
+    {
+      "target": 4096,
+      "completion_tokens": 4352,
+      "finish_reason": "length",
+      "wall_sec": 39.69,
+      "decode_tps": 110.2,
+      "repetition": {
+        "words": 3381,
+        "unique_8grams": 3374,
+        "total_8grams": 3374,
+        "repeat_8gram_ratio": 0.0,
+        "duplicate_lines": 6
+      }
+    },
+    {
+      "target": 6144,
+      "completion_tokens": 6400,
+      "finish_reason": "length",
+      "wall_sec": 59.05,
+      "decode_tps": 108.8,
+      "repetition": {
+        "words": 5109,
+        "unique_8grams": 5100,
+        "total_8grams": 5102,
+        "repeat_8gram_ratio": 0.0004,
+        "duplicate_lines": 13
+      }
+    }
+  ],
+  "environment": {
+    "os": "Microsoft Windows 11 Pro Education (10.0.26200)",
+    "python": "3.11.11",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900K",
+    "ram_gib": 127.8,
+    "cpu_cores": 24,
+    "cpu_threads": 32,
+    "motherboard": "Micro-Star International Co., Ltd. MEG Z790 ACE (MS-7D86)",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "gpu_driver": "616.92",
+    "gpu_name": "NVIDIA GeForce RTX 4090",
+    "vram_mib": 24564.0,
+    "gpu_power_limit_w": 450.0
+  }
+}
