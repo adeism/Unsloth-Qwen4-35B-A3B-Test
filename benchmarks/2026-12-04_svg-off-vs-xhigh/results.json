@@ -1,6 +1,6 @@
 {
-  "tag": "2026-12-04_svg-off",
-  "timestamp": "2026-12-04T16:10:00+07:00",
+  "tag": "2026-12-04_svg-off-vs-xhigh",
+  "timestamp": "2026-12-04T16:36:00+07:00",
   "base_url": "http://127.0.0.1:12836/v1",
   "model": "unsloth/Qwen4-35B-A3B-GGUF",
   "max_tokens": 12288,
@@ -29,6 +29,10 @@
   "summary": {
     "off": {
       "valid_svg": 5,
+      "total": 6
+    },
+    "xhigh": {
+      "valid_svg": 3,
       "total": 6
     }
   },
@@ -61,6 +65,45 @@
           "circle": 12,
           "path": 3,
           "ellipse": 1
+        },
+        "no_script": true,
+        "no_external": true,
+        "checks": {
+          "two_wheels": true,
+          "frame_paths": true
+        },
+        "score": 2,
+        "total_checks": 2
+      }
+    },
+    {
+      "id": "bicycle",
+      "title": "Bicycle (classic release test)",
+      "prompt": "Generate an SVG of a bicycle.",
+      "focus": "diamond frame, two wheels on the same ground line, drivetrain",
+      "checks": [
+        "two_wheels",
+        "frame_paths"
+      ],
+      "mode": "xhigh",
+      "finish_reason": "stop",
+      "completion_tokens": 4532,
+      "prompt_tokens": null,
+      "elapsed_sec": 43.18,
+      "validation": {
+        "parse_ok": true,
+        "root_svg": true,
+        "width": 500,
+        "height": 300,
+        "viewbox": "0 0 500 300",
+        "bytes": 3982,
+        "counts": {
+          "svg": 1,
+          "rect": 3,
+          "line": 37,
+          "g": 7,
+          "circle": 11,
+          "path": 3
         },
         "no_script": true,
         "no_external": true,
@@ -112,6 +155,22 @@
         "score": 2,
         "total_checks": 2
       }
+    },
+    {
+      "id": "xbox-controller",
+      "title": "Xbox Controller",
+      "prompt": "Generate an SVG of an Xbox controller.",
+      "focus": "symmetry, layering, analog sticks, ABXY labels inside the body",
+      "checks": [
+        "abxy_labels",
+        "sticks_or_buttons"
+      ],
+      "mode": "xhigh",
+      "finish_reason": "length",
+      "completion_tokens": 12288,
+      "prompt_tokens": 53,
+      "elapsed_sec": 115.67,
+      "validation": null
     },
     {
       "id": "orrery",
@@ -167,6 +226,25 @@
       }
     },
     {
+      "id": "orrery",
+      "title": "Pure-SVG Orrery",
+      "prompt": "Create a 800x800 SVG of a pure-SVG orrery (solar system). Central sun. 3 planets orbiting at different speeds using <animateTransform>. Each planet: unique fill/gradient. Include a <clipPath> that tracks the innermost planet to create a dynamic 'shadow eclipse' effect on the sun. Zero JS. Zero external CSS. Must loop seamlessly.",
+      "focus": "3+ animateTransform, distinct orbits, clipPath eclipse, no JS/CSS",
+      "checks": [
+        "canvas_800",
+        "three_planets",
+        "animate_transform",
+        "clip_path",
+        "no_script"
+      ],
+      "mode": "xhigh",
+      "finish_reason": "length",
+      "completion_tokens": 12288,
+      "prompt_tokens": 129,
+      "elapsed_sec": 125.85,
+      "validation": null
+    },
+    {
       "id": "macintosh",
       "title": "Retro Macintosh",
       "prompt": "Generate a detailed SVG of a classic 1984 Apple Macintosh computer sitting on a desk.",
@@ -200,6 +278,51 @@
           "radialGradient": 1,
           "stop": 5,
           "linearGradient": 1
+        },
+        "no_script": true,
+        "no_external": true,
+        "checks": {
+          "body_parts": true,
+          "gradients_or_shadows": true
+        },
+        "score": 2,
+        "total_checks": 2
+      }
+    },
+    {
+      "id": "macintosh",
+      "title": "Retro Macintosh",
+      "prompt": "Generate a detailed SVG of a classic 1984 Apple Macintosh computer sitting on a desk.",
+      "focus": "isometric/perspective volume, CRT screen, floppy slot, desk shadow",
+      "checks": [
+        "body_parts",
+        "gradients_or_shadows"
+      ],
+      "mode": "xhigh",
+      "finish_reason": "stop",
+      "completion_tokens": 5408,
+      "prompt_tokens": 66,
+      "elapsed_sec": 53.18,
+      "validation": {
+        "parse_ok": true,
+        "root_svg": true,
+        "width": 800,
+        "height": 600,
+        "viewbox": "0 0 800 600",
+        "bytes": 11166,
+        "counts": {
+          "svg": 1,
+          "rect": 93,
+          "defs": 1,
+          "linearGradient": 5,
+          "stop": 11,
+          "path": 8,
+          "ellipse": 3,
+          "g": 8,
+          "polygon": 2,
+          "text": 1,
+          "line": 6,
+          "circle": 1
         },
         "no_script": true,
         "no_external": true,
@@ -251,6 +374,45 @@
       }
     },
     {
+      "id": "chessboard",
+      "title": "Chessboard Without 64 Rects",
+      "prompt": "Design a 400x400 SVG of a chessboard. Do NOT use 64 <rect> elements. Use one <rect> for base + a <pattern> for black squares. Board must be exactly 320x320, centered with a 20px gray border.",
+      "focus": "pattern-based board, one base rect, 320x320 board, 400x400 canvas",
+      "checks": [
+        "canvas_400",
+        "uses_pattern",
+        "few_rects"
+      ],
+      "mode": "xhigh",
+      "finish_reason": "stop",
+      "completion_tokens": 1665,
+      "prompt_tokens": 111,
+      "elapsed_sec": 17.14,
+      "validation": {
+        "parse_ok": true,
+        "root_svg": true,
+        "width": 400,
+        "height": 400,
+        "viewbox": "0 0 400 400",
+        "bytes": 693,
+        "counts": {
+          "svg": 1,
+          "defs": 1,
+          "pattern": 1,
+          "rect": 5
+        },
+        "no_script": true,
+        "no_external": true,
+        "checks": {
+          "canvas_400": true,
+          "uses_pattern": true,
+          "few_rects": true
+        },
+        "score": 3,
+        "total_checks": 3
+      }
+    },
+    {
       "id": "cyberpunk-city",
       "title": "Cyberpunk Cityscape",
       "prompt": "Generate a detailed SVG of a futuristic cyberpunk cityscape at night with neon signs, towering skyscrapers, and flying cars.",
@@ -266,40 +428,23 @@
       "prompt_tokens": null,
       "elapsed_sec": 122.08,
       "validation": null
-    }
-  ],
-  "partial_xhigh": {
-    "note": "xhigh run stopped after the first prompt by user request",
-    "result": {
-      "id": "bicycle",
+    },
+    {
+      "id": "cyberpunk-city",
+      "title": "Cyberpunk Cityscape",
+      "prompt": "Generate a detailed SVG of a futuristic cyberpunk cityscape at night with neon signs, towering skyscrapers, and flying cars.",
+      "focus": "depth layers, gradients, glow filters, neon signs, flying cars",
+      "checks": [
+        "layers",
+        "gradients",
+        "glow_filter"
+      ],
       "mode": "xhigh",
-      "completion_tokens": 4532,
-      "elapsed_sec": 43.18,
-      "finish_reason": "stop",
-      "validation": {
-        "parse_ok": true,
-        "root_svg": true,
-        "width": 500,
-        "height": 300,
-        "viewbox": "0 0 500 300",
-        "bytes": 3982,
-        "counts": {
-          "svg": 1,
-          "rect": 3,
-          "line": 37,
-          "g": 7,
-          "circle": 11,
-          "path": 3
-        },
-        "no_script": true,
-        "no_external": true,
-        "checks": {
-          "two_wheels": true,
-          "frame_paths": true
-        },
-        "score": 2,
-        "total_checks": 2
-      }
+      "finish_reason": "length",
+      "completion_tokens": 12288,
+      "prompt_tokens": 71,
+      "elapsed_sec": 120.3,
+      "validation": null
     }
-  }
+  ]
 }

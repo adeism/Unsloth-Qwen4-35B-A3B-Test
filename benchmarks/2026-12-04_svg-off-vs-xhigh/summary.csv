@@ -1,7 +1,13 @@
 id,mode,valid,score,total_checks,completion_tokens,elapsed_sec,finish_reason,bytes
 bicycle,off,True,2,2,2441,23.34,stop,5176
+bicycle,xhigh,True,2,2,4532,43.18,stop,3982
 xbox-controller,off,True,2,2,4426,42.03,stop,8051
+xbox-controller,xhigh,False,0,0,12288,115.67,length,0
 orrery,off,True,5,5,2132,20.62,stop,4946
+orrery,xhigh,False,0,0,12288,125.85,length,0
 macintosh,off,True,2,2,7667,76.61,stop,15474
+macintosh,xhigh,True,2,2,5408,53.18,stop,11166
 chessboard,off,True,3,3,222,2.52,stop,490
+chessboard,xhigh,True,3,3,1665,17.14,stop,693
 cyberpunk-city,off,False,0,0,12288,122.08,length,0
+cyberpunk-city,xhigh,False,0,0,12288,120.3,length,0

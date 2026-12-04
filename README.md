@@ -21,10 +21,10 @@ the exact commands to reproduce every number.
 
 <table>
 <tr>
-<td align="center"><img src="benchmarks/2026-12-04_svg-off/previews/off/bicycle.png" width="240" alt="SVG bicycle"><br><sub>Bicycle · 2,441 tokens</sub></td>
-<td align="center"><img src="benchmarks/2026-12-04_svg-off/previews/off/orrery.png" width="240" alt="SVG orrery"><br><sub>Orrery · 5/5 checks</sub></td>
-<td align="center"><img src="benchmarks/2026-12-04_svg-off/previews/off/macintosh.png" width="240" alt="SVG Macintosh"><br><sub>Macintosh · 7,667 tokens</sub></td>
-<td align="center"><img src="benchmarks/2026-12-04_svg-off/previews/off/chessboard.png" width="240" alt="SVG chessboard"><br><sub>Chessboard · 222 tokens</sub></td>
+<td align="center"><img src="benchmarks/2026-12-04_svg-off-vs-xhigh/previews/off/bicycle.png" width="240" alt="SVG bicycle"><br><sub>Bicycle · 2,441 tokens</sub></td>
+<td align="center"><img src="benchmarks/2026-12-04_svg-off-vs-xhigh/previews/off/orrery.png" width="240" alt="SVG orrery"><br><sub>Orrery · 5/5 checks</sub></td>
+<td align="center"><img src="benchmarks/2026-12-04_svg-off-vs-xhigh/previews/off/macintosh.png" width="240" alt="SVG Macintosh"><br><sub>Macintosh · 7,667 tokens</sub></td>
+<td align="center"><img src="benchmarks/2026-12-04_svg-off-vs-xhigh/previews/off/chessboard.png" width="240" alt="SVG chessboard"><br><sub>Chessboard · 222 tokens</sub></td>
 </tr>
 </table>
 
@@ -37,13 +37,12 @@ the exact commands to reproduce every number.
 - **[Context + needle](#context-scaling-and-needle-recall)** — 12/12 recall up to 32k tokens.
 - **[Chat traps](#chat-traps-subtest)** — 20 trick questions, 20/20 with thinking on.
 - **[Thinking off vs on](#thinking-off-vs-on)** — what 60% fewer tokens actually costs.
-- **[SVG gallery](#svg-generation-thinking-off)** — bicycle, Xbox pad, orrery, Mac, chessboard, cyberpunk.
+- **[SVG gallery](#svg-generation-thinking-off-vs-xhigh)** — bicycle, Xbox pad, orrery, Mac, chessboard, cyberpunk.
 
 ## What's new
 
-- **SVG generation:** 5/6 valid, chessboard in **222 tokens**, cyberpunk hit the
-  12,288-token cap with no closed SVG. One completed xhigh bicycle is included
-  side-by-side with the off version.
+- **SVG generation:** off 5/6 vs xhigh 3/6. Thinking off wins overall; xhigh
+  only wins on the Macintosh, and 3 xhigh prompts hit the token cap with no SVG.
 - **Thinking off vs on:** 17/20 vs 20/20, with ~60% fewer tokens when thinking
   is off.
 - **Context scaling:** 12/12 needle recall at 4k–32k, 32k prefill in **9.9 s**.
@@ -67,8 +66,7 @@ the exact commands to reproduce every number.
 | 32k prefill | ~3,260 tok/s · 9.9 s |
 | Reasoning effort | low 19/20 · high 20/20 · xhigh 20/20 |
 | Thinking off | 17/20 · ~60% fewer tokens |
-| SVG (thinking off) | 5/6 valid · all checks passed except cyberpunk |
-| SVG xhigh (1 sample) | 2/2 · 4,532 tokens |
+| SVG generation | off 5/6 ? xhigh 3/6 valid |
 
 Detailed artifacts:
 
@@ -76,7 +74,7 @@ Detailed artifacts:
 - [Context + needle report](benchmarks/2026-12-04_context-32k/report.md)
 - [Reasoning effort report](benchmarks/2026-12-04_reasoning-effort/report.md)
 - [Thinking off vs on report](benchmarks/2026-12-04_thinking-off-vs-on/report.md)
-- [SVG generation report](benchmarks/2026-12-04_svg-off/report.md)
+- [SVG generation report](benchmarks/2026-12-04_svg-off-vs-xhigh/report.md)
 - [Chat traps report](benchmarks/2026-12-04_chat-traps-20/report.md)
 - [Machine spec (JSON)](benchmarks/specs.json)
 
@@ -306,52 +304,48 @@ work; keep it on for math, logic, and strict constraints.
 Raw data: [`report.md`](benchmarks/2026-12-04_thinking-off-vs-on/report.md),
 [`results.json`](benchmarks/2026-12-04_thinking-off-vs-on/results.json).
 
-## SVG generation (thinking off)
+## SVG generation: thinking off vs xhigh
 
-Six zero-shot/structured SVG prompts, run with thinking off. The xhigh side is
-represented by one completed example: the bicycle. Cap: 12,288 tokens.
+Six zero-shot/structured SVG prompts, run in both modes with the same 12,288
+token cap. This is the full 6 × 2 matrix.
 
-| Prompt | Mode | Valid | Checks | Tokens | Time | Note |
-|---|---|---|---:|---:|---:|---|
-| Bicycle | off | yes | 2/2 | 2,441 | 23.3 s | Frame, two wheels, chain/chainring |
-| Xbox controller | off | yes | 2/2 | 4,426 | 42.0 s | Body and ABXY labels present, but the button cluster is shifted |
-| Orrery | off | yes | 5/5 | 2,132 | 20.6 s | 800×800, 3 orbits, animateTransform, clipPath |
-| Macintosh | off | yes | 2/2 | 7,667 | 76.6 s | CRT, floppy drive, keyboard, mouse, desk shadow |
-| Chessboard | off | yes | 3/3 | 222 | 2.5 s | One pattern, few rects, 400×400 |
-| Cyberpunk city | off | no | 0/3 | 12,288 | 122.1 s | Hit the output cap before closing the SVG |
-| Bicycle | xhigh | yes | 2/2 | 4,532 | 43.2 s | Cleaner silhouette, less drivetrain detail |
+| Prompt | Thinking off | xhigh | Result |
+|---|---|---|---|
+| Bicycle | **2/2** ? 2,441 tok ? 23.3 s | **2/2** ? 4,532 tok ? 43.2 s | Off is cheaper |
+| Xbox controller | **2/2** ? 4,426 tok ? 42.0 s | **0/2** ? 12,288 tok ? 115.7 s | Off wins; xhigh hit the cap |
+| Orrery | **5/5** ? 2,132 tok ? 20.6 s | **0/5** ? 12,288 tok ? 125.9 s | Off wins; xhigh hit the cap |
+| Macintosh | **2/2** ? 7,667 tok ? 76.6 s | **2/2** ? 5,408 tok ? 53.2 s | xhigh is cheaper and cleaner |
+| Chessboard | **3/3** ? 222 tok ? 2.5 s | **3/3** ? 1,665 tok ? 17.1 s | Off is 7.5? cheaper |
+| Cyberpunk city | 0/3 ? 12,288 tok ? 122.1 s | 0/3 ? 12,288 tok ? 120.3 s | Both ran out of budget |
 
 **What stands out:**
 
-- The classic short prompts still work: the bicycle and Xbox controller are
-  recognizable, and the Macintosh is the most detailed output.
-- The chessboard is the efficiency win: **222 tokens** with a `<pattern>` instead
-  of 64 rects.
-- The orrery met every structural constraint: 3 planets, 3+ `animateTransform`,
-  a `clipPath`, no JS, no external CSS.
-- The cyberpunk prompt is too large for one shot at this cap. Thinking off
-  generated 12,288 tokens of unfinished SVG and never closed the root element.
-- The one xhigh bicycle used ~86% more tokens and ~1.85× the time for the same
-  2/2 structural score. It looks slightly cleaner but lacks the off version's
-  chain and spokes.
+- **xhigh did not improve structural quality.** It passed 3/6 prompts vs 5/6 for
+  thinking off, and two of its three wins were the same score at a higher cost.
+- **Overthinking ate the output budget.** Xbox, orrery, and cyberpunk all hit the
+  12,288-token cap without a complete SVG. The reasoning trace consumed the
+  budget before the drawing could finish.
+- **Thinking off is the better default for structured SVG.** It produced a valid
+  bicycle, Xbox pad, orrery, Macintosh, and chessboard.
+- **Chessboard is the efficiency win:** 222 tokens with a `<pattern>` instead of
+  64 rects.
+- **Macintosh is the one xhigh win:** 5,408 tokens vs 7,667, and the result is
+  cleaner and more detailed.
+- **Cyberpunk needs a bigger budget or a different strategy.** Both modes failed
+  at 12,288 tokens; this prompt is too large for one shot on this setup.
+
+<table>
+<tr>
+<td align="center"><img src="benchmarks/2026-12-04_svg-off-vs-xhigh/previews/xhigh/macintosh.png" width="300" alt="xhigh Macintosh"><br><sub>xhigh Macintosh ? 5,408 tok</sub></td>
+<td align="center"><img src="benchmarks/2026-12-04_svg-off-vs-xhigh/previews/xhigh/chessboard.png" width="220" alt="xhigh chessboard"><br><sub>xhigh chessboard ? 1,665 tok</sub></td>
+<td align="center"><img src="benchmarks/2026-12-04_svg-off-vs-xhigh/previews/off/bicycle.png" width="300" alt="off bicycle"><br><sub>off bicycle ? 2,441 tok</sub></td>
+</tr>
+</table>
 
 Preview images are rendered with headless Chrome; animations show their first
 frame. Structural checks measure presence, not aesthetics.
 
-### The completed xhigh example: bicycle
-
-| Thinking off | xhigh |
-|---|---|
-| ![bicycle off](benchmarks/2026-12-04_svg-off/previews/off/bicycle.png) | ![bicycle xhigh](benchmarks/2026-12-04_svg-off/xhigh-bicycle/bicycle.png) |
-| 2,441 tokens · 23.3 s · 2/2 | 4,532 tokens · 43.2 s · 2/2 |
-
-The off version has more mechanical detail: chain, chainring, spokes, and a
-full drivetrain. The xhigh version is cleaner and more confident in silhouette,
-but it spent ~86% more tokens and ~1.85× the time for the same structural score.
-Raw files: [off SVG](benchmarks/2026-12-04_svg-off/svg/off/bicycle.svg) ·
-[xhigh SVG](benchmarks/2026-12-04_svg-off/xhigh-bicycle/bicycle.svg).
-
-Report: [`benchmarks/2026-12-04_svg-off/report.md`](benchmarks/2026-12-04_svg-off/report.md).
+Report: [`benchmarks/2026-12-04_svg-off-vs-xhigh/report.md`](benchmarks/2026-12-04_svg-off-vs-xhigh/report.md).
 
 ## Reproduce the benchmarks
 
@@ -380,7 +374,7 @@ python scripts/benchmark_reasoning_effort.py --tag my-effort-matrix
 python scripts/benchmark_thinking_mode.py --tag my-thinking-mode
 
 # SVG generation: thinking off (add --modes xhigh for the slow path)
-python scripts/benchmark_svg_generation.py --modes off --tag my-svg-off
+python scripts/benchmark_svg_generation.py --tag my-svg-matrix
 
 # Machine spec snapshot
 powershell -NoProfile -ExecutionPolicy Bypass `
@@ -410,7 +404,7 @@ benchmarks/
   2026-12-04_chat-traps-20/   # report.md, results.json, summary.csv
   2026-12-04_reasoning-effort/ # report.md, results.json, summary.csv
   2026-12-04_thinking-off-vs-on/ # report.md, results.json, summary.csv
-  2026-12-04_svg-off/         # report.md, svg/, previews/, results.json
+  2026-12-04_svg-off-vs-xhigh/ # report.md, svg/, previews/, results.json
 ```
 
 ## Limitations and next steps

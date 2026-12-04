@@ -1,38 +1,38 @@
-# SVG Generation: Thinking Off — 2026-12-04_svg-off
+# SVG Generation: Thinking Off vs xhigh — 2026-12-04_svg-off-vs-xhigh
 
-Run: **2026-12-04 16:17 SE Asia Standard Time**  
+Run: **2026-12-04 16:35 SE Asia Standard Time**  
 Backend: Unsloth Studio Desktop (llama.cpp)  
 Model: `unsloth/Qwen4-35B-A3B-GGUF` (Q4_K - Medium)  
-Max output: 12288 token · temperature 0 · off: 6 prompts · xhigh: bicycle only
+Max output: 12288 token · temperature 0 · one sample per prompt/mode
 
 ## Summary
 
 | Mode | Valid SVG | Avg structural score | Total tokens | Median latency | Total time |
 |---|---:|---:|---:|---:|---:|
 | off | 5/6 | 83% | 29,176 | 32.69 s | 287.2 s |
-| xhigh (bicycle only) | 1/1 | 100% | 4,532 | 43.18 s | 43.2 s |
+| xhigh | 3/6 | 50% | 48,469 | 84.42 s | 475.3 s |
 
 ## Structural checks
 
-| Prompt | Check | off |
-|---|---|---|
-| Bicycle (classic release test) | two_wheels | PASS |
-| Bicycle (classic release test) | frame_paths | PASS |
-| Xbox Controller | abxy_labels | PASS |
-| Xbox Controller | sticks_or_buttons | PASS |
-| Pure-SVG Orrery | canvas_800 | PASS |
-| Pure-SVG Orrery | three_planets | PASS |
-| Pure-SVG Orrery | animate_transform | PASS |
-| Pure-SVG Orrery | clip_path | PASS |
-| Pure-SVG Orrery | no_script | PASS |
-| Retro Macintosh | body_parts | PASS |
-| Retro Macintosh | gradients_or_shadows | PASS |
-| Chessboard Without 64 Rects | canvas_400 | PASS |
-| Chessboard Without 64 Rects | uses_pattern | PASS |
-| Chessboard Without 64 Rects | few_rects | PASS |
-| Cyberpunk Cityscape | layers | FAIL |
-| Cyberpunk Cityscape | gradients | FAIL |
-| Cyberpunk Cityscape | glow_filter | FAIL |
+| Prompt | Check | off | xhigh |
+|---|---|---|---|
+| Bicycle (classic release test) | two_wheels | PASS | PASS |
+| Bicycle (classic release test) | frame_paths | PASS | PASS |
+| Xbox Controller | abxy_labels | PASS | FAIL |
+| Xbox Controller | sticks_or_buttons | PASS | FAIL |
+| Pure-SVG Orrery | canvas_800 | PASS | FAIL |
+| Pure-SVG Orrery | three_planets | PASS | FAIL |
+| Pure-SVG Orrery | animate_transform | PASS | FAIL |
+| Pure-SVG Orrery | clip_path | PASS | FAIL |
+| Pure-SVG Orrery | no_script | PASS | FAIL |
+| Retro Macintosh | body_parts | PASS | PASS |
+| Retro Macintosh | gradients_or_shadows | PASS | PASS |
+| Chessboard Without 64 Rects | canvas_400 | PASS | PASS |
+| Chessboard Without 64 Rects | uses_pattern | PASS | PASS |
+| Chessboard Without 64 Rects | few_rects | PASS | PASS |
+| Cyberpunk Cityscape | layers | FAIL | FAIL |
+| Cyberpunk Cityscape | gradients | FAIL | FAIL |
+| Cyberpunk Cityscape | glow_filter | FAIL | FAIL |
 
 ## Per-prompt results
 
@@ -49,7 +49,7 @@ Max output: 12288 token · temperature 0 · off: 6 prompts · xhigh: bicycle onl
 
 | Thinking off | xhigh |
 |---|---|
-| ![bicycle off](previews/off/bicycle.png) | ![bicycle xhigh](xhigh-bicycle/bicycle.png) |
+| ![bicycle off](previews/off/bicycle.png) | ![bicycle xhigh](previews/xhigh/bicycle.png) |
 
 ### Xbox Controller
 
@@ -60,10 +60,11 @@ Max output: 12288 token · temperature 0 · off: 6 prompts · xhigh: bicycle onl
 | Mode | Valid | Score | Tokens | Time | Finish | SVG size |
 |---|---:|---:|---:|---:|---|---:|
 | off | yes | 2/2 | 4426 | 42.03 s | stop | 8,051 |
+| xhigh | NO | - | 12288 | 115.67 s | length | - |
 
-| Thinking off |
-|---|
-| ![xbox-controller off](previews/off/xbox-controller.png) |
+| Thinking off | xhigh |
+|---|---|
+| ![xbox-controller off](previews/off/xbox-controller.png) | no SVG generated |
 
 ### Pure-SVG Orrery
 
@@ -74,10 +75,11 @@ Max output: 12288 token · temperature 0 · off: 6 prompts · xhigh: bicycle onl
 | Mode | Valid | Score | Tokens | Time | Finish | SVG size |
 |---|---:|---:|---:|---:|---|---:|
 | off | yes | 5/5 | 2132 | 20.62 s | stop | 4,946 |
+| xhigh | NO | - | 12288 | 125.85 s | length | - |
 
-| Thinking off |
-|---|
-| ![orrery off](previews/off/orrery.png) |
+| Thinking off | xhigh |
+|---|---|
+| ![orrery off](previews/off/orrery.png) | no SVG generated |
 
 ### Retro Macintosh
 
@@ -88,10 +90,11 @@ Max output: 12288 token · temperature 0 · off: 6 prompts · xhigh: bicycle onl
 | Mode | Valid | Score | Tokens | Time | Finish | SVG size |
 |---|---:|---:|---:|---:|---|---:|
 | off | yes | 2/2 | 7667 | 76.61 s | stop | 15,474 |
+| xhigh | yes | 2/2 | 5408 | 53.18 s | stop | 11,166 |
 
-| Thinking off |
-|---|
-| ![macintosh off](previews/off/macintosh.png) |
+| Thinking off | xhigh |
+|---|---|
+| ![macintosh off](previews/off/macintosh.png) | ![macintosh xhigh](previews/xhigh/macintosh.png) |
 
 ### Chessboard Without 64 Rects
 
@@ -102,10 +105,11 @@ Max output: 12288 token · temperature 0 · off: 6 prompts · xhigh: bicycle onl
 | Mode | Valid | Score | Tokens | Time | Finish | SVG size |
 |---|---:|---:|---:|---:|---|---:|
 | off | yes | 3/3 | 222 | 2.52 s | stop | 490 |
+| xhigh | yes | 3/3 | 1665 | 17.14 s | stop | 693 |
 
-| Thinking off |
-|---|
-| ![chessboard off](previews/off/chessboard.png) |
+| Thinking off | xhigh |
+|---|---|
+| ![chessboard off](previews/off/chessboard.png) | ![chessboard xhigh](previews/xhigh/chessboard.png) |
 
 ### Cyberpunk Cityscape
 
@@ -116,10 +120,11 @@ Max output: 12288 token · temperature 0 · off: 6 prompts · xhigh: bicycle onl
 | Mode | Valid | Score | Tokens | Time | Finish | SVG size |
 |---|---:|---:|---:|---:|---|---:|
 | off | NO | - | 12288 | 122.08 s | length | - |
+| xhigh | NO | - | 12288 | 120.3 s | length | - |
 
-| Thinking off |
-|---|
-| no SVG generated |
+| Thinking off | xhigh |
+|---|---|
+| no SVG generated | no SVG generated |
 
 ## Method and caveats
 
@@ -139,10 +144,3 @@ Max output: 12288 token · temperature 0 · off: 6 prompts · xhigh: bicycle onl
 - Context: 149248 token · slots: 4
 
 Raw answers and extracted SVGs are in `raw/` and `svg/`.
-
-
-## xhigh note
-
-One xhigh sample was completed: the bicycle. It is included in the Bicycle
-section above. The remaining xhigh prompts were not run, so the off set remains
-the main comparison.
