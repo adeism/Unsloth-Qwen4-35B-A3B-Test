@@ -1,0 +1,31 @@
+{
+  "id": "bicycle",
+  "mode": "xhigh",
+  "completion_tokens": 4532,
+  "elapsed_sec": 43.18,
+  "finish_reason": "stop",
+  "validation": {
+    "parse_ok": true,
+    "root_svg": true,
+    "width": 500,
+    "height": 300,
+    "viewbox": "0 0 500 300",
+    "bytes": 3982,
+    "counts": {
+      "svg": 1,
+      "rect": 3,
+      "line": 37,
+      "g": 7,
+      "circle": 11,
+      "path": 3
+    },
+    "no_script": true,
+    "no_external": true,
+    "checks": {
+      "two_wheels": true,
+      "frame_paths": true
+    },
+    "score": 2,
+    "total_checks": 2
+  }
+}

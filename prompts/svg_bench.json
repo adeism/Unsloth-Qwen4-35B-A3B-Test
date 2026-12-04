@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "description": "Zero-shot SVG generation prompts. Each prompt is intentionally short for the classic three; the others add explicit structural constraints.",
+  "prompts": [
+    {
+      "id": "bicycle",
+      "title": "Bicycle (classic release test)",
+      "prompt": "Generate an SVG of a bicycle.",
+      "focus": "diamond frame, two wheels on the same ground line, drivetrain",
+      "checks": ["two_wheels", "frame_paths"]
+    },
+    {
+      "id": "xbox-controller",
+      "title": "Xbox Controller",
+      "prompt": "Generate an SVG of an Xbox controller.",
+      "focus": "symmetry, layering, analog sticks, ABXY labels inside the body",
+      "checks": ["abxy_labels", "sticks_or_buttons"]
+    },
+    {
+      "id": "orrery",
+      "title": "Pure-SVG Orrery",
+      "prompt": "Create a 800x800 SVG of a pure-SVG orrery (solar system). Central sun. 3 planets orbiting at different speeds using <animateTransform>. Each planet: unique fill/gradient. Include a <clipPath> that tracks the innermost planet to create a dynamic 'shadow eclipse' effect on the sun. Zero JS. Zero external CSS. Must loop seamlessly.",
+      "focus": "3+ animateTransform, distinct orbits, clipPath eclipse, no JS/CSS",
+      "checks": ["canvas_800", "three_planets", "animate_transform", "clip_path", "no_script"]
+    },
+    {
+      "id": "macintosh",
+      "title": "Retro Macintosh",
+      "prompt": "Generate a detailed SVG of a classic 1984 Apple Macintosh computer sitting on a desk.",
+      "focus": "isometric/perspective volume, CRT screen, floppy slot, desk shadow",
+      "checks": ["body_parts", "gradients_or_shadows"]
+    },
+    {
+      "id": "chessboard",
+      "title": "Chessboard Without 64 Rects",
+      "prompt": "Design a 400x400 SVG of a chessboard. Do NOT use 64 <rect> elements. Use one <rect> for base + a <pattern> for black squares. Board must be exactly 320x320, centered with a 20px gray border.",
+      "focus": "pattern-based board, one base rect, 320x320 board, 400x400 canvas",
+      "checks": ["canvas_400", "uses_pattern", "few_rects"]
+    },
+    {
+      "id": "cyberpunk-city",
+      "title": "Cyberpunk Cityscape",
+      "prompt": "Generate a detailed SVG of a futuristic cyberpunk cityscape at night with neon signs, towering skyscrapers, and flying cars.",
+      "focus": "depth layers, gradients, glow filters, neon signs, flying cars",
+      "checks": ["layers", "gradients", "glow_filter"]
+    }
+  ]
+}

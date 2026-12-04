@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#0d0d2b"/>
+      <stop offset="100%" stop-color="#020208"/>
+    </radialGradient>
+    <radialGradient id="sunG" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fffde0"/>
+      <stop offset="35%" stop-color="#ffdd30"/>
+      <stop offset="70%" stop-color="#ff8800"/>
+      <stop offset="100%" stop-color="#cc4400"/>
+    </radialGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffaa00" stop-opacity="0.35"/>
+      <stop offset="60%" stop-color="#ff6600" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#ff4400" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p1G" cx="35%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#b0e8ff"/>
+      <stop offset="50%" stop-color="#3399cc"/>
+      <stop offset="100%" stop-color="#1a5276"/>
+    </radialGradient>
+    <radialGradient id="p2G" cx="35%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#ffb347"/>
+      <stop offset="50%" stop-color="#e8520e"/>
+      <stop offset="100%" stop-color="#8b1a00"/>
+    </radialGradient>
+    <radialGradient id="p3G" cx="35%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#e0b0ff"/>
+      <stop offset="50%" stop-color="#7b2d8e"/>
+      <stop offset="100%" stop-color="#3a0a4a"/>
+    </radialGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="bigGlow">
+      <feGaussianBlur stdDeviation="12" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="eclipseClip">
+      <circle cx="400" cy="260" r="14">
+        <animateTransform attributeName="transform" type="rotate"
+          from="0 400 400" to="360 400 400" dur="4s" repeatCount="indefinite"/>
+      </circle>
+    </clipPath>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg)"/>
+
+  <g opacity="0.7">
+    <circle cx="120" cy="80" r="1.2" fill="#fff"/>
+    <circle cx="680" cy="50" r="1" fill="#fff"/>
+    <circle cx="50" cy="300" r="0.8" fill="#fff"/>
+    <circle cx="750" cy="200" r="1.1" fill="#fff"/>
+    <circle cx="200" cy="700" r="0.9" fill="#fff"/>
+    <circle cx="600" cy="750" r="1" fill="#fff"/>
+    <circle cx="350" cy="30" r="0.7" fill="#fff"/>
+    <circle cx="90" cy="550" r="1" fill="#fff"/>
+    <circle cx="720" cy="600" r="0.8" fill="#fff"/>
+    <circle cx="300" cy="770" r="1.1" fill="#fff"/>
+    <circle cx="500" cy="100" r="0.6" fill="#fff"/>
+    <circle cx="150" cy="150" r="0.9" fill="#fff"/>
+    <circle cx="650" cy="350" r="0.7" fill="#fff"/>
+    <circle cx="400" cy="680" r="1" fill="#fff"/>
+    <circle cx="770" cy="450" r="0.8" fill="#fff"/>
+    <circle cx="30" cy="700" r="1" fill="#fff"/>
+    <circle cx="480" cy="760" r="0.6" fill="#fff"/>
+    <circle cx="250" cy="50" r="0.9" fill="#fff"/>
+    <circle cx="550" cy="200" r="0.5" fill="#fff"/>
+    <circle cx="100" cy="420" r="0.8" fill="#fff"/>
+    <circle cx="700" cy="700" r="1" fill="#fff"/>
+    <circle cx="380" cy="150" r="0.7" fill="#fff"/>
+    <circle cx="220" cy="400" r="0.6" fill="#fff"/>
+    <circle cx="580" cy="500" r="0.9" fill="#fff"/>
+    <circle cx="450" cy="350" r="0.5" fill="#fff"/>
+  </g>
+
+  <circle cx="400" cy="400" r="140" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="4 6"/>
+  <circle cx="400" cy="400" r="240" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="4 6"/>
+  <circle cx="400" cy="400" r="340" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="4 6"/>
+
+  <circle cx="400" cy="400" r="100" fill="url(#sunGlow)" filter="url(#bigGlow)"/>
+  <circle cx="400" cy="400" r="55" fill="url(#sunG)" filter="url(#glow)"/>
+
+  <g clip-path="url(#eclipseClip)">
+    <circle cx="400" cy="400" r="55" fill="#000" opacity="0.85"/>
+  </g>
+
+  <g>
+    <animateTransform attributeName="transform" type="rotate"
+      from="0 400 400" to="360 400 400" dur="4s" repeatCount="indefinite"/>
+    <circle cx="400" cy="260" r="12" fill="url(#p1G)" filter="url(#glow)"/>
+  </g>
+
+  <g>
+    <animateTransform attributeName="transform" type="rotate"
+      from="0 400 400" to="360 400 400" dur="10s" repeatCount="indefinite"/>
+    <circle cx="400" cy="160" r="18" fill="url(#p2G)" filter="url(#glow)"/>
+  </g>
+
+  <g>
+    <animateTransform attributeName="transform" type="rotate"
+      from="0 400 400" to="360 400 400" dur="22s" repeatCount="indefinite"/>
+    <circle cx="400" cy="60" r="24" fill="url(#p3G)" filter="url(#glow)"/>
+    <ellipse cx="400" cy="60" rx="36" ry="6" fill="none" stroke="#c890e8" stroke-width="2.5" stroke-opacity="0.5" transform="rotate(-20 400 60)"/>
+  </g>
+</svg>

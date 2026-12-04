@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400" width="500" height="400">
+  <!-- Controller body -->
+  <path d="M250 60 C310 60 370 70 400 100 C430 130 440 170 440 200 C440 240 430 280 410 310 C390 340 360 360 330 360 C310 360 290 340 270 320 C260 310 255 300 250 300 C245 300 240 310 230 320 C210 340 190 360 170 360 C140 360 110 340 90 310 C70 280 60 240 60 200 C60 170 70 130 100 100 C130 70 190 60 250 60 Z" fill="#1a1a1a" stroke="#333" stroke-width="2"/>
+  
+  <!-- Inner body highlight -->
+  <path d="M250 70 C305 70 360 80 388 107 C416 134 428 170 428 200 C428 237 418 274 400 302 C382 330 355 348 330 348 C312 348 294 330 275 312 C263 300 256 290 250 290 C244 290 237 300 225 312 C206 330 188 348 170 348 C145 348 118 330 100 302 C82 274 72 237 72 200 C72 170 84 134 112 107 C140 80 195 70 250 70 Z" fill="#2a2a2a"/>
+  
+  <!-- Left grip texture -->
+  <path d="M100 200 C100 170 110 140 130 120 C145 105 170 90 200 82 L200 180 C200 200 190 220 170 240 C150 260 130 280 120 300 C108 280 100 240 100 200 Z" fill="#222" opacity="0.5"/>
+  
+  <!-- Right grip texture -->
+  <path d="M400 200 C400 170 390 140 370 120 C355 105 330 90 300 82 L300 180 C300 200 310 220 330 240 C350 260 370 280 380 300 C392 280 400 240 400 200 Z" fill="#222" opacity="0.5"/>
+  
+  <!-- Bumpers -->
+  <path d="M140 85 C170 72 210 65 250 65 C290 65 330 72 360 85 L350 95 C325 84 290 78 250 78 C210 78 175 84 150 95 Z" fill="#333" stroke="#444" stroke-width="1"/>
+  
+  <!-- Left thumbstick well -->
+  <circle cx="170" cy="150" r="30" fill="#1a1a1a" stroke="#333" stroke-width="1.5"/>
+  <circle cx="170" cy="150" r="24" fill="#2d2d2d"/>
+  <circle cx="170" cy="150" r="20" fill="#383838"/>
+  <circle cx="170" cy="150" r="18" fill="#333" stroke="#444" stroke-width="0.5"/>
+  <!-- Thumbstick texture dots -->
+  <circle cx="164" cy="144" r="1.5" fill="#444"/>
+  <circle cx="170" cy="142" r="1.5" fill="#444"/>
+  <circle cx="176" cy="144" r="1.5" fill="#444"/>
+  <circle cx="164" cy="150" r="1.5" fill="#444"/>
+  <circle cx="170" cy="150" r="1.5" fill="#444"/>
+  <circle cx="176" cy="150" r="1.5" fill="#444"/>
+  <circle cx="164" cy="156" r="1.5" fill="#444"/>
+  <circle cx="170" cy="158" r="1.5" fill="#444"/>
+  <circle cx="176" cy="156" r="1.5" fill="#444"/>
+  
+  <!-- Right thumbstick well -->
+  <circle cx="300" cy="230" r="26" fill="#1a1a1a" stroke="#333" stroke-width="1.5"/>
+  <circle cx="300" cy="230" r="21" fill="#2d2d2d"/>
+  <circle cx="300" cy="230" r="17" fill="#383838"/>
+  <circle cx="300" cy="230" r="15" fill="#333" stroke="#444" stroke-width="0.5"/>
+  <circle cx="295" cy="225" r="1.5" fill="#444"/>
+  <circle cx="300" cy="223" r="1.5" fill="#444"/>
+  <circle cx="305" cy="225" r="1.5" fill="#444"/>
+  <circle cx="295" cy="230" r="1.5" fill="#444"/>
+  <circle cx="300" cy="230" r="1.5" fill="#444"/>
+  <circle cx="305" cy="230" r="1.5" fill="#444"/>
+  <circle cx="295" cy="235" r="1.5" fill="#444"/>
+  <circle cx="300" cy="237" r="1.5" fill="#444"/>
+  <circle cx="305" cy="235" r="1.5" fill="#444"/>
+  
+  <!-- D-pad -->
+  <g transform="translate(200, 230)">
+    <!-- D-pad base circle -->
+    <circle cx="0" cy="0" r="28" fill="#1a1a1a" stroke="#333" stroke-width="1"/>
+    <!-- Up -->
+    <path d="M-8,-24 L-8,-10 L-10,-10 L-10,-8 L-24,-8 L-24,8 L-10,8 L-10,10 L-8,10 L-8,24 L8,24 L8,10 L10,10 L10,8 L24,8 L24,-8 L10,-8 L10,-10 L8,-10 L8,-24 Z" fill="#333" stroke="#444" stroke-width="0.5" transform="rotate(0)"/>
+    <!-- D-pad cross shape -->
+    <rect x="-8" y="-24" width="16" height="48" rx="2" fill="#333" stroke="#444" stroke-width="0.5"/>
+    <rect x="-24" y="-8" width="48" height="16" rx="2" fill="#333" stroke="#444" stroke-width="0.5"/>
+    <!-- D-pad center -->
+    <circle cx="0" cy="0" r="5" fill="#2a2a2a"/>
+    <!-- D-pad arrows -->
+    <polygon points="0,-18 -4,-12 4,-12" fill="#555"/>
+    <polygon points="0,18 -4,12 4,12" fill="#555"/>
+    <polygon points="-18,0 -12,-4 -12,4" fill="#555"/>
+    <polygon points="18,0 12,-4 12,4" fill="#555"/>
+  </g>
+  
+  <!-- ABXY Buttons -->
+  <!-- A button (bottom) - Green -->
+  <circle cx="340" cy="170" r="12" fill="#1a1a1a" stroke="#333" stroke-width="1"/>
+  <circle cx="340" cy="170" r="10" fill="#2d2d2d"/>
+  <circle cx="340" cy="170" r="9" fill="#333" stroke="#444" stroke-width="0.5"/>
+  <text x="340" y="174" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#4a4">A</text>
+  
+  <!-- B button (right) - Red -->
+  <circle cx="365" cy="145" r="12" fill="#1a1a1a" stroke="#333" stroke-width="1"/>
+  <circle cx="365" cy="145" r="10" fill="#2d2d2d"/>
+  <circle cx="365" cy="145" r="9" fill="#333" stroke="#444" stroke-width="0.5"/>
+  <text x="365" y="149" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#a44">B</text>
+  
+  <!-- X button (left) - Blue -->
+  <circle cx="315" cy="145" r="12" fill="#1a1a1a" stroke="#333" stroke-width="1"/>
+  <circle cx="315" cy="145" r="10" fill="#2d2d2d"/>
+  <circle cx="315" cy="145" r="9" fill="#333" stroke="#444" stroke-width="0.5"/>
+  <text x="315" y="149" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#44a">X</text>
+  
+  <!-- Y button (top) - Yellow -->
+  <circle cx="340" cy="120" r="12" fill="#1a1a1a" stroke="#333" stroke-width="1"/>
+  <circle cx="340" cy="120" r="10" fill="#2d2d2d"/>
+  <circle cx="340" cy="120" r="9" fill="#333" stroke="#444" stroke-width="0.5"/>
+  <text x="340" y="124" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#aa4">Y</text>
+  
+  <!-- Xbox button (center top) -->
+  <circle cx="250" cy="105" r="16" fill="#1a1a1a" stroke="#333" stroke-width="1.5"/>
+  <circle cx="250" cy="105" r="13" fill="#2d2d2d"/>
+  <circle cx="250" cy="105" r="12" fill="#1a1a1a" stroke="#4a4" stroke-width="1.5"/>
+  <!-- Xbox logo X -->
+  <text x="250" y="110" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#4a4">X</text>
+  
+  <!-- Menu button -->
+  <circle cx="280" cy="140" r="6" fill="#333" stroke="#444" stroke-width="0.5"/>
+  <line x1="277" y1="138" x2="283" y2="138" stroke="#666" stroke-width="1"/>
+  <line x1="277" y1="140" x2="283" y2="140" stroke="#666" stroke-width="1"/>
+  <line x1="277" y1="142" x2="283" y2="142" stroke="#666" stroke-width="1"/>
+  
+  <!-- View button -->
+  <circle cx="220" cy="140" r="6" fill="#333" stroke="#444" stroke-width="0.5"/>
+  <rect x="216" y="137" width="5" height="4" rx="0.5" fill="none" stroke="#666" stroke-width="0.8"/>
+  <rect x="219" y="139" width="5" height="4" rx="0.5" fill="none" stroke="#666" stroke-width="0.8"/>
+  
+  <!-- Share button (center bottom) -->
+  <circle cx="250" cy="165" r="5" fill="#333" stroke="#444" stroke-width="0.5"/>
+  <path d="M248,167 L250,163 L252,167 M250,163 L250,168" fill="none" stroke="#666" stroke-width="0.8"/>
+  
+  <!-- Left trigger area -->
+  <path d="M155 85 C165 78 180 73 195 70 L195 80 C182 83 170 87 160 93 Z" fill="#333" stroke="#444" stroke-width="0.5"/>
+  
+  <!-- Right trigger area -->
+  <path d="M345 85 C335 78 320 73 305 70 L305 80 C318 83 330 87 340 93 Z" fill="#333" stroke="#444" stroke-width="0.5"/>
+  
+  <!-- Speaker grille dots -->
+  <g fill="#333" opacity="0.6">
+    <circle cx="240" cy="190" r="1.5"/>
+    <circle cx="245" cy="190" r="1.5"/>
+    <circle cx="250" cy="190" r="1.5"/>
+    <circle cx="255" cy="190" r="1.5"/>
+    <circle cx="260" cy="190" r="1.5"/>
+    <circle cx="240" cy="195" r="1.5"/>
+    <circle cx="245" cy="195" r="1.5"/>
+    <circle cx="250" cy="195" r="1.5"/>
+    <circle cx="255" cy="195" r="1.5"/>
+    <circle cx="260" cy="195" r="1.5"/>
+    <circle cx="240" cy="200" r="1.5"/>
+    <circle cx="245" cy="200" r="1.5"/>
+    <circle cx="250" cy="200" r="1.5"/>
+    <circle cx="255" cy="200" r="1.5"/>
+    <circle cx="260" cy="200" r="1.5"/>
+  </g>
+  
+  <!-- Subtle edge highlights -->
+  <path d="M250 62 C308 62 366 72 396 102 C426 132 438 170 438 200" fill="none" stroke="#444" stroke-width="0.5" opacity="0.3"/>
+  <path d="M250 62 C192 62 134 72 104 102 C74 132 62 170 62 200" fill="none" stroke="#444" stroke-width="0.5" opacity="0.3"/>
+</svg>

@@ -25,6 +25,8 @@ quantization, one session.
 | 32k prefill | ~3,260 tok/s · 9.9 s |
 | Reasoning effort | low 19/20 · high 20/20 · xhigh 20/20 |
 | Thinking off | 17/20 · ~60% fewer tokens |
+| SVG (thinking off) | 5/6 valid · 3/3 structural checks on 4 prompts |
+| SVG xhigh (1 sample) | 2/2 · 4,532 tokens |
 
 Detailed artifacts:
 
@@ -32,6 +34,7 @@ Detailed artifacts:
 - [Context + needle report](benchmarks/2026-12-04_context-32k/report.md)
 - [Reasoning effort report](benchmarks/2026-12-04_reasoning-effort/report.md)
 - [Thinking off vs on report](benchmarks/2026-12-04_thinking-off-vs-on/report.md)
+- [SVG generation report](benchmarks/2026-12-04_svg-off/report.md)
 - [Chat traps report](benchmarks/2026-12-04_chat-traps-20/report.md)
 - [Machine spec (JSON)](benchmarks/specs.json)
 
@@ -261,6 +264,41 @@ work; keep it on for math, logic, and strict constraints.
 Raw data: [`report.md`](benchmarks/2026-12-04_thinking-off-vs-on/report.md),
 [`results.json`](benchmarks/2026-12-04_thinking-off-vs-on/results.json).
 
+## SVG generation (thinking off)
+
+Six zero-shot/structured SVG prompts, run with thinking off. The xhigh run was
+stopped after its first prompt at your request, so the table includes the full
+off set plus one xhigh bicycle sample. Cap: 12,288 tokens.
+
+| Prompt | Mode | Valid | Checks | Tokens | Time | Note |
+|---|---|---|---:|---:|---:|---|
+| Bicycle | off | yes | 2/2 | 2,441 | 23.3 s | Frame, two wheels, chain/chainring |
+| Xbox controller | off | yes | 2/2 | 4,426 | 42.0 s | Body and ABXY labels present, but the button cluster is shifted |
+| Orrery | off | yes | 5/5 | 2,132 | 20.6 s | 800×800, 3 orbits, animateTransform, clipPath |
+| Macintosh | off | yes | 2/2 | 7,667 | 76.6 s | CRT, floppy drive, keyboard, mouse, desk shadow |
+| Chessboard | off | yes | 3/3 | 222 | 2.5 s | One pattern, few rects, 400×400 |
+| Cyberpunk city | off | no | 0/3 | 12,288 | 122.1 s | Hit the output cap before closing the SVG |
+| Bicycle | xhigh | yes | 2/2 | 4,532 | 43.2 s | Cleaner silhouette, less drivetrain detail |
+
+**What stands out:**
+
+- The classic short prompts still work: the bicycle and Xbox controller are
+  recognizable, and the Macintosh is the most detailed output.
+- The chessboard is the efficiency win: **222 tokens** with a `<pattern>` instead
+  of 64 rects.
+- The orrery met every structural constraint: 3 planets, 3+ `animateTransform`,
+  a `clipPath`, no JS, no external CSS.
+- The cyberpunk prompt is too large for one shot at this cap. Thinking off
+  generated 12,288 tokens of unfinished SVG and never closed the root element.
+- The one xhigh bicycle used ~86% more tokens and ~1.85× the time for the same
+  2/2 structural score. It looks slightly cleaner but lacks the off version's
+  chain and spokes.
+
+Preview images are rendered with headless Chrome; animations show their first
+frame. Structural checks measure presence, not aesthetics.
+
+Report: [`benchmarks/2026-12-04_svg-off/report.md`](benchmarks/2026-12-04_svg-off/report.md).
+
 ## Reproduce the benchmarks
 
 All Python runners use only the standard library and auto-discover the newest
@@ -287,6 +325,9 @@ python scripts/benchmark_reasoning_effort.py --tag my-effort-matrix
 # Thinking off vs on
 python scripts/benchmark_thinking_mode.py --tag my-thinking-mode
 
+# SVG generation: thinking off (add --modes xhigh for the slow path)
+python scripts/benchmark_svg_generation.py --modes off --tag my-svg-off
+
 # Machine spec snapshot
 powershell -NoProfile -ExecutionPolicy Bypass `
   -File scripts/collect_specs.ps1 -OutFile benchmarks/specs.json
@@ -302,6 +343,7 @@ scripts/
   benchmark_context.py        # context scaling + needle recall
   benchmark_reasoning_effort.py # low/high/xhigh trade-off
   benchmark_thinking_mode.py  # thinking off vs on
+  benchmark_svg_generation.py # SVG generation, off vs xhigh
   run_chat_traps.py           # chat-trap subtest runner
   collect_specs.ps1           # hardware/software spec collector
 docs/
@@ -314,6 +356,7 @@ benchmarks/
   2026-12-04_chat-traps-20/   # report.md, results.json, summary.csv
   2026-12-04_reasoning-effort/ # report.md, results.json, summary.csv
   2026-12-04_thinking-off-vs-on/ # report.md, results.json, summary.csv
+  2026-12-04_svg-off/         # report.md, svg/, previews/, results.json
 ```
 
 ## Limitations and next steps

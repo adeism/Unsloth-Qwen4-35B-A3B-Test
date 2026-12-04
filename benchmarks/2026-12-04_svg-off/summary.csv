@@ -1,0 +1,7 @@
+id,mode,valid,score,total_checks,completion_tokens,elapsed_sec,finish_reason,bytes
+bicycle,off,True,2,2,2441,23.34,stop,5176
+xbox-controller,off,True,2,2,4426,42.03,stop,8051
+orrery,off,True,5,5,2132,20.62,stop,4946
+macintosh,off,True,2,2,7667,76.61,stop,15474
+chessboard,off,True,3,3,222,2.52,stop,490
+cyberpunk-city,off,False,0,0,12288,122.08,length,0

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <!-- Background -->
+  <rect width="800" height="500" fill="#f0f4f8"/>
+  
+  <!-- Ground line -->
+  <line x1="0" y1="420" x2="800" y2="420" stroke="#888" stroke-width="2"/>
+  
+  <!-- Rear Wheel -->
+  <circle cx="220" cy="340" r="80" fill="none" stroke="#333" stroke-width="5"/>
+  <circle cx="220" cy="340" r="75" fill="none" stroke="#555" stroke-width="1"/>
+  <circle cx="220" cy="340" r="10" fill="#333" stroke="#222" stroke-width="2"/>
+  <!-- Rear spokes -->
+  <line x1="220" y1="260" x2="220" y2="420" stroke="#666" stroke-width="1"/>
+  <line x1="140" y1="340" x2="300" y2="340" stroke="#666" stroke-width="1"/>
+  <line x1="163" y1="283" x2="277" y2="397" stroke="#666" stroke-width="1"/>
+  <line x1="277" y1="283" x2="163" y2="397" stroke="#666" stroke-width="1"/>
+  <line x1="145" y1="310" x2="295" y2="370" stroke="#666" stroke-width="0.8"/>
+  <line x1="145" y1="370" x2="295" y2="310" stroke="#666" stroke-width="0.8"/>
+  <line x1="190" y1="263" x2="250" y2="417" stroke="#666" stroke-width="0.8"/>
+  <line x1="250" y1="263" x2="190" y2="417" stroke="#666" stroke-width="0.8"/>
+  
+  <!-- Front Wheel -->
+  <circle cx="580" cy="340" r="80" fill="none" stroke="#333" stroke-width="5"/>
+  <circle cx="580" cy="340" r="75" fill="none" stroke="#555" stroke-width="1"/>
+  <circle cx="580" cy="340" r="10" fill="#333" stroke="#222" stroke-width="2"/>
+  <!-- Front spokes -->
+  <line x1="580" y1="260" x2="580" y2="420" stroke="#666" stroke-width="1"/>
+  <line x1="500" y1="340" x2="660" y2="340" stroke="#666" stroke-width="1"/>
+  <line x1="523" y1="283" x2="637" y2="397" stroke="#666" stroke-width="1"/>
+  <line x1="637" y1="283" x2="523" y2="397" stroke="#666" stroke-width="1"/>
+  <line x1="505" y1="310" x2="655" y2="370" stroke="#666" stroke-width="0.8"/>
+  <line x1="505" y1="370" x2="655" y2="310" stroke="#666" stroke-width="0.8"/>
+  <line x1="550" y1="263" x2="610" y2="417" stroke="#666" stroke-width="0.8"/>
+  <line x1="610" y1="263" x2="550" y2="417" stroke="#666" stroke-width="0.8"/>
+  
+  <!-- Chain stay (rear axle to bottom bracket) -->
+  <line x1="220" y1="340" x2="370" y2="350" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
+  
+  <!-- Seat stay (rear axle to seat tube top) -->
+  <line x1="220" y1="340" x2="340" y2="230" stroke="#c0392b" stroke-width="4" stroke-linecap="round"/>
+  
+  <!-- Seat tube -->
+  <line x1="340" y1="230" x2="370" y2="350" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
+  
+  <!-- Down tube (bottom bracket to head tube) -->
+  <line x1="370" y1="350" x2="510" y2="260" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
+  
+  <!-- Top tube (seat tube top to head tube top) -->
+  <line x1="340" y1="230" x2="510" y2="240" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
+  
+  <!-- Head tube -->
+  <line x1="510" y1="240" x2="515" y2="270" stroke="#c0392b" stroke-width="6" stroke-linecap="round"/>
+  
+  <!-- Fork -->
+  <line x1="515" y1="270" x2="580" y2="340" stroke="#555" stroke-width="4" stroke-linecap="round"/>
+  
+  <!-- Fork crown / steerer -->
+  <line x1="510" y1="240" x2="515" y2="225" stroke="#555" stroke-width="4" stroke-linecap="round"/>
+  
+  <!-- Handlebar stem -->
+  <line x1="510" y1="225" x2="540" y2="215" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+  
+  <!-- Handlebars -->
+  <path d="M540,215 Q555,210 555,225 Q555,240 545,245" fill="none" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+  
+  <!-- Handlebar grips -->
+  <line x1="545" y1="245" x2="548" y2="252" stroke="#222" stroke-width="5" stroke-linecap="round"/>
+  
+  <!-- Seat post -->
+  <line x1="340" y1="230" x2="330" y2="200" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+  
+  <!-- Seat -->
+  <ellipse cx="325" cy="195" rx="25" ry="8" fill="#222" stroke="#111" stroke-width="1"/>
+  
+  <!-- Bottom bracket circle -->
+  <circle cx="370" cy="350" r="12" fill="#444" stroke="#333" stroke-width="2"/>
+  
+  <!-- Chainring -->
+  <circle cx="370" cy="350" r="20" fill="none" stroke="#555" stroke-width="2"/>
+  <circle cx="370" cy="350" r="18" fill="none" stroke="#666" stroke-width="0.5"/>
+  
+  <!-- Rear sprocket -->
+  <circle cx="220" cy="340" r="14" fill="none" stroke="#555" stroke-width="2"/>
+  
+  <!-- Chain (top) -->
+  <path d="M234,336 L350,332" fill="none" stroke="#444" stroke-width="2" stroke-dasharray="3,2"/>
+  <!-- Chain (bottom) -->
+  <path d="M234,344 L350,368" fill="none" stroke="#444" stroke-width="2" stroke-dasharray="3,2"/>
+  
+  <!-- Pedal crank (right) -->
+  <line x1="370" y1="350" x2="395" y2="380" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+  <!-- Right pedal -->
+  <rect x="389" y="377" width="18" height="6" rx="2" fill="#333" stroke="#222" stroke-width="1"/>
+  
+  <!-- Pedal crank (left) -->
+  <line x1="370" y1="350" x2="345" y2="320" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+  <!-- Left pedal -->
+  <rect x="333" y="317" width="18" height="6" rx="2" fill="#333" stroke="#222" stroke-width="1"/>
+  
+  <!-- Reflectors on wheels -->
+  <circle cx="220" cy="265" r="3" fill="#e74c3c" opacity="0.8"/>
+  <circle cx="580" cy="265" r="3" fill="#e74c3c" opacity="0.8"/>
+</svg>
