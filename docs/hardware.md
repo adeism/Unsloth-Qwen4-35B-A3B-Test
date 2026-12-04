@@ -27,7 +27,7 @@ The two virtual displays (`USB Mobile Monitor Virtual Display` and
 
 **RTX 4090, 24 GB.** The Q4_K_XL GGUF is about 36.2 GB, so the model does not
 fit in VRAM. Unsloth Studio runs it with automatic fitting (`--fit on`) and a
-host-side MoE cache (`--cache-ram 14004` MiB). Decode still reaches roughly
+host-side MoE cache (`--cache-ram 14180` MiB). Decode still reaches roughly
 90-100 tok/s because the model is sparse: about 3 B parameters are active per
 token even though the checkpoint holds 56.4 B.
 

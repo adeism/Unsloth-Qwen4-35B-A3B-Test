@@ -28,6 +28,7 @@ import csv
 import json
 import os
 import platform
+import re
 import shutil
 import statistics
 import subprocess
@@ -67,6 +68,25 @@ def find_api_key(explicit: str | None, key_file: str | None) -> str | None:
         if candidates:
             return candidates[0].read_text(encoding="utf-8").strip()
     return os.environ.get("LLAMA_API_KEY")
+
+
+def find_base_url(explicit: str | None) -> str:
+    """Pakai URL eksplisit, atau deteksi port llama-server Unsloth yang aktif."""
+    if explicit:
+        return explicit
+    try:
+        out = subprocess.run(
+            ["powershell", "-NoProfile", "-Command",
+             "(Get-CimInstance Win32_Process -Filter \"Name='llama-server.exe'\").CommandLine"],
+            capture_output=True, text=True, timeout=15,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+        match = re.search(r"--port\s+(\d+)", out.stdout or "")
+        if match:
+            return f"http://127.0.0.1:{match.group(1)}/v1"
+    except Exception:
+        pass
+    return "http://127.0.0.1:8000/v1"
 
 
 def http_json(url: str, payload: dict | None, api_key: str | None, timeout: int = 900) -> dict:
@@ -371,7 +391,7 @@ def summarize(rows: list[dict]) -> list[dict]:
 
 def main():
     ap = argparse.ArgumentParser(description="Speedtest model via API OpenAI-compatible")
-    ap.add_argument("--base-url", default="http://127.0.0.1:64653/v1")
+    ap.add_argument("--base-url", default=None)
     ap.add_argument("--model", default="unsloth/Qwen4-35B-A3B-GGUF")
     ap.add_argument("--api-key", default=None)
     ap.add_argument("--api-key-file", default=None)
@@ -389,16 +409,17 @@ def main():
     if unknown:
         ap.error(f"skenario tidak dikenal: {unknown}. Pilih dari {list(SCENARIOS)}")
 
+    base_url = find_base_url(args.base_url)
     api_key = find_api_key(args.api_key, args.api_key_file)
     tag = args.tag or time.strftime("speedtest-%Y%m%d-%H%M%S")
     outdir = Path(args.outdir) / tag
     outdir.mkdir(parents=True, exist_ok=True)
 
-    print(f"Backend : {args.base_url}")
+    print(f"Backend : {base_url}")
     print(f"Model   : {args.model}")
     print(f"API key : {'ada' if api_key else 'TIDAK ADA (server mungkin menolak)'}")
     print(f"Output  : {outdir}")
-    props = get_props(args.base_url, api_key)
+    props = get_props(base_url, api_key)
     env = system_info()
     print(f"GPU     : {env.get('gpu_name', env.get('gpu'))} / {env.get('vram_mib', 0):.0f} MiB")
     print(f"Model ctx={props.get('n_ctx')} ftype={props.get('model_ftype')} build={props.get('build_info')}\n")
@@ -415,13 +436,13 @@ def main():
             print(f"== {name}: {sc['desc']} ==")
             if not args.no_warmup:
                 t0 = time.perf_counter()
-                run_once(args.base_url, args.model, api_key,
+                run_once(base_url, args.model, api_key,
                          build_prompt(name, sc["prompt_words"]), sc["max_tokens"],
                          args.timeout, None)
                 print(f"  warmup {time.perf_counter() - t0:.2f}s (dibuang)")
             for i in range(1, args.repeats + 1):
                 prompt = build_prompt(name, sc["prompt_words"])
-                r = run_once(args.base_url, args.model, api_key, prompt,
+                r = run_once(base_url, args.model, api_key, prompt,
                              sc["max_tokens"], args.timeout, gpu)
                 r["scenario"] = name
                 r["run"] = i
@@ -437,7 +458,7 @@ def main():
     (outdir / "report.md").write_text(report, encoding="utf-8")
     (outdir / "benchmark.json").write_text(
         json.dumps({"tag": tag, "timestamp": datetime.now(timezone.utc).isoformat(),
-                    "base_url": args.base_url, "model": args.model,
+                    "base_url": base_url, "model": args.model,
                     "environment": env, "server_props": props,
                     "scenarios": {k: SCENARIOS[k] for k in names},
                     "repeats": args.repeats, "runs": rows, "summary": summary},

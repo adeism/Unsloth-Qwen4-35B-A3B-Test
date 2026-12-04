@@ -1,0 +1,4 @@
+effort,total,pass,fail,review,pass_rate,total_completion_tokens,median_completion_tokens,median_latency_sec,total_latency_sec,median_decode_tps,tokens_per_pass,truncated
+low,20,19,1,0,95.0,6577,186.0,2.08,68.9,102.0,346.0,0
+high,20,20,0,0,100.0,11600,334.0,3.62,115.6,103.1,580.0,0
+xhigh,20,20,0,0,100.0,11842,422.0,3.92,113.2,111.7,592.0,0

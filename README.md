@@ -2,8 +2,8 @@
 
 Hands-on notes from running **Qwen4-35B-A3B** locally with **Unsloth Studio
 Desktop** on a single RTX 4090 machine. The repo contains the full machine
-spec, the runtime configuration, a speed benchmark, and a chat-trap reasoning
-subtest.
+spec, the runtime configuration, a speed benchmark, a context/needle test, a
+reasoning-effort comparison, and a twenty-case chat-trap subtest.
 
 This is a field report, not a controlled lab benchmark: one machine, one
 quantization, one session.
@@ -21,10 +21,15 @@ quantization, one session.
 | VRAM peak | 23,694 MiB of 24,564 MiB |
 | GPU power / temp peak | 203 W / 50 °C |
 | Chat traps | **20/20 pass** with thinking on |
+| Context recall | **12/12** at 4k–32k tokens, needle at 10/50/90% |
+| 32k prefill | ~3,260 tok/s · 9.9 s |
+| Reasoning effort | low 19/20 · high 20/20 · xhigh 20/20 |
 
 Detailed artifacts:
 
 - [Speed benchmark report](benchmarks/2026-12-04_speedtest-awal/report.md)
+- [Context + needle report](benchmarks/2026-12-04_context-32k/report.md)
+- [Reasoning effort report](benchmarks/2026-12-04_reasoning-effort/report.md)
 - [Chat traps report](benchmarks/2026-12-04_chat-traps-20/report.md)
 - [Machine spec (JSON)](benchmarks/specs.json)
 
@@ -49,7 +54,7 @@ Full details and why each part matters: [docs/hardware.md](docs/hardware.md).
 | Quantization | `UD-Q4_K_XL` (`Q4_K - Medium`) |
 | Parameters | 56.4 B total, ~3 B active per token (MoE) |
 | Modalities | text, image, video (`mmproj-F16.gguf`) |
-| Context | 145,152 tokens total, 4 parallel slots (~36k per request) |
+| Context | ~145k–149k tokens total, 4 parallel slots (~36k–37k per request) |
 | Attention | Flash attention on |
 | Speculative decoding | Off (`--spec-type none`) |
 | App | Unsloth Studio Desktop `0.1.929-beta` |
@@ -62,7 +67,7 @@ Setup details, exact `llama-server` flags, and API access:
 
 **Loading a 36 GB model on a 24 GB GPU works, with a caveat.** The checkpoint is
 larger than VRAM, so Studio fits what it can and keeps a host-side MoE cache
-(`--cache-ram 14004` MiB). The model is sparse, so decode still lands around
+(`--cache-ram 14180` MiB). The model is sparse, so decode still lands around
 90–100 tok/s. This is the difference between a dense 35B model, which would be
 much slower at this size, and an MoE model with ~3 B active parameters.
 
@@ -118,6 +123,32 @@ prefill rate looks low.
 Raw data: [`benchmark.json`](benchmarks/2026-12-04_speedtest-awal/benchmark.json),
 [`summary.csv`](benchmarks/2026-12-04_speedtest-awal/summary.csv).
 
+## Context scaling and needle recall
+
+How far can this machine actually go before the per-slot context limit? The
+server runs a 149,248-token total context across 4 slots, so each request gets
+about 37k. The test uses 4k / 8k / 16k / 32k prompts with a random
+`SAMPLE-XXXXX-0000` label hidden at 10%, 50%, and 90% depth. Thinking is off, so
+this measures retrieval, not reasoning.
+
+| Prompt tokens | Prefill tok/s | Prefill time | Needle recall |
+|---:|---:|---:|---:|
+| 4,142 | 2,417 | 1.71 s | 3/3 |
+| 8,189 | 2,817 | 2.91 s | 3/3 |
+| 16,278 | 3,098 | 5.26 s | 3/3 |
+| 32,459 | 3,264 | 9.95 s | 3/3 |
+
+**12/12 recall.** The model found the label at every depth and size, including
+the middle of a 32k-token prompt. Prefill scales cleanly: about 1.7 s at 4k and
+10 s at 32k, with VRAM peaking at 23,714 MiB.
+
+Caveat: 32k is near the current per-request ceiling. Testing 64k or 128k would
+require restarting Studio with fewer parallel slots; that was not done here.
+One probe per cell is a smoke test, not a statistical estimate.
+
+Raw data: [`report.md`](benchmarks/2026-12-04_context-32k/report.md),
+[`results.json`](benchmarks/2026-12-04_context-32k/results.json).
+
 ## Chat traps subtest
 
 Twenty short questions where the attractive answer is wrong: tokenization traps,
@@ -167,24 +198,60 @@ Caveat: a pass means the final answer was correct. It does not prove the
 reasoning was sound, and these twenty cases are a smoke test, not a reasoning
 benchmark.
 
+## Reasoning effort: low vs high vs xhigh
+
+Same 20 traps, same model, thinking on; the only change is the reasoning
+budget. Each answer is capped at 6,144 tokens. This shows what extra thinking
+actually buys on this machine.
+
+| Effort | Score | Total tokens | Median tokens | Median latency | Total time | Tokens per pass |
+|---|---:|---:|---:|---:|---:|---:|
+| low | 19/20 | 6,577 | 186 | 2.08 s | 68.9 s | 346 |
+| high | 20/20 | 11,600 | 334 | 3.62 s | 115.6 s | 580 |
+| xhigh | 20/20 | 11,842 | 422 | 3.92 s | 113.2 s | 592 |
+
+**Low is the cheap mode.** It uses about 43% fewer tokens and is roughly 1.7×
+faster at the median, but it missed the dead-cat trap: it answered "50% by the
+thought experiment's design" before hedging, instead of the required 0%.
+
+**High is the practical default.** It passed all 20, with about 1.8× the token
+cost of low and ~1.7× the median latency.
+
+**xhigh bought nothing here.** It also passed 20/20, but used slightly more
+tokens than high (11,842 vs 11,600) and had a higher median latency. On this
+suite, high is the better daily setting; xhigh is only worth trying when high
+actually fails a task.
+
+One grader fix was needed: the high run initially flagged the farmer-goat answer
+because the pattern `return` matched the correct phrase "no return trips". After
+tightening that pattern, the stored results were regraded. Both the raw answer
+and the final verdict are in `results.json`.
+
+Raw data: [`report.md`](benchmarks/2026-12-04_reasoning-effort/report.md),
+[`results.json`](benchmarks/2026-12-04_reasoning-effort/results.json).
+
 ## Reproduce the benchmarks
 
 All Python runners use only the standard library and auto-discover the newest
-Unsloth Studio API key. Pass `--base-url` and `--model` if your port or alias
-differs.
+Unsloth Studio API key and the active `llama-server` port. Pass `--base-url` and
+`--model` if your setup differs.
 
 ```powershell
 # Full speed benchmark: 4 scenarios x 3 runs + warmup
 python scripts/benchmark_speed.py `
-  --base-url http://127.0.0.1:64653/v1 `
   --model unsloth/Qwen4-35B-A3B-GGUF `
   --repeats 3 --tag my-speedtest
 
 # Chat traps: 20 cases, thinking on
 python scripts/run_chat_traps.py `
-  --base-url http://127.0.0.1:64653/v1 `
   --model unsloth/Qwen4-35B-A3B-GGUF `
   --thinking on --tag my-chat-traps
+
+# Context scaling + needle recall (4k-32k)
+python scripts/benchmark_context.py --tag my-context
+
+# Reasoning effort matrix: low/high/xhigh x 20 traps
+python scripts/benchmark_reasoning_effort.py --tag my-effort-matrix
 
 # Machine spec snapshot
 powershell -NoProfile -ExecutionPolicy Bypass `
@@ -195,9 +262,11 @@ powershell -NoProfile -ExecutionPolicy Bypass `
 
 ```
 prompts/
-  chat_traps.json             # 10 chat-trap cases + regex graders
+  chat_traps.json             # 20 chat-trap cases + regex graders
 scripts/
   benchmark_speed.py          # prefill/decode/TTFT benchmark
+  benchmark_context.py        # context scaling + needle recall
+  benchmark_reasoning_effort.py # low/high/xhigh trade-off
   run_chat_traps.py           # chat-trap subtest runner
   collect_specs.ps1           # hardware/software spec collector
 docs/
@@ -206,16 +275,21 @@ docs/
 benchmarks/
   specs.json                  # captured machine spec
   2026-12-04_speedtest-awal/  # report.md, benchmark.json, summary.csv
+  2026-12-04_context-32k/     # report.md, results.json, summary.csv
   2026-12-04_chat-traps-20/   # report.md, results.json, summary.csv
+  2026-12-04_reasoning-effort/ # report.md, results.json, summary.csv
 ```
 
 ## Limitations and next steps
 
-- Only one machine and one quantization; no cross-GPU comparison yet.
+- Only one machine and one quantization; no cross-GPU comparison.
+- Context was tested to 32k per request. 64k–128k needs fewer parallel slots, so
+  it was not changed for this report.
 - Single-request throughput only. The server has 4 slots, but concurrency was
   not tested.
+- Reasoning-effort results are one run per case; 20 cases is a smoke test, not a
+  statistical estimate.
 - No cold-start/load-time measurement.
 - Vision is enabled but was not benchmarked.
-- Next: enable the 5200 MT/s RAM profile and rerun to see whether decode moves;
-  test concurrent requests; add a longer-context decode test; run the chat traps
-  with thinking off to isolate reflex answers.
+- Next: test concurrency at 2 and 4 slots; run a vision screenshot-to-code test;
+  enable the 5200 MT/s RAM profile and rerun the speed benchmark.

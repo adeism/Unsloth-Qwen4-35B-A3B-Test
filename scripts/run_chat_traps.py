@@ -26,7 +26,7 @@ from pathlib import Path
 SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPT_DIR))
 
-from benchmark_speed import find_api_key, get_props, http_json, system_info  # noqa: E402
+from benchmark_speed import find_api_key, find_base_url, get_props, http_json, system_info  # noqa: E402
 
 ROOT = SCRIPT_DIR.parent
 CASES_FILE = ROOT / "prompts" / "chat_traps.json"
@@ -115,7 +115,8 @@ def grade(case: dict, answer: str, content: str = "") -> tuple[str, str]:
 
 
 def run_case(case: dict, base_url: str, model: str, api_key: str | None,
-             max_tokens: int, thinking: str, timeout: int) -> dict:
+             max_tokens: int, thinking: str, timeout: int,
+             reasoning_effort: str | None = None) -> dict:
     system_prompt = case["system_prompt"] if "system_prompt" in case else SYSTEM_PROMPT
     messages = []
     if system_prompt:
@@ -129,10 +130,15 @@ def run_case(case: dict, base_url: str, model: str, api_key: str | None,
         "temperature": 0,
         "stream": False,
     }
+    kwargs = {}
     if thinking == "on":
-        payload["chat_template_kwargs"] = {"enable_thinking": True}
+        kwargs["enable_thinking"] = True
     elif thinking == "off":
-        payload["chat_template_kwargs"] = {"enable_thinking": False}
+        kwargs["enable_thinking"] = False
+    if reasoning_effort:
+        kwargs["reasoning_effort"] = reasoning_effort
+    if kwargs:
+        payload["chat_template_kwargs"] = kwargs
 
     t0 = time.perf_counter()
     try:
@@ -166,6 +172,9 @@ def run_case(case: dict, base_url: str, model: str, api_key: str | None,
         "reason": reason,
         "content": content,
         "reasoning": reasoning,
+        "reasoning_effort": reasoning_effort,
+        "reasoning_chars": len(reasoning),
+        "content_chars": len(content),
         "finish_reason": choice.get("finish_reason"),
         "elapsed_sec": round(elapsed, 2),
         "completion_tokens": usage.get("completion_tokens"),
@@ -175,7 +184,7 @@ def run_case(case: dict, base_url: str, model: str, api_key: str | None,
 
 
 def make_report(tag: str, env: dict, props: dict, results: list[dict],
-                thinking: str, max_tokens: int) -> str:
+                thinking: str, max_tokens: int, reasoning_effort: str | None = None) -> str:
     now = datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%d %H:%M %Z")
     passed = sum(1 for r in results if r["verdict"] == "PASS")
     failed = sum(1 for r in results if r["verdict"] == "FAIL")
@@ -187,7 +196,7 @@ def make_report(tag: str, env: dict, props: dict, results: list[dict],
         f"Run: **{now}**  ",
         f"Backend: Unsloth Studio Desktop (llama.cpp)  ",
         f"Model: `{props.get('model_alias')}` ({props.get('model_ftype')})  ",
-        f"Thinking: **{thinking}** · max output: {max_tokens} token · temperature 0",
+        f"Thinking: **{thinking}** · reasoning effort: **{reasoning_effort or 'server default'}** · max output: {max_tokens} token · temperature 0",
         "",
         "## Score",
         "",
@@ -252,13 +261,14 @@ def main():
         pass
 
     ap = argparse.ArgumentParser(description="Run the chat-traps subtest")
-    ap.add_argument("--base-url", default="http://127.0.0.1:64653/v1")
+    ap.add_argument("--base-url", default=None)
     ap.add_argument("--model", default="unsloth/Qwen4-35B-A3B-GGUF")
     ap.add_argument("--api-key", default=None)
     ap.add_argument("--api-key-file", default=None)
     ap.add_argument("--tag", default=None)
     ap.add_argument("--max-tokens", type=int, default=4096)
     ap.add_argument("--thinking", choices=["on", "off", "default"], default="on")
+    ap.add_argument("--reasoning-effort", choices=["low", "high", "xhigh"], default=None)
     ap.add_argument("--only", default=None, help="comma-separated case ids")
     ap.add_argument("--timeout", type=int, default=900)
     ap.add_argument("--outdir", default=str(ROOT / "benchmarks"))
@@ -273,22 +283,23 @@ def main():
         if missing:
             ap.error(f"unknown case ids: {sorted(missing)}")
 
+    base_url = find_base_url(args.base_url)
     api_key = find_api_key(args.api_key, args.api_key_file)
     tag = args.tag or time.strftime("chat-traps-%Y%m%d-%H%M%S")
     outdir = Path(args.outdir) / tag
     outdir.mkdir(parents=True, exist_ok=True)
 
-    props = get_props(args.base_url, api_key)
+    props = get_props(base_url, api_key)
     env = system_info()
-    print(f"Backend : {args.base_url}")
+    print(f"Backend : {base_url}")
     print(f"Model   : {args.model} ({props.get('model_ftype')})")
-    print(f"Thinking: {args.thinking} · max_tokens={args.max_tokens}")
+    print(f"Thinking: {args.thinking} · effort={args.reasoning_effort or 'default'} · max_tokens={args.max_tokens}")
     print(f"Cases   : {len(cases)} · output: {outdir}\n")
 
     results = []
     for i, case in enumerate(cases, 1):
-        r = run_case(case, args.base_url, args.model, api_key,
-                     args.max_tokens, args.thinking, args.timeout)
+        r = run_case(case, base_url, args.model, api_key,
+                     args.max_tokens, args.thinking, args.timeout, args.reasoning_effort)
         results.append(r)
         print(f"[{i:02d}/{len(cases):02d}] {r['verdict']:6s} {case['id']:16s} "
               f"expected={r['expected']!r} got={r['final_answer']!r} ({r['elapsed_sec']}s)")
@@ -296,15 +307,17 @@ def main():
     passed = sum(1 for r in results if r["verdict"] == "PASS")
     print(f"\nScore: {passed}/{len(results)} pass")
 
-    report = make_report(tag, env, props, results, args.thinking, args.max_tokens)
+    report = make_report(tag, env, props, results, args.thinking, args.max_tokens,
+                         args.reasoning_effort)
     (outdir / "report.md").write_text(report, encoding="utf-8")
     (outdir / "results.json").write_text(
         json.dumps({
             "tag": tag,
             "timestamp": datetime.now(timezone.utc).isoformat(),
-            "base_url": args.base_url,
+            "base_url": base_url,
             "model": args.model,
             "thinking": args.thinking,
+            "reasoning_effort": args.reasoning_effort,
             "max_tokens": args.max_tokens,
             "environment": env,
             "server_props": props,

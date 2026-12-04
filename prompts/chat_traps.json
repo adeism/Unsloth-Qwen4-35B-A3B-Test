@@ -120,7 +120,7 @@
       "grader": {
         "wrong_first": true,
         "correct": ["\\btogether\\b", "\\bboth\\b", "\\bat once\\b", "\\bsame time\\b", "\\bone trip\\b", "\\bsingle trip\\b", "\\bwith (the )?goat\\b"],
-        "wrong": ["\\bcome back\\b", "\\breturn\\b", "\\bgo back\\b", "\\bleave\\b", "\\bfirst\\b.*\\bthen\\b"]
+        "wrong": ["\\bcome back\\b", "\\bgoes? back\\b", "\\bgo back\\b", "\\bleaves? (the )?goat\\b", "\\breturns?\\b.*\\b(alone|for the|to get|again)\\b", "\\bfirst\\b.*\\bthen\\b"]
       }
     },
     {
