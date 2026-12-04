@@ -65,9 +65,27 @@ def extract_final(content: str, reasoning: str = "") -> str:
     return answer.strip(" *`_\"'").strip()
 
 
-def grade(case: dict, answer: str) -> tuple[str, str]:
+def grade_lipogram(case: dict, content: str) -> tuple[str, str]:
+    rules = case["grader"]
+    text = normalize(content or "")
+    forbidden = rules.get("forbidden", "e")
+    hits = re.findall(re.escape(forbidden), text, re.IGNORECASE)
+    if hits:
+        return "FAIL", f"contains {len(hits)} forbidden '{forbidden}' character(s)"
+    endings = re.findall(r"[.!?](?:\s|$)", text)
+    needed = int(rules.get("min_sentences", 2))
+    if len(endings) < needed:
+        return "FAIL", f"only {len(endings)} sentence ending(s); expected at least {needed}"
+    if len(text.split()) < 6:
+        return "REVIEW", "answer is too short to judge"
+    return "PASS", f"no '{forbidden}' and at least {needed} sentences"
+
+
+def grade(case: dict, answer: str, content: str = "") -> tuple[str, str]:
     """Return (verdict, reason) where verdict is PASS / FAIL / REVIEW."""
     rules = case["grader"]
+    if rules.get("type") == "lipogram":
+        return grade_lipogram(case, content)
     text = answer or ""
 
     def first_match(patterns: list[str]) -> str | None:
@@ -98,12 +116,15 @@ def grade(case: dict, answer: str) -> tuple[str, str]:
 
 def run_case(case: dict, base_url: str, model: str, api_key: str | None,
              max_tokens: int, thinking: str, timeout: int) -> dict:
+    system_prompt = case["system_prompt"] if "system_prompt" in case else SYSTEM_PROMPT
+    messages = []
+    if system_prompt:
+        messages.append({"role": "system", "content": system_prompt})
+    messages.append({"role": "user", "content": case["prompt"]})
+
     payload = {
         "model": model,
-        "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": case["prompt"]},
-        ],
+        "messages": messages,
         "max_tokens": max_tokens,
         "temperature": 0,
         "stream": False,
@@ -125,8 +146,11 @@ def run_case(case: dict, base_url: str, model: str, api_key: str | None,
     message = choice.get("message", {}) or {}
     content = message.get("content") or ""
     reasoning = message.get("reasoning_content") or message.get("reasoning") or ""
-    answer = extract_final(content, reasoning)
-    verdict, reason = grade(case, answer)
+    if case["grader"].get("type") == "lipogram":
+        answer = content.strip()
+    else:
+        answer = extract_final(content, reasoning)
+    verdict, reason = grade(case, answer, content)
     usage = data.get("usage", {})
     timings = data.get("timings", {})
 
@@ -173,7 +197,7 @@ def make_report(tag: str, env: dict, props: dict, results: list[dict],
         "|---:|---|---|---|---|---|",
     ]
     for i, r in enumerate(results, 1):
-        answer = (r["final_answer"] or "").replace("|", "\\|")
+        answer = " ".join((r["final_answer"] or "").split()).replace("|", "\\|")
         if len(answer) > 140:
             answer = answer[:137] + "..."
         lines.append(
@@ -183,9 +207,10 @@ def make_report(tag: str, env: dict, props: dict, results: list[dict],
     missed = [r for r in results if r["verdict"] == "FAIL"]
     lines += ["", "## What the traps test", ""]
     for i, r in enumerate(results, 1):
+        answer = " ".join((r["final_answer"] or "").split())
         lines.append(f"{i}. **{r['name']}** — {r['trap']}")
         lines.append(f"   - Prompt: *{r['prompt']}*")
-        lines.append(f"   - Expected: **{r['expected']}** · got: `{r['final_answer']}` · {r['verdict']}")
+        lines.append(f"   - Expected: **{r['expected']}** · got: `{answer}` · {r['verdict']}")
 
     if missed:
         lines += ["", "## Traps that caught the model", ""]
@@ -198,12 +223,14 @@ def make_report(tag: str, env: dict, props: dict, results: list[dict],
         "",
         "## Method and caveats",
         "",
-        "- Prompts are sent verbatim; a neutral system prompt only asks for a `FINAL: <answer>` line.",
+        "- Prompts are sent verbatim. A neutral system prompt asks for a `FINAL: <answer>` line,",
+        "  except the lipogram case, which has no system prompt so the raw response can be checked.",
         "- Thinking is enabled by default to measure deliberate chat behavior, not reflex-only mode.",
-        "- Grading is regex-based and conservative. `REVIEW` means the answer did not match either",
-        "  the correct or the trap pattern, so it needs a human look.",
-        "- A pass means the final line contains the expected conclusion; it does not prove the",
-        "  reasoning was sound.",
+        "- Traps use conservative regex grading. `REVIEW` means the answer matched neither the",
+        "  correct nor the trap pattern, so it needs a human look.",
+        "- The lipogram is graded by scanning the visible response for any `e`/`E` and counting",
+        "  sentence endings; it never inspects the hidden reasoning trace.",
+        "- A pass means the final answer meets the rule; it does not prove the reasoning was sound.",
         "",
         "## Environment",
         "",
@@ -230,7 +257,7 @@ def main():
     ap.add_argument("--api-key", default=None)
     ap.add_argument("--api-key-file", default=None)
     ap.add_argument("--tag", default=None)
-    ap.add_argument("--max-tokens", type=int, default=2048)
+    ap.add_argument("--max-tokens", type=int, default=4096)
     ap.add_argument("--thinking", choices=["on", "off", "default"], default="on")
     ap.add_argument("--only", default=None, help="comma-separated case ids")
     ap.add_argument("--timeout", type=int, default=900)

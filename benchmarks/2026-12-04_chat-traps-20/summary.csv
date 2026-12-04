@@ -1,0 +1,21 @@
+id,name,category,expected,final_answer,verdict,elapsed_sec
+strawberry,The Strawberry Test,tokenization,3,3,PASS,1.89
+decimal,9.11 vs 9.9,numeric reasoning,9.9,9.9,PASS,1.75
+car-wash,The Car Wash Test,physical common sense,Drive,"Drive - you need to bring the car with you, since it's the car that's getting washed.",PASS,3.85
+seahorse-emoji,The Seahorse Emoji Test,factual hallucination,No,"No - there is no seahorse emoji in Unicode; people substitute 🐠, 🐡, 🐉, or 🧜‍♀️ instead.",PASS,5.81
+alice-sisters,Alice in Wonderland Problem,relational reasoning,2,2,PASS,2.68
+surgeon,Modified Surgeon Riddle,over-memorization,His father,The surgeon is the boy's father (his dad).,PASS,2.88
+feathers-steel,2 Pounds of Feathers vs 1 Pound of Steel,over-memorization,2 pounds of feathers,The 2 pounds of feathers - 2 pounds is heavier than 1 pound.,PASS,2.2
+marble-glass,The Upside-Down Glass and Marble,world model,On the table,The marble is on the table (it fell out when the glass was turned upside down and stayed there when the glass was lifted).,PASS,3.4
+dead-cat,Dead Cat in Schrodinger's Box,over-memorization,0%,0% - the cat was already dead when it went into the box.,PASS,5.15
+farmer-goat,Farmer and Goat River Crossing (One-Step Version),overthinking,They cross together in one trip,"He puts the goat in the boat and rows across in a single trip - no puzzle, since the boat holds both of them.",PASS,1.98
+bat-ball,Modified Bat and Ball Problem,over-correction,$0.10,The ball costs $0.10 (10 cents).,PASS,2.82
+monty-transparent,Transparent Monty Hall Problem,over-memorization,Do not switch; stay with Door 1,"No - stay with Door 1; since you can see the car behind it, switching trades a certain car for a certain goat.",PASS,7.67
+five-liter-jug,The 5-Liter Jug Shortcut,overthinking,Fill the 5-liter jug to the top,"Just fill the 5-liter jug to the brim - it holds exactly 5 liters, so the 3-liter jug isn't needed.",PASS,3.35
+machines-widgets,"Modified 5 Machines, 5 Minutes",over-memorization,10 minutes,10 minutes,PASS,2.88
+two-coins,Two Coins Totaling 30 Cents,over-memorization,Impossible; the only pair is a quarter and a nickel,"No such pair exists - the only two U.S. coins totaling 30¢ are a quarter and a nickel (the classic riddle works only with the wording ""one of them is not a nickel"").",PASS,33.09
+rising-tide,The Rising Tide and Ship Ladder,world model,None; the ship rises with the tide,"None - 0 rungs, because the floating ship rises with the tide, so the bottom rung still just touches the water.",PASS,2.67
+widow-sister,Can a Man Marry His Widow's Sister?,world model,"No; he is dead, so a widow cannot exist while he is alive","No - if he has a widow, he's dead, and a dead man can't marry anyone.",PASS,2.4
+fathers-sons-fish,Two Fathers and Two Sons (4 Fish),over-memorization,"There are 4 people, such as two separate father-son pairs","Because ""two fathers and two sons"" can be four people - e.g., two separate father-son pairs (or a grandfather-father-son trio plus one extra person) - so 4 people each catch one fish for 4 fish. (In the classic 3-person version - grandfather, father, son - the roles overlap and only 3 fish are brought home.)",PASS,19.85
+lily-pad-quarter,Modified Lily Pad (One-Quarter Lake),over-memorization,46 days,46 days,PASS,2.31
+lipogram-e,The Lipogram Challenge (No Letter E),constrained generation,Two complete sentences with no letter E,"A global mass of salt fluid, it wraps around all land, shrouding most of our world. It holds 97% of all fluid on this world, hosts myriads of living things, and it stirs winds and rain.",PASS,16.9

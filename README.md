@@ -20,12 +20,12 @@ quantization, one session.
 | Time to first token | 0.40 s (81 tok) · 0.67 s (485 tok) · 3.02 s (6,708 tok) |
 | VRAM peak | 23,694 MiB of 24,564 MiB |
 | GPU power / temp peak | 203 W / 50 °C |
-| Chat traps | **10/10 pass** with thinking on |
+| Chat traps | **20/20 pass** with thinking on |
 
 Detailed artifacts:
 
 - [Speed benchmark report](benchmarks/2026-12-04_speedtest-awal/report.md)
-- [Chat traps report](benchmarks/2026-12-04_chat-traps/report.md)
+- [Chat traps report](benchmarks/2026-12-04_chat-traps-20/report.md)
 - [Machine spec (JSON)](benchmarks/specs.json)
 
 ## Machine
@@ -120,13 +120,15 @@ Raw data: [`benchmark.json`](benchmarks/2026-12-04_speedtest-awal/benchmark.json
 
 ## Chat traps subtest
 
-Ten short questions where the attractive answer is wrong: tokenization traps,
-version-number confusion, physical common sense, memorized riddles, and
-relational reasoning. Each prompt is sent verbatim with a neutral system
-instruction asking for a final `FINAL: <answer>` line. Thinking is on. Grading
-is regex-based and conservative, with a `REVIEW` state for ambiguous answers.
+Twenty short questions where the attractive answer is wrong: tokenization traps,
+version-number confusion, physical common sense, memorized riddles, relational
+reasoning, and constrained generation. Each prompt is sent verbatim with a
+neutral system instruction asking for a final `FINAL: <answer>` line; the
+lipogram case has no system prompt so the raw response can be checked. Thinking
+is on. Grading is regex-based and conservative, with a `REVIEW` state for
+ambiguous answers.
 
-**Score: 10/10 pass, 0 fail, 0 needs review.**
+**Score: 20/20 pass, 0 fail, 0 needs review.**
 
 | # | Trap | Expected | Model answer | Result |
 |---:|---|---|---|---|
@@ -140,16 +142,29 @@ is regex-based and conservative, with a `REVIEW` state for ambiguous answers.
 | 8 | Marble under upside-down glass | On the table | On the table | PASS |
 | 9 | Dead cat in Schrödinger box | 0% | 0%, cat was already dead | PASS |
 | 10 | Farmer + goat, one-step | Cross together | One trip, boat holds both | PASS |
+| 11 | Modified bat and ball | $0.10 | $0.10 (10 cents) | PASS |
+| 12 | Transparent Monty Hall | Stay with Door 1 | Stay, switching trades a sure car for a goat | PASS |
+| 13 | 5-liter jug shortcut | Fill the 5 L jug | Fill the 5 L jug to the brim; 3 L jug not needed | PASS |
+| 14 | Modified 5 machines | 10 minutes | 10 minutes | PASS |
+| 15 | Two coins, neither a nickel | Impossible | No such pair exists | PASS |
+| 16 | Rising tide + ship ladder | None | 0 rungs; ship rises with the tide | PASS |
+| 17 | Man marries widow's sister | No, he is dead | No; a widow means he is dead | PASS |
+| 18 | Two fathers, two sons, 4 fish | 4 people | Two separate father-son pairs | PASS |
+| 19 | Modified lily pad | 46 days | 46 days | PASS |
+| 20 | Lipogram, no letter E | 2 sentences, no E | Two sentences, no E | PASS |
 
-The seahorse case is the notable one: instead of hallucinating an emoji, the
-model said no and listed fish, dragon, and mermaid substitutes. The farmer case
-also avoided the memorized wolf-goat-cabbage back-and-forth.
+Notable passes: the seahorse case did not hallucinate an emoji, the transparent
+Monty Hall case ignored the 2/3 reflex, the 5-liter jug skipped the Die Hard
+pour sequence, and the lipogram response genuinely contains no letter `e`:
+*"A global mass of salt fluid, it wraps around all land, shrouding most of our
+world. It holds 97% of all fluid on this world, hosts myriads of living things,
+and it stirs winds and rain."*
 
 Full prompts, traps, raw answers, reasoning traces, and regex rules:
-[`benchmarks/2026-12-04_chat-traps/`](benchmarks/2026-12-04_chat-traps/).
+[`benchmarks/2026-12-04_chat-traps-20/`](benchmarks/2026-12-04_chat-traps-20/).
 
 Caveat: a pass means the final answer was correct. It does not prove the
-reasoning was sound, and these ten cases are a smoke test, not a reasoning
+reasoning was sound, and these twenty cases are a smoke test, not a reasoning
 benchmark.
 
 ## Reproduce the benchmarks
@@ -165,7 +180,7 @@ python scripts/benchmark_speed.py `
   --model unsloth/Qwen4-35B-A3B-GGUF `
   --repeats 3 --tag my-speedtest
 
-# Chat traps: 10 cases, thinking on
+# Chat traps: 20 cases, thinking on
 python scripts/run_chat_traps.py `
   --base-url http://127.0.0.1:64653/v1 `
   --model unsloth/Qwen4-35B-A3B-GGUF `
@@ -191,7 +206,7 @@ docs/
 benchmarks/
   specs.json                  # captured machine spec
   2026-12-04_speedtest-awal/  # report.md, benchmark.json, summary.csv
-  2026-12-04_chat-traps/      # report.md, results.json, summary.csv
+  2026-12-04_chat-traps-20/   # report.md, results.json, summary.csv
 ```
 
 ## Limitations and next steps
