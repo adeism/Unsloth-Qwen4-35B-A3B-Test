@@ -1,12 +1,53 @@
-# Qwen4-35B-A3B on Unsloth Studio Desktop — Field Report
+# Qwen4-35B-A3B on a Single RTX 4090 — Living Field Report
 
-Hands-on notes from running **Qwen4-35B-A3B** locally with **Unsloth Studio
-Desktop** on a single RTX 4090 machine. The repo contains the full machine
-spec, the runtime configuration, a speed benchmark, a context/needle test, a
-reasoning-effort comparison, and a twenty-case chat-trap subtest.
+> [!NOTE]
+> **Living report — still being updated.** New benchmarks are added as they
+> finish. Last update: **2026-12-04**. Star or watch the repo if you want the
+> next round.
 
-This is a field report, not a controlled lab benchmark: one machine, one
-quantization, one session.
+![Model](https://img.shields.io/badge/model-Qwen4--35B--A3B-blue)
+![GPU](https://img.shields.io/badge/GPU-RTX%204090-76B900)
+![Decode](https://img.shields.io/badge/decode-92--100%20tok%2Fs-orange)
+![Chat traps](https://img.shields.io/badge/chat%20traps-20%2F20-brightgreen)
+![Needle](https://img.shields.io/badge/needle%20recall-12%2F12-purple)
+![Context](https://img.shields.io/badge/context-32k-blueviolet)
+
+One 24 GB GPU. A 36 GB MoE model. A model that passes all 20 chat traps, finds a
+needle in a 32k-token haystack, and draws a genuinely good 1984 Macintosh — but
+runs out of tokens before it can finish a cyberpunk city.
+
+This is hands-on local AI, not a lab paper: one machine, one quantization, and
+the exact commands to reproduce every number.
+
+<table>
+<tr>
+<td align="center"><img src="benchmarks/2026-12-04_svg-off/previews/off/bicycle.png" width="240" alt="SVG bicycle"><br><sub>Bicycle · 2,441 tokens</sub></td>
+<td align="center"><img src="benchmarks/2026-12-04_svg-off/previews/off/orrery.png" width="240" alt="SVG orrery"><br><sub>Orrery · 5/5 checks</sub></td>
+<td align="center"><img src="benchmarks/2026-12-04_svg-off/previews/off/macintosh.png" width="240" alt="SVG Macintosh"><br><sub>Macintosh · 7,667 tokens</sub></td>
+<td align="center"><img src="benchmarks/2026-12-04_svg-off/previews/off/chessboard.png" width="240" alt="SVG chessboard"><br><sub>Chessboard · 222 tokens</sub></td>
+</tr>
+</table>
+
+<sub>All four images were generated locally by Qwen4-35B-A3B and rendered from the raw SVG. No stock art, no image model.</sub>
+
+## Start here
+
+- **[TL;DR](#tldr)** — the headline numbers in one table.
+- **[Speed benchmark](#speed-benchmark)** — 92–100 tok/s decode, 32k prefill in ~10 s.
+- **[Context + needle](#context-scaling-and-needle-recall)** — 12/12 recall up to 32k tokens.
+- **[Chat traps](#chat-traps-subtest)** — 20 trick questions, 20/20 with thinking on.
+- **[Thinking off vs on](#thinking-off-vs-on)** — what 60% fewer tokens actually costs.
+- **[SVG gallery](#svg-generation-thinking-off)** — bicycle, Xbox pad, orrery, Mac, chessboard, cyberpunk.
+
+## What's new
+
+- **SVG generation:** 5/6 valid, chessboard in **222 tokens**, cyberpunk hit the
+  12,288-token cap with no closed SVG.
+- **Thinking off vs on:** 17/20 vs 20/20, with ~60% fewer tokens when thinking
+  is off.
+- **Context scaling:** 12/12 needle recall at 4k–32k, 32k prefill in **9.9 s**.
+- **Reasoning effort:** low is cheapest, high is the daily default, xhigh bought
+  no extra passes on this suite.
 
 ## TL;DR
 
