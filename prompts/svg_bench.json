@@ -43,6 +43,48 @@
       "prompt": "Generate a detailed SVG of a futuristic cyberpunk cityscape at night with neon signs, towering skyscrapers, and flying cars.",
       "focus": "depth layers, gradients, glow filters, neon signs, flying cars",
       "checks": ["layers", "gradients", "glow_filter"]
+    },
+    {
+      "id": "mountain-3layer",
+      "title": "3-Layer Mountain Landscape",
+      "prompt": "Create a 600x400 SVG landscape with exactly 3 <path> elements. Layer 1: background mountains (dark blue). Layer 2: midground (teal). Layer 3: foreground (navy). Add a 2-color sky gradient behind them. No <polygon> for mountains.",
+      "focus": "exactly 3 path layers, 600x400 canvas, sky gradient, no polygon",
+      "checks": ["canvas_600_400", "exactly_three_paths", "no_polygon", "sky_gradient"]
+    },
+    {
+      "id": "torii-sunset",
+      "title": "Japanese Torii Gate at Sunset",
+      "prompt": "Generate a detailed SVG landscape of a traditional Japanese Torii gate standing in calm water at sunset. Include distant misty mountains, a glowing orange sun, reflection ripples on the water surface, and subtle clouds.",
+      "focus": "torii geometry, sunset gradient, water reflection and ripples",
+      "checks": ["clip_path", "gradients", "reflection_detail"]
+    },
+    {
+      "id": "golden-gate-fog",
+      "title": "Golden Gate Bridge in Fog",
+      "prompt": "Generate an SVG illustration of the Golden Gate Bridge partially shrouded in morning fog, with rolling coastal hills, calm bay water, and soft sunrise light.",
+      "focus": "suspension cables, towers, fog blur, depth",
+      "checks": ["gaussian_blur", "line_detail", "gradients"]
+    },
+    {
+      "id": "lighthouse-cliff",
+      "title": "Lighthouse on a Rocky Cliff",
+      "prompt": "Create a dramatic vector SVG landscape of a striped lighthouse perched on a jagged rocky cliff at twilight, casting a glowing beam of light across dark ocean waves under a starry sky.",
+      "focus": "light beam, striped tower, cliff geometry, night contrast",
+      "checks": ["beam_shape", "gradients", "stars"]
+    },
+    {
+      "id": "lofi-city-night",
+      "title": "Lo-Fi City Skyline at Night",
+      "prompt": "Generate a detailed SVG of a sprawling city skyline at night with glowing skyscraper windows, a suspension bridge across a river, reflections in the water, and a crescent moon.",
+      "focus": "window lights, skyline depth, bridge, water reflections, moon",
+      "checks": ["window_detail", "gradients", "reflection_detail"]
+    },
+    {
+      "id": "monument-valley",
+      "title": "Monument Valley at Dusk",
+      "prompt": "Generate a layered minimalist vector SVG landscape of Monument Valley desert buttes at dusk, featuring warm terracotta and deep purple gradients, winding canyon shadows, and a starry twilight sky.",
+      "focus": "warm monochromatic gradients, layered buttes, canyon shadows, stars",
+      "checks": ["layers_paths", "gradients", "stars"]
     }
   ]
 }

@@ -1,0 +1,265 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#05051a"/>
+      <stop offset="40%" stop-color="#0f0a3a"/>
+      <stop offset="70%" stop-color="#2a1555"/>
+      <stop offset="90%" stop-color="#5c2044"/>
+      <stop offset="100%" stop-color="#8b3a2a"/>
+    </linearGradient>
+    <linearGradient id="ocean" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a1628"/>
+      <stop offset="50%" stop-color="#061020"/>
+      <stop offset="100%" stop-color="#030810"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#fffbe0" stop-opacity="1"/>
+      <stop offset="30%" stop-color="#ffe066" stop-opacity="0.6"/>
+      <stop offset="70%" stop-color="#ffaa00" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#ff8800" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fffde0" stop-opacity="0.9"/>
+      <stop offset="40%" stop-color="#ffe566" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#ffcc00" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="beam2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fffde0" stop-opacity="0.5"/>
+      <stop offset="60%" stop-color="#ffe566" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#ffcc00" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cliff" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a2a35"/>
+      <stop offset="50%" stop-color="#1a1a25"/>
+      <stop offset="100%" stop-color="#0e0e18"/>
+    </linearGradient>
+    <linearGradient id="cliffFace" x1="0" y1="0" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#222230"/>
+      <stop offset="100%" stop-color="#151520"/>
+    </linearGradient>
+    <linearGradient id="tower" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e8e0d0"/>
+      <stop offset="50%" stop-color="#f5f0e8"/>
+      <stop offset="100%" stop-color="#d0c8b8"/>
+    </linearGradient>
+    <linearGradient id="reflection" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe066" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#ffaa00" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="starGlow">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="beamGlow">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="lightGlow">
+      <feGaussianBlur stdDeviation="15"/>
+    </filter>
+    <clipPath id="oceanClip">
+      <rect x="0" y="380" width="800" height="220"/>
+    </clipPath>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="800" height="600" fill="url(#sky)"/>
+
+  <!-- Stars -->
+  <g filter="url(#starGlow)">
+    <circle cx="50" cy="30" r="1.2" fill="#fff" opacity="0.9"/>
+    <circle cx="150" cy="55" r="0.8" fill="#fff" opacity="0.7"/>
+    <circle cx="230" cy="20" r="1.5" fill="#fff" opacity="1"/>
+    <circle cx="310" cy="70" r="0.7" fill="#fff" opacity="0.6"/>
+    <circle cx="400" cy="35" r="1.3" fill="#fff" opacity="0.8"/>
+    <circle cx="480" cy="15" r="1.0" fill="#fff" opacity="0.9"/>
+    <circle cx="550" cy="60" r="0.9" fill="#fff" opacity="0.7"/>
+    <circle cx="620" cy="25" r="1.4" fill="#fff" opacity="0.85"/>
+    <circle cx="700" cy="50" r="1.1" fill="#fff" opacity="0.75"/>
+    <circle cx="760" cy="30" r="0.8" fill="#fff" opacity="0.8"/>
+    <circle cx="80" cy="90" r="0.6" fill="#fff" opacity="0.5"/>
+    <circle cx="180" cy="110" r="1.0" fill="#fff" opacity="0.6"/>
+    <circle cx="290" cy="100" r="0.7" fill="#fff" opacity="0.55"/>
+    <circle cx="370" cy="120" r="1.2" fill="#fff" opacity="0.65"/>
+    <circle cx="500" cy="95" r="0.8" fill="#fff" opacity="0.6"/>
+    <circle cx="590" cy="115" r="1.1" fill="#fff" opacity="0.7"/>
+    <circle cx="680" cy="85" r="0.9" fill="#fff" opacity="0.65"/>
+    <circle cx="750" cy="105" r="1.3" fill="#fff" opacity="0.7"/>
+    <circle cx="120" cy="150" r="0.7" fill="#fff" opacity="0.45"/>
+    <circle cx="250" cy="140" r="0.9" fill="#fff" opacity="0.5"/>
+    <circle cx="440" cy="155" r="0.6" fill="#fff" opacity="0.4"/>
+    <circle cx="560" cy="145" r="1.0" fill="#fff" opacity="0.5"/>
+    <circle cx="650" cy="160" r="0.8" fill="#fff" opacity="0.45"/>
+    <circle cx="35" cy="170" r="0.5" fill="#fff" opacity="0.35"/>
+    <circle cx="340" cy="45" r="1.8" fill="#ffffdd" opacity="0.9"/>
+    <circle cx="620" cy="70" r="1.6" fill="#ffffdd" opacity="0.85"/>
+    <circle cx="100" cy="40" r="0.5" fill="#fff" opacity="0.6"/>
+    <circle cx="470" cy="80" r="0.6" fill="#fff" opacity="0.55"/>
+    <circle cx="720" cy="130" r="0.7" fill="#fff" opacity="0.5"/>
+    <circle cx="200" cy="175" r="0.5" fill="#fff" opacity="0.35"/>
+    <circle cx="530" cy="170" r="0.6" fill="#fff" opacity="0.4"/>
+    <circle cx="780" cy="75" r="0.9" fill="#fff" opacity="0.6"/>
+    <circle cx="25" cy="120" r="0.8" fill="#fff" opacity="0.5"/>
+    <circle cx="415" cy="105" r="0.5" fill="#fff" opacity="0.45"/>
+  </g>
+
+  <!-- Distant horizon glow -->
+  <ellipse cx="400" cy="385" rx="500" ry="40" fill="#5c2044" opacity="0.3"/>
+
+  <!-- Ocean -->
+  <rect x="0" y="380" width="800" height="220" fill="url(#ocean)"/>
+
+  <!-- Ocean waves -->
+  <g opacity="0.6">
+    <path d="M0,400 Q40,395 80,400 Q120,405 160,400 Q200,395 240,400 Q280,405 320,400 Q360,395 400,400 Q440,405 480,400 Q520,395 560,400 Q600,405 640,400 Q680,395 720,400 Q760,405 800,400" fill="none" stroke="#1a3050" stroke-width="1.5"/>
+    <path d="M0,420 Q50,414 100,420 Q150,426 200,420 Q250,414 300,420 Q350,426 400,420 Q450,414 500,420 Q550,426 600,420 Q650,414 700,420 Q750,426 800,420" fill="none" stroke="#152840" stroke-width="1.2"/>
+    <path d="M0,445 Q45,440 90,445 Q135,450 180,445 Q225,440 270,445 Q315,450 360,445 Q405,440 450,445 Q495,450 540,445 Q585,440 630,445 Q675,450 720,445 Q765,440 800,445" fill="none" stroke="#122238" stroke-width="1"/>
+    <path d="M0,470 Q55,465 110,470 Q165,475 220,470 Q275,465 330,470 Q385,475 440,470 Q495,465 550,470 Q605,475 660,470 Q715,465 770,470 Q790,472 800,470" fill="none" stroke="#0e1c30" stroke-width="1"/>
+    <path d="M0,500 Q60,496 120,500 Q180,504 240,500 Q300,496 360,500 Q420,504 480,500 Q540,496 600,500 Q660,504 720,500 Q780,496 800,500" fill="none" stroke="#0a1628" stroke-width="0.8"/>
+    <path d="M0,530 Q70,527 140,530 Q210,533 280,530 Q350,527 420,530 Q490,533 560,530 Q630,527 700,530 Q770,533 800,530" fill="none" stroke="#081220" stroke-width="0.8"/>
+    <path d="M0,560 Q80,557 160,560 Q240,563 320,560 Q400,557 480,560 Q560,563 640,560 Q720,557 800,560" fill="none" stroke="#060e1a" stroke-width="0.6"/>
+  </g>
+
+  <!-- Wave crests with foam -->
+  <g opacity="0.3">
+    <path d="M0,395 Q20,392 40,395 Q60,398 80,395" fill="none" stroke="#3a5570" stroke-width="0.8"/>
+    <path d="M200,398 Q220,394 240,398 Q260,402 280,398" fill="none" stroke="#3a5570" stroke-width="0.8"/>
+    <path d="M450,396 Q475,392 500,396 Q525,400 550,396" fill="none" stroke="#3a5570" stroke-width="0.8"/>
+    <path d="M100,418 Q130,414 160,418" fill="none" stroke="#2a4560" stroke-width="0.7"/>
+    <path d="M350,416 Q380,412 410,416" fill="none" stroke="#2a4560" stroke-width="0.7"/>
+    <path d="M600,419 Q630,415 660,419" fill="none" stroke="#2a4560" stroke-width="0.7"/>
+  </g>
+
+  <!-- Light reflection on water -->
+  <g clip-path="url(#oceanClip)">
+    <path d="M280,385 L260,600 L340,600 L320,385 Z" fill="url(#reflection)" opacity="0.4"/>
+    <path d="M285,385 L270,600 L330,600 L315,385 Z" fill="#ffe066" opacity="0.08"/>
+  </g>
+
+  <!-- Jagged rocky cliff -->
+  <polygon points="180,600 200,480 190,460 210,430 195,410 220,380 210,360 230,340 225,320 240,300 235,290 250,275 260,280 270,270 280,275 290,265 300,270 310,260 320,268 330,258 340,265 350,260 360,270 370,262 380,275 390,268 400,280 410,290 420,310 430,340 440,370 450,400 460,430 470,460 480,490 500,530 520,560 540,580 560,600" fill="url(#cliff)"/>
+
+  <!-- Cliff face detail -->
+  <polygon points="220,380 230,340 240,350 235,370 250,360 260,340 270,350 265,370 280,355 290,340 300,350 295,365 310,350 320,340 330,350 325,365 340,355 350,345 360,355 355,370 370,360 380,370 390,380 400,390 410,400 420,420 430,440 440,460 450,480 460,500 470,520 480,540 500,560 520,580 540,600 480,600 460,580 440,550 420,520 400,490 380,460 360,430 340,410 320,395 300,385 280,378 260,375 240,380" fill="url(#cliffFace)" opacity="0.7"/>
+
+  <!-- Cliff texture lines -->
+  <g stroke="#2a2a38" stroke-width="0.8" fill="none" opacity="0.5">
+    <path d="M230,350 L250,380 L240,400"/>
+    <path d="M270,340 L280,370 L275,390"/>
+    <path d="M310,330 L320,360 L315,380"/>
+    <path d="M350,340 L360,370 L355,390"/>
+    <path d="M390,360 L400,390 L395,410"/>
+    <path d="M420,390 L430,420 L425,440"/>
+    <path d="M450,430 L460,460 L455,480"/>
+  </g>
+
+  <!-- Cliff edge highlights -->
+  <g stroke="#3a3a48" stroke-width="1" fill="none" opacity="0.4">
+    <path d="M220,380 L230,340 L240,300 L250,275"/>
+    <path d="M250,275 L260,280 L270,270 L280,275 L290,265 L300,270 L310,260 L320,268 L330,258 L340,265 L350,260 L360,270 L370,262 L380,275 L390,268 L400,280"/>
+  </g>
+
+  <!-- Lighthouse base platform -->
+  <rect x="285" y="248" width="60" height="8" rx="2" fill="#3a3a45" stroke="#2a2a35" stroke-width="1"/>
+
+  <!-- Lighthouse tower -->
+  <polygon points="295,250 305,250 312,140 288,140" fill="url(#tower)" stroke="#b0a890" stroke-width="0.5"/>
+
+  <!-- Red stripes on lighthouse -->
+  <polygon points="289,155 311,155 311.5,165 288.5,165" fill="#cc2233"/>
+  <polygon points="290,180 310,180 310.5,190 289.5,190" fill="#cc2233"/>
+  <polygon points="291,205 309,205 309.5,215 290.5,215" fill="#cc2233"/>
+  <polygon points="292,230 308,230 308.5,240 291.5,240" fill="#cc2233"/>
+
+  <!-- Lighthouse gallery/balcony -->
+  <rect x="282" y="135" width="66" height="5" rx="1" fill="#333" stroke="#222" stroke-width="0.5"/>
+  <!-- Railing posts -->
+  <line x1="284" y1="135" x2="284" y2="128" stroke="#444" stroke-width="1.2"/>
+  <line x1="292" y1="135" x2="292" y2="128" stroke="#444" stroke-width="1.2"/>
+  <line x1="300" y1="135" x2="300" y2="128" stroke="#444" stroke-width="1.2"/>
+  <line x1="308" y1="135" x2="308" y2="128" stroke="#444" stroke-width="1.2"/>
+  <line x1="316" y1="135" x2="316" y2="128" stroke="#444" stroke-width="1.2"/>
+  <line x1="324" y1="135" x2="324" y2="128" stroke="#444" stroke-width="1.2"/>
+  <line x1="332" y1="135" x2="332" y2="128" stroke="#444" stroke-width="1.2"/>
+  <line x1="340" y1="135" x2="340" y2="128" stroke="#444" stroke-width="1.2"/>
+  <line x1="346" y1="135" x2="346" y2="128" stroke="#444" stroke-width="1.2"/>
+  <!-- Railing top bar -->
+  <line x1="282" y1="128" x2="348" y2="128" stroke="#444" stroke-width="1"/>
+
+  <!-- Lantern room -->
+  <rect x="290" y="112" width="50" height="23" rx="3" fill="#1a1a2a" stroke="#333" stroke-width="1"/>
+  <!-- Lantern glass panes -->
+  <rect x="293" y="115" width="10" height="17" rx="1" fill="#ffe866" opacity="0.8"/>
+  <rect x="305" y="115" width="10" height="17" rx="1" fill="#ffe866" opacity="0.9"/>
+  <rect x="317" y="115" width="10" height="17" rx="1" fill="#ffe866" opacity="0.8"/>
+  <rect x="329" y="115" width="8" height="17" rx="1" fill="#ffe866" opacity="0.7"/>
+
+  <!-- Lantern room dome/cap -->
+  <path d="M290,112 Q295,105 300,102 Q305,99 310,97 Q315,99 320,102 Q325,105 330,108 L340,112 Z" fill="#2a2a35" stroke="#333" stroke-width="0.5"/>
+  <path d="M295,112 Q300,106 305,103 Q310,100 315,103 Q320,106 325,112 Z" fill="#333" stroke="#444" stroke-width="0.5"/>
+
+  <!-- Ventilator ball on top -->
+  <circle cx="310" cy="96" r="4" fill="#333" stroke="#444" stroke-width="0.5"/>
+  <!-- Lightning rod -->
+  <line x1="310" y1="92" x2="310" y2="82" stroke="#555" stroke-width="1.5"/>
+  <circle cx="310" cy="81" r="1.5" fill="#666"/>
+
+  <!-- Light glow effect -->
+  <circle cx="315" cy="123" r="60" fill="url(#glow)" filter="url(#lightGlow)" opacity="0.6"/>
+  <circle cx="315" cy="123" r="30" fill="url(#glow)" opacity="0.4"/>
+
+  <!-- Light beam - main -->
+  <polygon points="340,118 800,60 800,200" fill="url(#beam)" opacity="0.35"/>
+  <polygon points="340,120 800,80 800,170" fill="url(#beam)" opacity="0.25"/>
+
+  <!-- Light beam - secondary (wider, softer) -->
+  <polygon points="340,115 800,30 800,230" fill="url(#beam2)" opacity="0.15" filter="url(#beamGlow)"/>
+
+  <!-- Backward beam (smaller) -->
+  <polygon points="280,120 0,90 0,150" fill="url(#beam)" opacity="0.12"/>
+  <polygon points="280,118 0,60 0,180" fill="url(#beam2)" opacity="0.06" filter="url(#beamGlow)"/>
+
+  <!-- Beam reflection on water -->
+  <g clip-path="url(#oceanClip)" opacity="0.2">
+    <polygon points="340,385 800,350 800,420" fill="#ffe066" opacity="0.15"/>
+    <polygon points="340,385 800,370 800,400" fill="#ffe066" opacity="0.1"/>
+  </g>
+
+  <!-- Foreground waves (closer, darker) -->
+  <g opacity="0.8">
+    <path d="M0,550 Q30,543 60,550 Q90,557 120,550 Q150,543 180,550 Q210,557 240,550 Q270,543 300,550 Q330,557 360,550 Q390,543 420,550 Q450,557 480,550 Q510,543 540,550 Q570,557 600,550 Q630,543 660,550 Q690,557 720,550 Q750,543 780,550 L800,550 L800,600 L0,600 Z" fill="#040c18"/>
+    <path d="M0,570 Q40,564 80,570 Q120,576 160,570 Q200,564 240,570 Q280,576 320,570 Q360,564 400,570 Q440,576 480,570 Q520,564 560,570 Q600,576 640,570 Q680,564 720,570 Q760,576 800,570 L800,600 L0,600 Z" fill="#030810"/>
+  </g>
+
+  <!-- Foam on foreground waves -->
+  <g opacity="0.15">
+    <path d="M0,548 Q30,542 60,548 Q90,554 120,548" fill="none" stroke="#4a6a8a" stroke-width="1"/>
+    <path d="M200,549 Q230,543 260,549 Q290,555 320,549" fill="none" stroke="#4a6a8a" stroke-width="1"/>
+    <path d="M450,548 Q480,542 510,548 Q540,554 570,548" fill="none" stroke="#4a6a8a" stroke-width="1"/>
+    <path d="M650,549 Q680,543 710,549 Q740,555 770,549" fill="none" stroke="#4a6a8a" stroke-width="1"/>
+  </g>
+
+  <!-- Crashing wave at cliff base -->
+  <g opacity="0.5">
+    <path d="M200,470 Q210,460 220,465 Q230,455 240,462 Q250,450 260,458 Q270,448 280,455 Q290,445 300,452 Q310,442 320,450 Q330,440 340,448 Q350,438 360,445 Q370,435 380,442 Q390,432 400,440 Q410,430 420,438 Q430,428 440,435" fill="none" stroke="#3a5a7a" stroke-width="1.5" opacity="0.6"/>
+    <path d="M210,475 Q225,465 240,470 Q255,460 270,465 Q285,455 300,460 Q315,450 330,455 Q345,445 360,450 Q375,440 390,445 Q405,435 420,440 Q435,430 450,438" fill="none" stroke="#2a4a6a" stroke-width="1" opacity="0.4"/>
+  </g>
+
+  <!-- Spray/mist at cliff base -->
+  <g opacity="0.15">
+    <ellipse cx="320" cy="440" rx="40" ry="15" fill="#6688aa"/>
+    <ellipse cx="380" cy="430" rx="30" ry="10" fill="#5577aa"/>
+    <ellipse cx="260" cy="455" rx="25" ry="8" fill="#5577aa"/>
+  </g>
+
+  <!-- Distant small rocks -->
+  <polygon points="620,400 625,390 630,393 635,385 640,392 645,400" fill="#151520" opacity="0.6"/>
+  <polygon points="680,405 684,396 688,399 692,392 696,400 700,405" fill="#121218" opacity="0.5"/>
+
+  <!-- Subtle cloud wisps -->
+  <g opacity="0.08">
+    <ellipse cx="150" cy="200" rx="120" ry="15" fill="#4a3a5a"/>
+    <ellipse cx="500" cy="180" rx="100" ry="12" fill="#4a3a5a"/>
+    <ellipse cx="700" cy="220" rx="80" ry="10" fill="#4a3a5a"/>
+    <ellipse cx="350" cy="210" rx="90" ry="8" fill="#3a2a4a"/>
+  </g>
+</svg>

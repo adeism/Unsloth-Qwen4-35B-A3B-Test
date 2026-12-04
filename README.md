@@ -38,11 +38,13 @@ the exact commands to reproduce every number.
 - **[Chat traps](#chat-traps-subtest)** — 20 trick questions, 20/20 with thinking on.
 - **[Thinking off vs on](#thinking-off-vs-on)** — what 60% fewer tokens actually costs.
 - **[SVG gallery](#svg-generation-thinking-off-vs-xhigh)** — bicycle, Xbox pad, orrery, Mac, chessboard, cyberpunk.
+- **[Landscape batch](#landscape-svg-batch-thinking-off)** — mountain, torii, Golden Gate, lighthouse, lo-fi city, Monument Valley.
 
 ## What's new
 
-- **SVG generation:** off 5/6 vs xhigh 3/6. Thinking off wins overall; xhigh
-  only wins on the Macintosh, and 3 xhigh prompts hit the token cap with no SVG.
+- **SVG generation:** off 5/6 vs xhigh 3/6 at 12k. A 24k retry fixed all three
+  xhigh failures (Xbox, orrery, cyberpunk), but at 13k?18.7k tokens each.
+- **Landscape SVG batch:** 5/6 valid with thinking off; lo-fi city hit the cap.
 - **Thinking off vs on:** 17/20 vs 20/20, with ~60% fewer tokens when thinking
   is off.
 - **Context scaling:** 12/12 needle recall at 4k–32k, 32k prefill in **9.9 s**.
@@ -66,7 +68,8 @@ the exact commands to reproduce every number.
 | 32k prefill | ~3,260 tok/s · 9.9 s |
 | Reasoning effort | low 19/20 · high 20/20 · xhigh 20/20 |
 | Thinking off | 17/20 · ~60% fewer tokens |
-| SVG generation | off 5/6 ? xhigh 3/6 valid |
+| SVG generation | off 5/6 ? xhigh 3/6 @12k ? xhigh 3/3 @24k |
+| Landscape SVG | off 5/6 valid |
 
 Detailed artifacts:
 
@@ -75,6 +78,7 @@ Detailed artifacts:
 - [Reasoning effort report](benchmarks/2026-12-04_reasoning-effort/report.md)
 - [Thinking off vs on report](benchmarks/2026-12-04_thinking-off-vs-on/report.md)
 - [SVG generation report](benchmarks/2026-12-04_svg-off-vs-xhigh/report.md)
+- [Landscape SVG batch](benchmarks/2026-12-04_svg-landscape-off/report.md)
 - [Chat traps report](benchmarks/2026-12-04_chat-traps-20/report.md)
 - [Machine spec (JSON)](benchmarks/specs.json)
 
@@ -347,6 +351,60 @@ frame. Structural checks measure presence, not aesthetics.
 
 Report: [`benchmarks/2026-12-04_svg-off-vs-xhigh/report.md`](benchmarks/2026-12-04_svg-off-vs-xhigh/report.md).
 
+### xhigh retry at 24,576 tokens
+
+The 12k cap was too small for xhigh on three prompts. A rerun with 24,576 tokens
+completed all three:
+
+| Prompt | xhigh @12,288 | xhigh @24,576 |
+|---|---|---|
+| Xbox controller | no SVG ? 12,288 tok ? 115.7 s | **2/2** ? 13,300 tok ? 125.4 s |
+| Orrery | no SVG ? 12,288 tok ? 125.9 s | **5/5** ? 17,969 tok ? 171.8 s |
+| Cyberpunk city | no SVG ? 12,288 tok ? 120.3 s | **3/3** ? 18,742 tok ? 177.5 s |
+
+So xhigh *can* draw them, but the price is steep: 13k?18.7k completion tokens
+and 125?177 seconds per image. Thinking off produced the Xbox pad and orrery for
+4.4k and 2.1k tokens.
+
+### xhigh retry previews
+
+| Xbox @24k | Orrery @24k | Cyberpunk @24k |
+|---|---|---|
+| ![xhigh xbox](benchmarks/2026-12-04_svg-off-vs-xhigh/retry-24k/previews/xhigh/xbox-controller.png) | ![xhigh orrery](benchmarks/2026-12-04_svg-off-vs-xhigh/retry-24k/previews/xhigh/orrery.png) | ![xhigh cyberpunk](benchmarks/2026-12-04_svg-off-vs-xhigh/retry-24k/previews/xhigh/cyberpunk-city.png) |
+
+## Landscape SVG batch (thinking off)
+
+Six new landscape prompts, run with thinking off for now; xhigh can be added
+later. Cap: 12,288 tokens.
+
+| Prompt | Valid | Checks | Tokens | Time | Note |
+|---|---|---:|---:|---:|---|
+| 3-Layer Mountain | yes | 4/4 | 464 | 5.2 s | Exactly 3 paths, no polygon |
+| Torii at sunset | yes | 3/3 | 5,224 | 47.7 s | clipPath, gradients, reflections |
+| Golden Gate in fog | yes | 3/3 | 5,248 | 49.9 s | feGaussianBlur, cables, sunrise |
+| Lighthouse cliff | yes | 3/3 | 8,621 | 80.8 s | Beam, stars, striped tower |
+| Lo-Fi city night | no | 0/3 | 12,288 | 114.2 s | Hit the cap before closing the SVG |
+| Monument Valley | yes | 3/3 | 4,759 | 44.0 s | Warm gradients, layers, stars |
+
+**5/6 valid.** The mountain prompt is the efficiency star: 464 tokens for the
+full 3-layer constraint. The lo-fi city prompt is the next candidate for a
+larger budget or a two-pass approach.
+
+<table>
+<tr>
+<td align="center"><img src="benchmarks/2026-12-04_svg-landscape-off/previews/off/torii-sunset.png" width="260" alt="Torii"><br><sub>Torii ? 5,224 tok</sub></td>
+<td align="center"><img src="benchmarks/2026-12-04_svg-landscape-off/previews/off/golden-gate-fog.png" width="260" alt="Golden Gate"><br><sub>Golden Gate ? 5,248 tok</sub></td>
+<td align="center"><img src="benchmarks/2026-12-04_svg-landscape-off/previews/off/lighthouse-cliff.png" width="260" alt="Lighthouse"><br><sub>Lighthouse ? 8,621 tok</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="benchmarks/2026-12-04_svg-landscape-off/previews/off/mountain-3layer.png" width="260" alt="Mountain"><br><sub>Mountain ? 464 tok</sub></td>
+<td align="center"><img src="benchmarks/2026-12-04_svg-landscape-off/previews/off/monument-valley.png" width="260" alt="Monument Valley"><br><sub>Monument Valley ? 4,759 tok</sub></td>
+<td align="center"><sub>Lo-Fi city: no complete SVG at 12,288 tokens.</sub></td>
+</tr>
+</table>
+
+Report: [`benchmarks/2026-12-04_svg-landscape-off/report.md`](benchmarks/2026-12-04_svg-landscape-off/report.md).
+
 ## Reproduce the benchmarks
 
 All Python runners use only the standard library and auto-discover the newest
@@ -375,6 +433,11 @@ python scripts/benchmark_thinking_mode.py --tag my-thinking-mode
 
 # SVG generation: thinking off (add --modes xhigh for the slow path)
 python scripts/benchmark_svg_generation.py --tag my-svg-matrix
+
+# Landscape batch, thinking off
+python scripts/benchmark_svg_generation.py --modes off `
+  --only mountain-3layer,torii-sunset,golden-gate-fog,lighthouse-cliff,lofi-city-night,monument-valley `
+  --tag my-landscape-off
 
 # Machine spec snapshot
 powershell -NoProfile -ExecutionPolicy Bypass `
@@ -405,6 +468,7 @@ benchmarks/
   2026-12-04_reasoning-effort/ # report.md, results.json, summary.csv
   2026-12-04_thinking-off-vs-on/ # report.md, results.json, summary.csv
   2026-12-04_svg-off-vs-xhigh/ # report.md, svg/, previews/, results.json
+  2026-12-04_svg-landscape-off/ # landscape batch, off-only
 ```
 
 ## Limitations and next steps

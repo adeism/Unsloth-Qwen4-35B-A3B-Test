@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a0a2e"/>
+      <stop offset="25%" stop-color="#4a1942"/>
+      <stop offset="50%" stop-color="#c84b31"/>
+      <stop offset="70%" stop-color="#e8a447"/>
+      <stop offset="85%" stop-color="#f5d76e"/>
+      <stop offset="100%" stop-color="#fce4a8"/>
+    </linearGradient>
+    <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d4a054"/>
+      <stop offset="30%" stop-color="#5a7a8a"/>
+      <stop offset="100%" stop-color="#2c4a5a"/>
+    </linearGradient>
+    <linearGradient id="hillGrad1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3d5a3a"/>
+      <stop offset="100%" stop-color="#2a3d28"/>
+    </linearGradient>
+    <linearGradient id="hillGrad2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a6b45"/>
+      <stop offset="100%" stop-color="#3a5535"/>
+    </linearGradient>
+    <linearGradient id="hillGrad3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5a7a52"/>
+      <stop offset="100%" stop-color="#4a6842"/>
+    </linearGradient>
+    <radialGradient id="sunGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8e1"/>
+      <stop offset="40%" stop-color="#ffcc02" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#ff8c00" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe0a0" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#ff8c00" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fogGrad1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d0d8e0" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#c8d0d8" stop-opacity="0.7"/>
+      <stop offset="70%" stop-color="#bcc8d4" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#b0c0d0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fogGrad2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c0c8d4" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#b8c4d0" stop-opacity="0.5"/>
+      <stop offset="80%" stop-color="#a8b8c8" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#a0b0c0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fogGrad3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d8dce4" stop-opacity="0"/>
+      <stop offset="40%" stop-color="#ccd4dc" stop-opacity="0.4"/>
+      <stop offset="60%" stop-color="#c0ccd8" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#b4c0cc" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="towerGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b84220"/>
+      <stop offset="50%" stop-color="#e05525"/>
+      <stop offset="100%" stop-color="#a83818"/>
+    </linearGradient>
+    <filter id="fogBlur">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="softBlur">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <filter id="sunBlur">
+      <feGaussianBlur stdDeviation="15"/>
+    </filter>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="800" height="600" fill="url(#skyGrad)"/>
+
+  <!-- Sun glow -->
+  <ellipse cx="400" cy="340" rx="200" ry="150" fill="url(#sunGlow)" filter="url(#sunBlur)"/>
+  <circle cx="400" cy="350" r="40" fill="url(#sunGrad)"/>
+  <circle cx="400" cy="350" r="22" fill="#fff8e1" opacity="0.9"/>
+
+  <!-- Distant hills (far right) -->
+  <path d="M600 380 Q650 310 720 330 Q760 340 800 350 L800 420 L600 420 Z" fill="url(#hillGrad1)" opacity="0.6"/>
+
+  <!-- Distant hills (far left) -->
+  <path d="M0 370 Q50 320 120 340 Q180 350 220 380 L220 420 L0 420 Z" fill="url(#hillGrad1)" opacity="0.6"/>
+
+  <!-- Coastal hills - left -->
+  <path d="M0 400 Q40 330 100 350 Q140 360 170 380 Q200 395 230 410 L230 450 L0 450 Z" fill="url(#hillGrad2)" opacity="0.8"/>
+
+  <!-- Coastal hills - right -->
+  <path d="M570 410 Q620 340 680 355 Q730 365 770 380 Q790 390 800 400 L800 450 L570 450 Z" fill="url(#hillGrad2)" opacity="0.8"/>
+
+  <!-- Closer hills - left -->
+  <path d="M0 420 Q30 380 80 395 Q120 405 160 420 Q190 430 220 440 L220 470 L0 470 Z" fill="url(#hillGrad3)" opacity="0.9"/>
+
+  <!-- Closer hills - right -->
+  <path d="M580 440 Q630 380 700 395 Q750 405 800 420 L800 470 L580 470 Z" fill="url(#hillGrad3)" opacity="0.9"/>
+
+  <!-- Water -->
+  <rect x="0" y="430" width="800" height="170" fill="url(#waterGrad)"/>
+
+  <!-- Water reflections -->
+  <line x1="300" y1="460" x2="340" y2="460" stroke="#d4a054" stroke-width="1" opacity="0.4"/>
+  <line x1="380" y1="470" x2="420" y2="470" stroke="#e8b860" stroke-width="1.5" opacity="0.5"/>
+  <line x1="360" y1="480" x2="440" y2="480" stroke="#d4a054" stroke-width="1" opacity="0.3"/>
+  <line x1="320" y1="490" x2="380" y2="490" stroke="#c89840" stroke-width="0.8" opacity="0.3"/>
+  <line x1="400" y1="500" x2="460" y2="500" stroke="#d4a054" stroke-width="1" opacity="0.25"/>
+  <line x1="280" y1="510" x2="350" y2="510" stroke="#c89040" stroke-width="0.8" opacity="0.2"/>
+  <line x1="370" y1="520" x2="430" y2="520" stroke="#b88030" stroke-width="0.7" opacity="0.2"/>
+  <line x1="340" y1="540" x2="400" y2="540" stroke="#a07028" stroke-width="0.6" opacity="0.15"/>
+  <line x1="300" y1="555" x2="380" y2="555" stroke="#907020" stroke-width="0.5" opacity="0.12"/>
+
+  <!-- Bridge - Left Tower -->
+  <rect x="215" y="200" width="12" height="260" fill="url(#towerGrad)"/>
+  <rect x="210" y="195" width="22" height="12" fill="#c84820"/>
+  <rect x="210" y="280" width="22" height="8" fill="#c84820"/>
+  <rect x="210" y="360" width="22" height="8" fill="#c84820"/>
+  <!-- Tower top decorative -->
+  <rect x="213" y="188" width="16" height="10" fill="#d05020"/>
+  <rect x="216" y="182" width="10" height="8" fill="#d05020"/>
+
+  <!-- Bridge - Right Tower -->
+  <rect x="573" y="200" width="12" height="260" fill="url(#towerGrad)"/>
+  <rect x="568" y="195" width="22" height="12" fill="#c84820"/>
+  <rect x="568" y="280" width="22" height="8" fill="#c84820"/>
+  <rect x="568" y="360" width="22" height="8" fill="#c84820"/>
+  <!-- Tower top decorative -->
+  <rect x="571" y="188" width="16" height="10" fill="#d05020"/>
+  <rect x="574" y="182" width="10" height="8" fill="#d05020"/>
+
+  <!-- Main cables - catenary curves -->
+  <path d="M221 195 Q400 380 579 195" fill="none" stroke="#c84820" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Deck/Roadway -->
+  <rect x="100" y="410" width="600" height="10" fill="#b83c18" rx="1"/>
+  <rect x="100" y="408" width="600" height="3" fill="#d05828"/>
+
+  <!-- Vertical suspender cables from left tower area -->
+  <line x1="250" y1="260" x2="250" y2="410" stroke="#c84820" stroke-width="1.2" opacity="0.8"/>
+  <line x1="280" y1="290" x2="280" y2="410" stroke="#c84820" stroke-width="1.2" opacity="0.8"/>
+  <line x1="310" y1="315" x2="310" y2="410" stroke="#c84820" stroke-width="1.2" opacity="0.8"/>
+  <line x1="340" y1="338" x2="340" y2="410" stroke="#c84820" stroke-width="1.2" opacity="0.8"/>
+  <line x1="370" y1="355" x2="370" y2="410" stroke="#c84820" stroke-width="1.2" opacity="0.8"/>
+  <line x1="400" y1="365" x2="400" y2="410" stroke="#c84820" stroke-width="1.2" opacity="0.8"/>
+  <line x1="430" y1="355" x2="430" y2="410" stroke="#c84820" stroke-width="1.2" opacity="0.8"/>
+  <line x1="460" y1="338" x2="460" y2="410" stroke="#c84820" stroke-width="1.2" opacity="0.8"/>
+  <line x1="490" y1="315" x2="490" y2="410" stroke="#c84820" stroke-width="1.2" opacity="0.8"/>
+  <line x1="520" y1="290" x2="520" y2="410" stroke="#c84820" stroke-width="1.2" opacity="0.8"/>
+  <line x1="550" y1="260" x2="550" y2="410" stroke="#c84820" stroke-width="1.2" opacity="0.8"/>
+
+  <!-- Side cables (left approach) -->
+  <path d="M100 410 Q160 370 221 195" fill="none" stroke="#c84820" stroke-width="3" stroke-linecap="round"/>
+  <!-- Side cables (right approach) -->
+  <path d="M700 410 Q640 370 579 195" fill="none" stroke="#c84820" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Approach span suspenders left -->
+  <line x1="130" y1="395" x2="130" y2="410" stroke="#c84820" stroke-width="1" opacity="0.7"/>
+  <line x1="155" y1="375" x2="155" y2="410" stroke="#c84820" stroke-width="1" opacity="0.7"/>
+  <line x1="180" y1="345" x2="180" y2="410" stroke="#c84820" stroke-width="1" opacity="0.7"/>
+  <line x1="200" y1="300" x2="200" y2="410" stroke="#c84820" stroke-width="1" opacity="0.7"/>
+
+  <!-- Approach span suspenders right -->
+  <line x1="600" y1="300" x2="600" y2="410" stroke="#c84820" stroke-width="1" opacity="0.7"/>
+  <line x1="620" y1="345" x2="620" y2="410" stroke="#c84820" stroke-width="1" opacity="0.7"/>
+  <line x1="645" y1="375" x2="645" y2="410" stroke="#c84820" stroke-width="1" opacity="0.7"/>
+  <line x1="670" y1="395" x2="670" y2="410" stroke="#c84820" stroke-width="1" opacity="0.7"/>
+
+  <!-- Fog layers - low fog over water -->
+  <ellipse cx="400" cy="450" rx="450" ry="30" fill="url(#fogGrad1)" filter="url(#fogBlur)" opacity="0.5"/>
+  <ellipse cx="300" cy="470" rx="350" ry="25" fill="url(#fogGrad2)" filter="url(#fogBlur)" opacity="0.4"/>
+
+  <!-- Fog shrouding the bridge - mid section -->
+  <ellipse cx="400" cy="350" rx="250" ry="60" fill="#c8d4e0" filter="url(#fogBlur)" opacity="0.35"/>
+  <ellipse cx="350" cy="380" rx="200" ry="45" fill="#b8c8d8" filter="url(#fogBlur)" opacity="0.3"/>
+  <ellipse cx="450" cy="320" rx="180" ry="40" fill="#d0d8e4" filter="url(#fogBlur)" opacity="0.25"/>
+
+  <!-- Fog wisps around towers -->
+  <ellipse cx="221" cy="300" rx="60" ry="80" fill="#c0ccd8" filter="url(#fogBlur)" opacity="0.4"/>
+  <ellipse cx="579" cy="310" rx="55" ry="75" fill="#c4d0dc" filter="url(#fogBlur)" opacity="0.35"/>
+
+  <!-- Upper fog wisps -->
+  <ellipse cx="300" cy="250" rx="120" ry="30" fill="#d4dce6" filter="url(#fogBlur)" opacity="0.2"/>
+  <ellipse cx="500" cy="270" rx="100" ry="25" fill="#d0d8e2" filter="url(#fogBlur)" opacity="0.18"/>
+
+  <!-- Low fog rolling in from left -->
+  <path d="M0 430 Q100 410 200 425 Q300 440 400 430 Q500 420 600 435 Q700 445 800 430 L800 460 Q700 470 600 460 Q500 450 400 460 Q300 470 200 455 Q100 445 0 460 Z" fill="#c8d4e0" filter="url(#softBlur)" opacity="0.35"/>
+
+  <!-- Additional fog layer for depth -->
+  <path d="M0 445 Q150 430 300 445 Q450 455 600 440 Q700 435 800 445 L800 465 Q650 475 500 460 Q350 450 200 465 Q100 470 0 460 Z" fill="#b8c8d8" filter="url(#softBlur)" opacity="0.25"/>
+
+  <!-- Subtle light rays from sun -->
+  <polygon points="400,350 350,200 370,200" fill="#ffe880" opacity="0.06"/>
+  <polygon points="400,350 420,190 445,190" fill="#ffe880" opacity="0.05"/>
+  <polygon points="400,350 300,220 325,215" fill="#ffe880" opacity="0.04"/>
+  <polygon points="400,350 480,210 505,218" fill="#ffe880" opacity="0.04"/>
+</svg>

@@ -11,6 +11,7 @@ Max output: 12288 token · temperature 0 · one sample per prompt/mode
 |---|---:|---:|---:|---:|---:|
 | off | 5/6 | 83% | 29,176 | 32.69 s | 287.2 s |
 | xhigh | 3/6 | 50% | 48,469 | 84.42 s | 475.3 s |
+| xhigh retry @24k (3 prompts) | 3/3 | 100% | 50,011 | 171.76 s | 474.6 s |
 
 ## Structural checks
 
@@ -125,6 +126,25 @@ Max output: 12288 token · temperature 0 · one sample per prompt/mode
 | Thinking off | xhigh |
 |---|---|
 | no SVG generated | no SVG generated |
+
+## xhigh retry at 24,576 tokens
+
+The three xhigh failures at the 12,288 cap were retried with a 24,576-token
+budget. All three completed.
+
+| Prompt | xhigh @12,288 | xhigh @24,576 |
+|---|---|---|
+| Xbox controller | no SVG ? 12,288 tok ? 115.7 s | **2/2** ? 13,300 tok ? 125.4 s |
+| Orrery | no SVG ? 12,288 tok ? 125.9 s | **5/5** ? 17,969 tok ? 171.8 s |
+| Cyberpunk city | no SVG ? 12,288 tok ? 120.3 s | **3/3** ? 18,742 tok ? 177.5 s |
+
+More budget fixes xhigh, but the price is steep: 13k?18.7k completion tokens and
+125?177 seconds per image. Thinking off produced the Xbox pad and orrery for
+4.4k and 2.1k tokens respectively.
+
+| xhigh Xbox @24k | xhigh orrery @24k | xhigh cyberpunk @24k |
+|---|---|---|
+| ![xhigh xbox](retry-24k/previews/xhigh/xbox-controller.png) | ![xhigh orrery](retry-24k/previews/xhigh/orrery.png) | ![xhigh cyberpunk](retry-24k/previews/xhigh/cyberpunk-city.png) |
 
 ## Method and caveats
 

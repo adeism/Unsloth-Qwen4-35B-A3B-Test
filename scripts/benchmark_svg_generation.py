@@ -142,6 +142,17 @@ def validate_svg(svg: str, prompt: dict) -> dict:
         "layers": rect + path >= 10,
         "gradients": gradients >= 2,
         "glow_filter": filters >= 1,
+        "canvas_600_400": (width == 600 and height == 400) or "0 0 600 400" in viewbox,
+        "exactly_three_paths": path == 3,
+        "no_polygon": counts.get("polygon", 0) == 0,
+        "sky_gradient": counts.get("linearGradient", 0) >= 1,
+        "reflection_detail": path >= 8 or ellipse >= 4,
+        "gaussian_blur": counts.get("feGaussianBlur", 0) >= 1,
+        "line_detail": path + line >= 10,
+        "beam_shape": poly + path >= 3,
+        "stars": circle >= 10,
+        "window_detail": rect >= 20 or counts.get("pattern", 0) >= 1,
+        "layers_paths": path >= 5,
     }
     wanted = prompt.get("checks", [])
     out["checks"] = {name: bool(checks.get(name)) for name in wanted}

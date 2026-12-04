@@ -446,5 +446,163 @@
       "elapsed_sec": 120.3,
       "validation": null
     }
-  ]
+  ],
+  "retry_24k": {
+    "note": "xhigh retry with max_tokens=24576 for the three 12k failures",
+    "results": [
+      {
+        "id": "xbox-controller",
+        "mode": "xhigh",
+        "budget": 24576,
+        "title": "Xbox Controller",
+        "prompt": "Generate an SVG of an Xbox controller.",
+        "focus": "symmetry, layering, analog sticks, ABXY labels inside the body",
+        "checks": [
+          "abxy_labels",
+          "sticks_or_buttons"
+        ],
+        "completion_tokens": 13300,
+        "elapsed_sec": 125.41,
+        "finish_reason": "stop",
+        "validation": {
+          "parse_ok": true,
+          "root_svg": true,
+          "width": 800,
+          "height": 560,
+          "viewbox": "0 0 800 560",
+          "bytes": 11666,
+          "counts": {
+            "svg": 1,
+            "defs": 1,
+            "linearGradient": 5,
+            "stop": 29,
+            "radialGradient": 8,
+            "pattern": 1,
+            "circle": 46,
+            "filter": 1,
+            "feDropShadow": 1,
+            "clipPath": 1,
+            "path": 18,
+            "g": 19,
+            "rect": 15,
+            "text": 4,
+            "ellipse": 1
+          },
+          "no_script": true,
+          "no_external": true,
+          "checks": {
+            "abxy_labels": true,
+            "sticks_or_buttons": true
+          },
+          "score": 2,
+          "total_checks": 2
+        }
+      },
+      {
+        "id": "orrery",
+        "mode": "xhigh",
+        "budget": 24576,
+        "title": "Pure-SVG Orrery",
+        "prompt": "Create a 800x800 SVG of a pure-SVG orrery (solar system). Central sun. 3 planets orbiting at different speeds using <animateTransform>. Each planet: unique fill/gradient. Include a <clipPath> that tracks the innermost planet to create a dynamic 'shadow eclipse' effect on the sun. Zero JS. Zero external CSS. Must loop seamlessly.",
+        "focus": "3+ animateTransform, distinct orbits, clipPath eclipse, no JS/CSS",
+        "checks": [
+          "canvas_800",
+          "three_planets",
+          "animate_transform",
+          "clip_path",
+          "no_script"
+        ],
+        "completion_tokens": 17969,
+        "elapsed_sec": 171.76,
+        "finish_reason": "stop",
+        "validation": {
+          "parse_ok": true,
+          "root_svg": true,
+          "width": 800,
+          "height": 800,
+          "viewbox": "0 0 800 800",
+          "bytes": 6874,
+          "counts": {
+            "svg": 1,
+            "title": 1,
+            "desc": 1,
+            "defs": 1,
+            "radialGradient": 7,
+            "stop": 26,
+            "clipPath": 1,
+            "circle": 40,
+            "animateTransform": 5,
+            "rect": 1,
+            "g": 7,
+            "animate": 7,
+            "ellipse": 2
+          },
+          "no_script": true,
+          "no_external": true,
+          "checks": {
+            "canvas_800": true,
+            "three_planets": true,
+            "animate_transform": true,
+            "clip_path": true,
+            "no_script": true
+          },
+          "score": 5,
+          "total_checks": 5
+        }
+      },
+      {
+        "id": "cyberpunk-city",
+        "mode": "xhigh",
+        "budget": 24576,
+        "title": "Cyberpunk Cityscape",
+        "prompt": "Generate a detailed SVG of a futuristic cyberpunk cityscape at night with neon signs, towering skyscrapers, and flying cars.",
+        "focus": "depth layers, gradients, glow filters, neon signs, flying cars",
+        "checks": [
+          "layers",
+          "gradients",
+          "glow_filter"
+        ],
+        "completion_tokens": 18742,
+        "elapsed_sec": 177.45,
+        "finish_reason": "stop",
+        "validation": {
+          "parse_ok": true,
+          "root_svg": true,
+          "width": 1200,
+          "height": 800,
+          "viewbox": "0 0 1200 800",
+          "bytes": 24160,
+          "counts": {
+            "svg": 1,
+            "defs": 1,
+            "linearGradient": 13,
+            "stop": 40,
+            "radialGradient": 3,
+            "pattern": 8,
+            "rect": 137,
+            "line": 12,
+            "filter": 5,
+            "feGaussianBlur": 5,
+            "feMerge": 3,
+            "feMergeNode": 8,
+            "ellipse": 17,
+            "g": 36,
+            "circle": 61,
+            "polygon": 7,
+            "text": 15,
+            "path": 8
+          },
+          "no_script": true,
+          "no_external": true,
+          "checks": {
+            "layers": true,
+            "gradients": true,
+            "glow_filter": true
+          },
+          "score": 3,
+          "total_checks": 3
+        }
+      }
+    ]
+  }
 }

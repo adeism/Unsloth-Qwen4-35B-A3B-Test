@@ -1,0 +1,7 @@
+id,mode,valid,score,total_checks,completion_tokens,elapsed_sec,finish_reason,bytes
+mountain-3layer,off,True,4,4,464,5.19,stop,721
+torii-sunset,off,True,3,3,5224,47.73,stop,10847
+golden-gate-fog,off,True,3,3,5248,49.85,stop,10830
+lighthouse-cliff,off,True,3,3,8621,80.76,stop,15401
+lofi-city-night,off,False,0,0,12288,114.21,length,0
+monument-valley,off,True,3,3,4759,43.95,stop,8711

@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d0a1f"/>
+      <stop offset="35%" stop-color="#1a1040"/>
+      <stop offset="60%" stop-color="#3b1855"/>
+      <stop offset="80%" stop-color="#6b2a5e"/>
+      <stop offset="92%" stop-color="#c45a30"/>
+      <stop offset="100%" stop-color="#e8843a"/>
+    </linearGradient>
+    <linearGradient id="mesa1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5c2040"/>
+      <stop offset="100%" stop-color="#3a1530"/>
+    </linearGradient>
+    <linearGradient id="mesa2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7a3050"/>
+      <stop offset="100%" stop-color="#4e1e38"/>
+    </linearGradient>
+    <linearGradient id="mesa3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c45a30"/>
+      <stop offset="100%" stop-color="#8b3525"/>
+    </linearGradient>
+    <linearGradient id="mesa4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d46a35"/>
+      <stop offset="100%" stop-color="#a04028"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b8503a"/>
+      <stop offset="100%" stop-color="#8a3528"/>
+    </linearGradient>
+    <linearGradient id="fg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6b2a20"/>
+      <stop offset="100%" stop-color="#3d1810"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="1" r="0.7">
+      <stop offset="0%" stop-color="#f0a050" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#d06030" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#3b1855" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shadow1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2a0e20" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#2a0e20" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="shadow2" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#1e0a18" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#1e0a18" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="800" height="600" fill="url(#sky)"/>
+
+  <!-- Sun glow at horizon -->
+  <ellipse cx="400" cy="420" rx="350" ry="180" fill="url(#sunGlow)"/>
+
+  <!-- Stars -->
+  <circle cx="120" cy="45" r="1.2" fill="#fff" opacity="0.9"/>
+  <circle cx="250" cy="28" r="1" fill="#fff" opacity="0.7"/>
+  <circle cx="380" cy="55" r="1.3" fill="#fff" opacity="0.8"/>
+  <circle cx="520" cy="32" r="0.9" fill="#fff" opacity="0.6"/>
+  <circle cx="650" cy="60" r="1.1" fill="#fff" opacity="0.85"/>
+  <circle cx="710" cy="25" r="1" fill="#fff" opacity="0.7"/>
+  <circle cx="80" cy="90" r="0.8" fill="#fff" opacity="0.5"/>
+  <circle cx="190" cy="110" r="1.2" fill="#fff" opacity="0.75"/>
+  <circle cx="340" cy="95" r="0.9" fill="#fff" opacity="0.6"/>
+  <circle cx="470" cy="80" r="1.4" fill="#fff" opacity="0.9"/>
+  <circle cx="590" cy="105" r="1" fill="#fff" opacity="0.65"/>
+  <circle cx="730" cy="88" r="1.1" fill="#fff" opacity="0.8"/>
+  <circle cx="55" cy="140" r="0.7" fill="#fff" opacity="0.4"/>
+  <circle cx="160" cy="160" r="1" fill="#fff" opacity="0.55"/>
+  <circle cx="300" cy="145" r="0.8" fill="#fff" opacity="0.5"/>
+  <circle cx="440" cy="130" r="1.2" fill="#fff" opacity="0.7"/>
+  <circle cx="560" cy="155" r="0.9" fill="#fff" opacity="0.5"/>
+  <circle cx="680" cy="140" r="1.1" fill="#fff" opacity="0.6"/>
+  <circle cx="770" cy="120" r="0.8" fill="#fff" opacity="0.45"/>
+  <circle cx="100" cy="195" r="0.9" fill="#fff" opacity="0.4"/>
+  <circle cx="220" cy="210" r="0.7" fill="#fff" opacity="0.35"/>
+  <circle cx="350" cy="190" r="1" fill="#fff" opacity="0.45"/>
+  <circle cx="500" cy="200" r="0.8" fill="#fff" opacity="0.4"/>
+  <circle cx="620" cy="185" r="1.1" fill="#fff" opacity="0.5"/>
+  <circle cx="750" cy="175" r="0.7" fill="#fff" opacity="0.35"/>
+  <circle cx="45" cy="65" r="0.6" fill="#fff" opacity="0.5"/>
+  <circle cx="480" cy="15" r="1" fill="#fff" opacity="0.6"/>
+  <circle cx="600" cy="48" r="0.8" fill="#fff" opacity="0.55"/>
+  <circle cx="310" cy="170" r="0.6" fill="#fff" opacity="0.3"/>
+  <circle cx="670" cy="195" r="0.9" fill="#fff" opacity="0.4"/>
+
+  <!-- Distant haze layer -->
+  <rect x="0" y="340" width="800" height="260" fill="#c45a30" opacity="0.15"/>
+
+  <!-- Far distant mesa silhouettes (purple haze) -->
+  <polygon points="0,380 30,340 60,350 100,320 130,335 160,310 200,325 230,340 260,380" fill="#4a2050" opacity="0.5"/>
+  <polygon points="550,380 580,330 610,340 640,310 670,320 700,300 730,315 760,325 800,340 800,380" fill="#4a2050" opacity="0.5"/>
+
+  <!-- Far butte left -->
+  <polygon points="50,400 70,280 85,275 110,275 125,280 145,400" fill="url(#mesa1)" opacity="0.7"/>
+
+  <!-- Far butte right -->
+  <polygon points="620,400 640,290 655,282 690,282 705,290 730,400" fill="url(#mesa1)" opacity="0.7"/>
+
+  <!-- Mid-distance mesa left -->
+  <polygon points="0,450 20,350 40,340 45,310 55,305 120,305 130,310 135,340 160,350 180,450" fill="url(#mesa2)"/>
+
+  <!-- Mid-distance mesa right -->
+  <polygon points="650,450 670,360 685,350 690,315 700,308 760,308 770,315 775,350 800,360 800,450" fill="url(#mesa2)"/>
+
+  <!-- Main butte - left (big one) -->
+  <polygon points="140,480 165,310 175,290 180,240 190,230 230,225 260,225 270,230 275,240 280,290 290,310 315,480" fill="url(#mesa3)"/>
+  <!-- Shadow on left butte -->
+  <polygon points="140,480 165,310 175,290 180,240 190,230 210,227 210,480" fill="url(#shadow1)"/>
+
+  <!-- Main butte - center (tallest, iconic) -->
+  <polygon points="340,480 360,300 368,260 372,190 380,170 395,160 420,155 440,155 455,160 465,170 470,190 475,260 485,300 505,480" fill="url(#mesa4)"/>
+  <!-- Shadow on center butte -->
+  <polygon points="340,480 360,300 368,260 372,190 380,170 395,160 410,157 410,480" fill="url(#shadow2)"/>
+  <!-- Cap rock detail -->
+  <polygon points="380,170 395,160 420,155 440,155 455,160 465,170 460,175 445,168 420,165 395,168 385,175" fill="#e07838" opacity="0.6"/>
+
+  <!-- Main butte - right -->
+  <polygon points="530,480 548,340 555,310 558,270 565,258 590,250 620,250 635,258 640,270 645,310 655,340 675,480" fill="url(#mesa3)"/>
+  <!-- Shadow on right butte -->
+  <polygon points="530,480 548,340 555,310 558,270 565,258 585,252 585,480" fill="url(#shadow1)"/>
+
+  <!-- Small spire between center and right -->
+  <polygon points="500,480 510,350 515,320 518,290 522,282 530,278 538,282 542,290 545,320 550,350 560,480" fill="#a04530"/>
+
+  <!-- Ground plane -->
+  <rect x="0" y="460" width="800" height="140" fill="url(#ground)"/>
+
+  <!-- Winding canyon shadows -->
+  <path d="M0,490 Q80,480 150,495 Q220,510 300,490 Q380,470 450,490 Q530,510 600,485 Q680,460 800,480" fill="none" stroke="#5a1e18" stroke-width="3" opacity="0.6"/>
+  <path d="M0,510 Q100,500 180,515 Q260,530 350,510 Q440,490 520,510 Q600,530 700,505 Q750,495 800,505" fill="none" stroke="#4a1510" stroke-width="2.5" opacity="0.5"/>
+  <path d="M0,535 Q120,525 200,540 Q280,555 380,535 Q460,518 550,538 Q640,555 720,530 Q760,520 800,530" fill="none" stroke="#3d1210" stroke-width="2" opacity="0.45"/>
+  <path d="M0,555 Q90,548 170,560 Q260,572 360,555 Q440,540 530,558 Q620,575 710,552 Q760,542 800,550" fill="none" stroke="#351010" stroke-width="1.8" opacity="0.4"/>
+
+  <!-- Canyon shadow fills -->
+  <path d="M0,490 Q80,480 150,495 Q220,510 300,490 Q380,470 450,490 Q530,510 600,485 Q680,460 800,480 L800,500 Q680,480 600,505 Q530,530 450,510 Q380,490 300,510 Q220,530 150,515 Q80,500 0,510 Z" fill="#5a1e18" opacity="0.25"/>
+  <path d="M0,535 Q120,525 200,540 Q280,555 380,535 Q460,518 550,538 Q640,555 720,530 Q760,520 800,530 L800,548 Q760,538 720,548 Q640,570 550,555 Q460,536 380,553 Q280,572 200,558 Q120,543 0,553 Z" fill="#3d1210" opacity="0.2"/>
+
+  <!-- Foreground dark strip -->
+  <rect x="0" y="570" width="800" height="30" fill="url(#fg)"/>
+
+  <!-- Foreground desert floor texture -->
+  <path d="M0,570 Q50,565 100,572 Q150,578 200,570 Q250,563 300,571 Q350,578 400,570 Q450,563 500,572 Q550,578 600,570 Q650,563 700,572 Q750,578 800,570" fill="none" stroke="#2a0e08" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Small foreground bushes/scrub -->
+  <ellipse cx="100" cy="565" rx="12" ry="5" fill="#3a1510" opacity="0.6"/>
+  <ellipse cx="320" cy="560" rx="8" ry="4" fill="#3a1510" opacity="0.5"/>
+  <ellipse cx="550" cy="568" rx="10" ry="4.5" fill="#3a1510" opacity="0.55"/>
+  <ellipse cx="700" cy="562" rx="9" ry="4" fill="#3a1510" opacity="0.5"/>
+
+  <!-- Subtle warm light reflection on ground -->
+  <rect x="0" y="460" width="800" height="20" fill="#e8843a" opacity="0.08"/>
+</svg>
