@@ -624,5 +624,108 @@
         "validation": null
       }
     ]
+  },
+  "completion_retry": {
+    "note": "strict system prompt: complete SVG, under 2500 tokens, close every tag",
+    "results": [
+      {
+        "id": "lofi-city-night",
+        "mode": "off",
+        "budget": 32768,
+        "system_prompt": "strict-complete",
+        "title": "Lo-Fi City Skyline at Night",
+        "prompt": "Generate a detailed SVG of a sprawling city skyline at night with glowing skyscraper windows, a suspension bridge across a river, reflections in the water, and a crescent moon.",
+        "focus": "window lights, skyline depth, bridge, water reflections, moon",
+        "checks": [
+          "window_detail",
+          "gradients",
+          "reflection_detail"
+        ],
+        "completion_tokens": 12694,
+        "elapsed_sec": 111.85,
+        "finish_reason": "stop",
+        "validation": {
+          "parse_ok": true,
+          "root_svg": true,
+          "width": null,
+          "height": null,
+          "viewbox": "0 0 1200 700",
+          "bytes": 25664,
+          "counts": {
+            "svg": 1,
+            "defs": 1,
+            "linearGradient": 5,
+            "stop": 11,
+            "filter": 3,
+            "feGaussianBlur": 3,
+            "feMerge": 2,
+            "feMergeNode": 4,
+            "clipPath": 1,
+            "rect": 298,
+            "g": 24,
+            "circle": 47,
+            "polygon": 3,
+            "line": 18,
+            "path": 9,
+            "ellipse": 1
+          },
+          "no_script": true,
+          "no_external": true,
+          "checks": {
+            "window_detail": true,
+            "gradients": true,
+            "reflection_detail": true
+          },
+          "score": 3,
+          "total_checks": 3
+        }
+      },
+      {
+        "id": "torii-sunset",
+        "mode": "xhigh",
+        "budget": 32768,
+        "system_prompt": "strict-complete",
+        "title": "Japanese Torii Gate at Sunset",
+        "prompt": "Generate a detailed SVG landscape of a traditional Japanese Torii gate standing in calm water at sunset. Include distant misty mountains, a glowing orange sun, reflection ripples on the water surface, and subtle clouds.",
+        "focus": "torii geometry, sunset gradient, water reflection and ripples",
+        "checks": [
+          "clip_path",
+          "gradients",
+          "reflection_detail"
+        ],
+        "completion_tokens": 3087,
+        "elapsed_sec": 29.23,
+        "finish_reason": "stop",
+        "validation": {
+          "parse_ok": true,
+          "root_svg": true,
+          "width": 800,
+          "height": 600,
+          "viewbox": "0 0 800 600",
+          "bytes": 5702,
+          "counts": {
+            "svg": 1,
+            "defs": 1,
+            "linearGradient": 5,
+            "stop": 17,
+            "radialGradient": 1,
+            "rect": 11,
+            "circle": 3,
+            "g": 6,
+            "ellipse": 11,
+            "path": 23
+          },
+          "no_script": true,
+          "no_external": true,
+          "checks": {
+            "clip_path": false,
+            "gradients": true,
+            "reflection_detail": true
+          },
+          "score": 2,
+          "total_checks": 3
+        }
+      }
+    ]
   }
 }

@@ -182,12 +182,16 @@ def render_svg(browser: str, svg_path: Path, png_path: Path, width: int, height:
 
 
 def run_one(mode: str, prompt: dict, base_url: str, model: str, api_key: str | None,
-            max_tokens: int, timeout: int) -> dict:
-    kwargs = {"enable_thinking": True, "reasoning_effort": "xhigh"} if mode == "xhigh" else {"enable_thinking": False}
+             max_tokens: int, timeout: int, system_prompt: str = SYSTEM_PROMPT,
+             effort: str | None = None) -> dict:
+    if mode == "off":
+        kwargs = {"enable_thinking": False}
+    else:
+        kwargs = {"enable_thinking": True, "reasoning_effort": effort or "xhigh"}
     payload = {
         "model": model,
         "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "system", "content": system_prompt},
             {"role": "user", "content": prompt["prompt"]},
         ],
         "max_tokens": max_tokens,
@@ -347,6 +351,8 @@ def main():
     ap.add_argument("--api-key", default=None)
     ap.add_argument("--api-key-file", default=None)
     ap.add_argument("--max-tokens", type=int, default=12288)
+    ap.add_argument("--system-prompt", default=SYSTEM_PROMPT)
+    ap.add_argument("--effort", choices=["low", "high", "xhigh"], default=None)
     ap.add_argument("--only", default=None, help="comma-separated prompt ids")
     ap.add_argument("--modes", default="off,xhigh", help="comma-separated: off,xhigh")
     ap.add_argument("--timeout", type=int, default=900)
@@ -387,7 +393,8 @@ def main():
     for mode in modes:
         print(f"== mode={mode} ==")
         for i, prompt in enumerate(prompts, 1):
-            r = run_one(mode, prompt, base_url, args.model, api_key, args.max_tokens, args.timeout)
+            r = run_one(mode, prompt, base_url, args.model, api_key, args.max_tokens, args.timeout,
+                        args.system_prompt, args.effort)
             results.append(r)
             raw_path = outdir / "raw" / mode / f"{prompt['id']}.txt"
             raw_path.parent.mkdir(parents=True, exist_ok=True)

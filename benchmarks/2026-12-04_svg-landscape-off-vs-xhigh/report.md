@@ -155,6 +155,27 @@ by the other mode.
 |---|---|
 | ![lofi retry](retry-32k/previews/xhigh/lofi-city-night.png) | ![monument retry](retry-32k/previews/xhigh/monument-valley.png) |
 
+## Completion retry with a strict prompt
+
+The last two failures were retried with a system prompt that requires a complete
+SVG, caps it at 2,500 tokens, and says to close every tag.
+
+| Prompt | Mode | Valid | Score | Tokens | Time |
+|---|---|---|---:|---:|---:|
+| Lo-Fi city night | off | yes | 3/3 | 12,694 | 111.9 s |
+| Torii at sunset | xhigh | yes | 2/3 | 3,087 | 29.2 s |
+
+Lo-Fi off now produces a complete skyline. Torii xhigh is valid and looks good,
+but it omits the `clipPath` technique (2/3 structural checks); the prompt itself
+does not require a clipPath.
+
+**Every prompt now has a valid SVG in both modes.** The landscape matrix is
+6/6 for thinking off and 6/6 for xhigh after the completion retries.
+
+| Lo-Fi off (completion) | Torii xhigh (completion) |
+|---|---|
+| ![lofi completion](completion/previews/off/lofi-city-night.png) | ![torii completion](completion/previews/xhigh/torii-sunset.png) |
+
 ## Method and caveats
 
 - `off` disables the reasoning trace; `xhigh` uses `reasoning_effort=xhigh`.

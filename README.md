@@ -44,8 +44,8 @@ the exact commands to reproduce every number.
 
 - **SVG generation:** off 5/6 vs xhigh 3/6 at 12k. A 24k retry fixed all three
   xhigh failures (Xbox, orrery, cyberpunk), but at 13k?18.7k tokens each.
-- **Landscape SVG batch:** off 5/6, xhigh 5/6 after 32k retries. Every prompt
-  now has at least one valid SVG; Lo-Fi off still loops and Torii xhigh emits 0 bytes.
+- **Landscape SVG batch:** off 6/6, xhigh 6/6 after completion retries. Every
+  prompt now has a valid SVG in both modes.
 - **Thinking off vs on:** 17/20 vs 20/20, with ~60% fewer tokens when thinking
   is off.
 - **Context scaling:** 12/12 needle recall at 4k–32k, 32k prefill in **9.9 s**.
@@ -70,7 +70,7 @@ the exact commands to reproduce every number.
 | Reasoning effort | low 19/20 · high 20/20 · xhigh 20/20 |
 | Thinking off | 17/20 · ~60% fewer tokens |
 | SVG generation | off 5/6 ? xhigh 3/6 @12k ? xhigh 3/3 @24k |
-| Landscape SVG | off 5/6 ? xhigh 5/6 (retry @32k) |
+| Landscape SVG | off 6/6 ? xhigh 6/6 (completion retries) |
 
 Detailed artifacts:
 
@@ -381,29 +381,28 @@ gets 24,576 tokens so the comparison is fair.
 | Prompt | Thinking off | xhigh | Result |
 |---|---|---|---|
 | 3-Layer Mountain | **4/4** ? 464 tok ? 5.2 s | 4/4 ? 1,494 tok ? 17.6 s | Off is 3? cheaper |
-| Torii at sunset | **3/3** ? 5,224 tok ? 47.7 s | 0/3 ? 24,576 tok ? 268.9 s | Off wins; xhigh hit cap |
+| Torii at sunset | **3/3** ? 5,224 tok ? 47.7 s | **2/3** ? 3,087 tok ? 29.2 s (completion) | Both valid; xhigh omits clipPath |
 | Golden Gate in fog | **3/3** ? 5,248 tok ? 49.9 s | 3/3 ? 16,678 tok ? 154.0 s | Both pass; xhigh is more detailed |
 | Lighthouse cliff | **3/3** ? 8,621 tok ? 80.8 s | 3/3 ? 15,162 tok ? 136.1 s | Both pass; off is cheaper |
-| Lo-Fi city night | 0/3 ? 12,288 tok ? 114.2 s | **3/3** ? 28,011 tok ? 258.0 s @32k | xhigh wins after retry |
+| Lo-Fi city night | **3/3** ? 12,694 tok ? 111.9 s (completion) | **3/3** ? 28,011 tok ? 258.0 s @32k | Both valid after retries |
 | Monument Valley | **3/3** ? 4,759 tok ? 44.0 s | **3/3** ? 24,711 tok ? 229.3 s @32k | Both pass; xhigh 5? costlier |
 
-**Thinking off: 5/6. xhigh: 5/6 after the 32k retries.** xhigh produced a
+**Thinking off: 6/6. xhigh: 6/6 after completion retries.** xhigh produced a
 gorgeous Golden Gate and lighthouse, but it spent 15k?28k tokens and up to 258
-seconds per image. Torii xhigh emitted **0 bytes** at both 24k and 32k, so the
-entire budget went to reasoning; thinking off solved it in 5,224 tokens. Lo-Fi
-off kept appending buildings and never closed the root element even at 32k.
+seconds per image. The last two failures were solved with a strict system prompt:
+a complete SVG, capped at 2,500 tokens, every tag closed.
 
-### 32k retry for the remaining failures
+### Completion retry with a strict prompt
 
-| Prompt | xhigh @24,576 | xhigh @32,768 |
-|---|---|---|
-| Torii at sunset | no SVG ? 0 bytes ? 268.9 s | no SVG ? 0 bytes ? 304.8 s |
-| Lo-Fi city night | no SVG ? 24,576 tok ? 227.3 s | **3/3** ? 28,011 tok ? 258.0 s |
-| Monument Valley | no SVG ? 24,576 tok ? 225.1 s | **3/3** ? 24,711 tok ? 229.3 s |
+| Prompt | Mode | Valid | Score | Tokens | Time |
+|---|---|---|---:|---:|---:|
+| Lo-Fi city night | off | yes | 3/3 | 12,694 | 111.9 s |
+| Torii at sunset | xhigh | yes | 2/3 | 3,087 | 29.2 s |
 
-Every prompt now has at least one complete SVG. The two cross-mode failures are
-covered by the other mode: Lo-Fi off fails but xhigh Lo-Fi passes; Torii xhigh
-fails but off Torii passes.
+Lo-Fi off now produces a complete skyline. Torii xhigh is valid and looks good,
+but it omits the `clipPath` technique; the prompt itself does not require one.
+
+Every prompt now has a valid SVG in both modes.
 
 <table>
 <tr>

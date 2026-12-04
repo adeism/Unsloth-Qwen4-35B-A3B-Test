@@ -1,0 +1,125 @@
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b2a5a"/>
+      <stop offset="0.45" stop-color="#8a4a6e"/>
+      <stop offset="0.75" stop-color="#e07b4f"/>
+      <stop offset="1" stop-color="#f7b267"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff3c4" stop-opacity="1"/>
+      <stop offset="0.35" stop-color="#ffd166" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ff9e4a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8935a"/>
+      <stop offset="0.3" stop-color="#a85a63"/>
+      <stop offset="1" stop-color="#2e2447"/>
+    </linearGradient>
+    <linearGradient id="mtnFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9a7ba0"/>
+      <stop offset="1" stop-color="#c98d7a"/>
+    </linearGradient>
+    <linearGradient id="mtnNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5e4470"/>
+      <stop offset="1" stop-color="#8a5a68"/>
+    </linearGradient>
+    <linearGradient id="torii" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a8321e"/>
+      <stop offset="0.5" stop-color="#d94f2b"/>
+      <stop offset="1" stop-color="#8f2a18"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect x="0" y="0" width="800" height="380" fill="url(#sky)"/>
+
+  <!-- Sun glow and sun -->
+  <circle cx="400" cy="330" r="150" fill="url(#sunGlow)"/>
+  <circle cx="400" cy="330" r="55" fill="#ffe08a"/>
+  <circle cx="400" cy="330" r="48" fill="#fff0b8"/>
+
+  <!-- Subtle clouds -->
+  <g fill="#f2c9a0" opacity="0.35">
+    <ellipse cx="180" cy="120" rx="110" ry="12"/>
+    <ellipse cx="250" cy="140" rx="80" ry="9"/>
+    <ellipse cx="620" cy="90" rx="120" ry="11"/>
+    <ellipse cx="560" cy="115" rx="70" ry="8"/>
+  </g>
+  <g fill="#e8a87c" opacity="0.3">
+    <ellipse cx="120" cy="230" rx="130" ry="10"/>
+    <ellipse cx="680" cy="210" rx="110" ry="9"/>
+    <ellipse cx="400" cy="180" rx="90" ry="7"/>
+  </g>
+
+  <!-- Distant misty mountains -->
+  <path d="M0 380 L90 300 L170 350 L260 285 L340 360 L400 380 Z" fill="url(#mtnFar)" opacity="0.55"/>
+  <path d="M400 380 L480 310 L560 355 L650 290 L730 345 L800 315 L800 380 Z" fill="url(#mtnFar)" opacity="0.55"/>
+  <path d="M0 380 L120 330 L230 370 L330 340 L430 380 Z" fill="url(#mtnNear)" opacity="0.7"/>
+  <path d="M370 380 L500 335 L610 372 L720 330 L800 365 L800 380 Z" fill="url(#mtnNear)" opacity="0.7"/>
+
+  <!-- Mist band -->
+  <rect x="0" y="355" width="800" height="25" fill="#f0c8a8" opacity="0.25"/>
+
+  <!-- Water -->
+  <rect x="0" y="380" width="800" height="220" fill="url(#water)"/>
+
+  <!-- Sun reflection on water -->
+  <ellipse cx="400" cy="395" rx="70" ry="8" fill="#ffd98a" opacity="0.7"/>
+  <ellipse cx="400" cy="415" rx="55" ry="6" fill="#ffc470" opacity="0.5"/>
+  <ellipse cx="400" cy="438" rx="42" ry="5" fill="#ffb060" opacity="0.4"/>
+  <ellipse cx="400" cy="462" rx="30" ry="4" fill="#ff9e55" opacity="0.3"/>
+
+  <!-- Torii gate reflection (inverted, faded) -->
+  <g transform="translate(0,760) scale(1,-1)" opacity="0.3">
+    <path d="M255 205 Q400 175 545 205 L545 225 Q400 197 255 225 Z" fill="#b03a20"/>
+    <rect x="285" y="235" width="230" height="14" fill="#b03a20"/>
+    <rect x="300" y="225" width="22" height="155" fill="#b03a20"/>
+    <rect x="478" y="225" width="22" height="155" fill="#b03a20"/>
+  </g>
+
+  <!-- Torii gate -->
+  <g>
+    <!-- Kasagi (top curved lintel) -->
+    <path d="M245 195 Q400 160 555 195 L555 218 Q400 185 245 218 Z" fill="url(#torii)"/>
+    <!-- Kasagi top black cap -->
+    <path d="M243 193 Q400 156 557 193 L557 200 Q400 165 243 200 Z" fill="#2b1a1a"/>
+    <!-- Shimaki (second beam) -->
+    <rect x="270" y="222" width="260" height="16" fill="url(#torii)"/>
+    <!-- Nuki (lower lintel) -->
+    <rect x="278" y="262" width="244" height="14" fill="url(#torii)"/>
+    <!-- Gakuzuka (center strut) -->
+    <rect x="392" y="238" width="16" height="24" fill="#a8321e"/>
+    <!-- Left pillar -->
+    <path d="M300 218 L326 218 L322 385 L296 385 Z" fill="url(#torii)"/>
+    <!-- Right pillar -->
+    <path d="M474 218 L500 218 L504 385 L478 385 Z" fill="url(#torii)"/>
+    <!-- Pillar bases -->
+    <rect x="290" y="375" width="38" height="10" rx="3" fill="#3a2530"/>
+    <rect x="472" y="375" width="38" height="10" rx="3" fill="#3a2530"/>
+  </g>
+
+  <!-- Reflection ripples -->
+  <g stroke="#f7c98a" stroke-linecap="round" fill="none">
+    <path d="M250 400 Q300 396 350 400" stroke-width="2" opacity="0.5"/>
+    <path d="M450 405 Q510 401 570 405" stroke-width="2" opacity="0.45"/>
+    <path d="M200 430 Q270 425 340 430" stroke-width="2" opacity="0.4"/>
+    <path d="M470 435 Q540 430 610 435" stroke-width="2" opacity="0.35"/>
+    <path d="M300 460 Q370 455 440 460" stroke-width="2" opacity="0.3"/>
+    <path d="M150 480 Q230 474 310 480" stroke-width="2" opacity="0.25"/>
+    <path d="M500 490 Q570 484 640 490" stroke-width="2" opacity="0.25"/>
+    <path d="M330 515 Q400 509 470 515" stroke-width="2" opacity="0.2"/>
+    <path d="M180 545 Q260 538 340 545" stroke-width="2" opacity="0.15"/>
+    <path d="M460 560 Q540 553 620 560" stroke-width="2" opacity="0.15"/>
+  </g>
+
+  <!-- Dark ripple accents -->
+  <g stroke="#241c3a" stroke-linecap="round" fill="none" opacity="0.3">
+    <path d="M100 415 Q160 411 220 415" stroke-width="2"/>
+    <path d="M600 450 Q660 446 720 450" stroke-width="2"/>
+    <path d="M80 510 Q150 505 220 510" stroke-width="2"/>
+    <path d="M560 530 Q630 525 700 530" stroke-width="2"/>
+  </g>
+</svg>
+```
