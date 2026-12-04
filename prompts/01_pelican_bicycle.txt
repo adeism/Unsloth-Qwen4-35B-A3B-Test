@@ -1,2 +1,0 @@
-Generate an SVG of a pelican riding a bicycle.
-Return only the raw SVG code, no explanation.

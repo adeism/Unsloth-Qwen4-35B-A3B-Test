@@ -13,7 +13,3 @@ pip/
 __pycache__/
 *.pyc
 .venv/
-
-# Results (keep only curated runs; benchmark artifacts are tracked)
-results/*
-!results/.gitkeep

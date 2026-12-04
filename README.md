@@ -2,8 +2,8 @@
 
 Hands-on notes from running **Qwen4-35B-A3B** locally with **Unsloth Studio
 Desktop** on a single RTX 4090 machine. The repo contains the full machine
-spec, the runtime configuration, a speed benchmark, a chat-trap reasoning
-subtest, and the original SVG instruction-following harness.
+spec, the runtime configuration, a speed benchmark, and a chat-trap reasoning
+subtest.
 
 This is a field report, not a controlled lab benchmark: one machine, one
 quantization, one session.
@@ -152,26 +152,6 @@ Caveat: a pass means the final answer was correct. It does not prove the
 reasoning was sound, and these ten cases are a smoke test, not a reasoning
 benchmark.
 
-## SVG instruction-following harness (original test)
-
-The first test in this repo checks whether the model follows an explicit output
-format: generate a valid SVG of a pelican riding a bicycle, not just a
-description of one.
-
-- Prompt: [`prompts/01_pelican_bicycle.txt`](prompts/01_pelican_bicycle.txt)
-- Reference: [`reference/pelican_bicycle.svg`](reference/pelican_bicycle.svg)
-- Runner: `scripts/run_test.py` (Ollama or OpenAI-compatible endpoint)
-- Validator: `scripts/check_svg.py` (XML well-formed, `<svg>` root, basic checks)
-
-Run it against the same Unsloth endpoint:
-
-```powershell
-python scripts/run_test.py --backend openai `
-  --base-url http://127.0.0.1:64653/v1 `
-  --model unsloth/Qwen4-35B-A3B-GGUF `
-  --tag unsloth-q4_k_xl
-```
-
 ## Reproduce the benchmarks
 
 All Python runners use only the standard library and auto-discover the newest
@@ -200,14 +180,8 @@ powershell -NoProfile -ExecutionPolicy Bypass `
 
 ```
 prompts/
-  01_pelican_bicycle.txt      # SVG instruction-following test
   chat_traps.json             # 10 chat-trap cases + regex graders
-reference/
-  pelican_bicycle.svg         # manual baseline
-  pelican_bicycle_preview.png
 scripts/
-  run_test.py                 # SVG task runner (Ollama / OpenAI API)
-  check_svg.py                # SVG validator
   benchmark_speed.py          # prefill/decode/TTFT benchmark
   run_chat_traps.py           # chat-trap subtest runner
   collect_specs.ps1           # hardware/software spec collector
@@ -218,7 +192,6 @@ benchmarks/
   specs.json                  # captured machine spec
   2026-12-04_speedtest-awal/  # report.md, benchmark.json, summary.csv
   2026-12-04_chat-traps/      # report.md, results.json, summary.csv
-results/                      # SVG run output (gitignored)
 ```
 
 ## Limitations and next steps
