@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d0519"/>
+      <stop offset="0.28" stop-color="#2a1043"/>
+      <stop offset="0.52" stop-color="#5b2158"/>
+      <stop offset="0.7" stop-color="#963a5e"/>
+      <stop offset="0.85" stop-color="#d4604a"/>
+      <stop offset="1" stop-color="#f5a75c"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd9a0" stop-opacity="0.85"/>
+      <stop offset="0.45" stop-color="#ff9e64" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ff9e64" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2a05a" stop-opacity="0"/>
+      <stop offset="1" stop-color="#f2a05a" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="farFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a4a74"/>
+      <stop offset="1" stop-color="#a35c72"/>
+    </linearGradient>
+    <linearGradient id="litFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9c4450"/>
+      <stop offset="0.55" stop-color="#c76a4a"/>
+      <stop offset="1" stop-color="#e8935a"/>
+    </linearGradient>
+    <linearGradient id="shadowFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#38123c"/>
+      <stop offset="1" stop-color="#5e2450"/>
+    </linearGradient>
+    <linearGradient id="floor1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b26066"/>
+      <stop offset="1" stop-color="#94495c"/>
+    </linearGradient>
+    <linearGradient id="floor2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a4058"/>
+      <stop offset="1" stop-color="#6e3050"/>
+    </linearGradient>
+    <linearGradient id="floor3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#63284c"/>
+      <stop offset="1" stop-color="#4a1c40"/>
+    </linearGradient>
+    <linearGradient id="floor4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a1440"/>
+      <stop offset="1" stop-color="#26092c"/>
+    </linearGradient>
+    <mask id="moonCut">
+      <rect x="985" y="55" width="130" height="130" fill="#ffffff"/>
+      <circle cx="1028" cy="100" r="27" fill="#000000"/>
+    </mask>
+  </defs>
+
+  <!-- twilight sky -->
+  <rect x="0" y="0" width="1200" height="800" fill="url(#sky)"/>
+
+  <!-- stars -->
+  <g fill="#ffffff">
+    <circle cx="60" cy="60" r="1.5" opacity="0.9"/>
+    <circle cx="140" cy="120" r="1" opacity="0.6"/>
+    <circle cx="300" cy="150" r="1" opacity="0.5"/>
+    <circle cx="380" cy="80" r="1.3" opacity="0.8"/>
+    <circle cx="460" cy="180" r="0.9" opacity="0.4"/>
+    <circle cx="600" cy="130" r="1" opacity="0.6"/>
+    <circle cx="680" cy="70" r="1.4" opacity="0.85"/>
+    <circle cx="760" cy="160" r="0.9" opacity="0.45"/>
+    <circle cx="920" cy="110" r="1.1" opacity="0.65"/>
+    <circle cx="1000" cy="60" r="1.4" opacity="0.85"/>
+    <circle cx="1100" cy="150" r="1" opacity="0.5"/>
+    <circle cx="1150" cy="80" r="1.6" opacity="0.9"/>
+    <circle cx="90" cy="220" r="1" opacity="0.5"/>
+    <circle cx="200" cy="260" r="0.8" opacity="0.35"/>
+    <circle cx="330" cy="230" r="1.1" opacity="0.5"/>
+    <circle cx="450" cy="280" r="0.8" opacity="0.3"/>
+    <circle cx="560" cy="240" r="1" opacity="0.45"/>
+    <circle cx="700" cy="250" r="0.9" opacity="0.4"/>
+    <circle cx="820" cy="220" r="1.1" opacity="0.5"/>
+    <circle cx="950" cy="270" r="0.8" opacity="0.3"/>
+    <circle cx="1060" cy="230" r="1" opacity="0.45"/>
+    <circle cx="1160" cy="300" r="0.8" opacity="0.3"/>
+    <circle cx="40" cy="320" r="0.9" opacity="0.35"/>
+    <circle cx="280" cy="330" r="0.8" opacity="0.25"/>
+    <circle cx="500" cy="340" r="0.8" opacity="0.25"/>
+    <circle cx="760" cy="330" r="0.8" opacity="0.25"/>
+    <circle cx="1020" cy="340" r="0.8" opacity="0.25"/>
+    <circle cx="160" cy="180" r="0.7" opacity="0.4"/>
+    <circle cx="640" cy="190" r="0.7" opacity="0.4"/>
+    <circle cx="880" cy="300" r="0.7" opacity="0.3"/>
+    <circle cx="420" cy="120" r="0.7" opacity="0.5"/>
+    <circle cx="1120" cy="190" r="0.7" opacity="0.4"/>
+    <circle cx="250" cy="90" r="0.7" opacity="0.5"/>
+    <circle cx="580" cy="300" r="0.7" opacity="0.3"/>
+    <circle cx="980" cy="180" r="0.7" opacity="0.4"/>
+    <circle cx="60" cy="150" r="0.7" opacity="0.45"/>
+    <circle cx="1180" cy="240" r="0.7" opacity="0.35"/>
+    <circle cx="220" cy="40" r="1.8" opacity="0.95"/>
+    <circle cx="840" cy="45" r="1.7" opacity="0.9"/>
+    <circle cx="520" cy="50" r="1.6" opacity="0.9"/>
+  </g>
+  <g fill="#ffffff" opacity="0.9">
+    <path d="M 220,30 L 222.5,37.5 L 230,40 L 222.5,42.5 L 220,50 L 217.5,42.5 L 210,40 L 217.5,37.5 Z"/>
+    <path d="M 840,35 L 842.5,42.5 L 850,45 L 842.5,47.5 L 840,55 L 837.5,47.5 L 830,45 L 837.5,42.5 Z"/>
+    <path d="M 520,41 L 522.2,47.8 L 529,50 L 522.2,52.2 L 520,59 L 517.8,52.2 L 511,50 L 517.8,47.8 Z"/>
+  </g>
+
+  <!-- crescent moon -->
+  <circle cx="1042" cy="112" r="46" fill="#f5e6c8" opacity="0.07"/>
+  <circle cx="1042" cy="112" r="30" fill="#f5e6c8" opacity="0.95" mask="url(#moonCut)"/>
+
+  <!-- setting sun glow -->
+  <ellipse cx="430" cy="548" rx="430" ry="240" fill="url(#sunGlow)"/>
+
+  <!-- birds -->
+  <g fill="none" stroke="#1e0827" stroke-width="2.5" stroke-linecap="round" opacity="0.85">
+    <path d="M 600,362 Q 607,355 614,362 Q 6

@@ -1,7 +1,13 @@
 id,mode,valid,score,total_checks,completion_tokens,elapsed_sec,finish_reason,bytes
 mountain-3layer,off,True,4,4,464,5.19,stop,721
+mountain-3layer,xhigh,True,4,4,1494,17.63,stop,730
 torii-sunset,off,True,3,3,5224,47.73,stop,10847
+torii-sunset,xhigh,False,0,0,24576,268.88,length,0
 golden-gate-fog,off,True,3,3,5248,49.85,stop,10830
+golden-gate-fog,xhigh,True,3,3,16678,153.95,stop,10177
 lighthouse-cliff,off,True,3,3,8621,80.76,stop,15401
+lighthouse-cliff,xhigh,True,3,3,15162,136.12,stop,12165
 lofi-city-night,off,False,0,0,12288,114.21,length,0
+lofi-city-night,xhigh,False,0,0,24576,227.27,length,0
 monument-valley,off,True,3,3,4759,43.95,stop,8711
+monument-valley,xhigh,False,0,0,24576,225.09,length,0

@@ -38,13 +38,14 @@ the exact commands to reproduce every number.
 - **[Chat traps](#chat-traps-subtest)** — 20 trick questions, 20/20 with thinking on.
 - **[Thinking off vs on](#thinking-off-vs-on)** — what 60% fewer tokens actually costs.
 - **[SVG gallery](#svg-generation-thinking-off-vs-xhigh)** — bicycle, Xbox pad, orrery, Mac, chessboard, cyberpunk.
-- **[Landscape batch](#landscape-svg-batch-thinking-off)** — mountain, torii, Golden Gate, lighthouse, lo-fi city, Monument Valley.
+- **[Landscape batch](#landscape-svg-batch-thinking-off-vs-xhigh)** — mountain, torii, Golden Gate, lighthouse, lo-fi city, Monument Valley.
 
 ## What's new
 
 - **SVG generation:** off 5/6 vs xhigh 3/6 at 12k. A 24k retry fixed all three
   xhigh failures (Xbox, orrery, cyberpunk), but at 13k?18.7k tokens each.
-- **Landscape SVG batch:** 5/6 valid with thinking off; lo-fi city hit the cap.
+- **Landscape SVG batch:** off 5/6 vs xhigh 3/6. Thinking off is the practical
+  default; xhigh only wins on detail and costs 15k?24.6k tokens.
 - **Thinking off vs on:** 17/20 vs 20/20, with ~60% fewer tokens when thinking
   is off.
 - **Context scaling:** 12/12 needle recall at 4k–32k, 32k prefill in **9.9 s**.
@@ -69,7 +70,7 @@ the exact commands to reproduce every number.
 | Reasoning effort | low 19/20 · high 20/20 · xhigh 20/20 |
 | Thinking off | 17/20 · ~60% fewer tokens |
 | SVG generation | off 5/6 ? xhigh 3/6 @12k ? xhigh 3/3 @24k |
-| Landscape SVG | off 5/6 valid |
+| Landscape SVG | off 5/6 ? xhigh 3/6 valid |
 
 Detailed artifacts:
 
@@ -78,7 +79,7 @@ Detailed artifacts:
 - [Reasoning effort report](benchmarks/2026-12-04_reasoning-effort/report.md)
 - [Thinking off vs on report](benchmarks/2026-12-04_thinking-off-vs-on/report.md)
 - [SVG generation report](benchmarks/2026-12-04_svg-off-vs-xhigh/report.md)
-- [Landscape SVG batch](benchmarks/2026-12-04_svg-landscape-off/report.md)
+- [Landscape SVG batch](benchmarks/2026-12-04_svg-landscape-off-vs-xhigh/report.md)
 - [Chat traps report](benchmarks/2026-12-04_chat-traps-20/report.md)
 - [Machine spec (JSON)](benchmarks/specs.json)
 
@@ -372,38 +373,35 @@ and 125?177 seconds per image. Thinking off produced the Xbox pad and orrery for
 |---|---|---|
 | ![xhigh xbox](benchmarks/2026-12-04_svg-off-vs-xhigh/retry-24k/previews/xhigh/xbox-controller.png) | ![xhigh orrery](benchmarks/2026-12-04_svg-off-vs-xhigh/retry-24k/previews/xhigh/orrery.png) | ![xhigh cyberpunk](benchmarks/2026-12-04_svg-off-vs-xhigh/retry-24k/previews/xhigh/cyberpunk-city.png) |
 
-## Landscape SVG batch (thinking off)
+## Landscape SVG batch: thinking off vs xhigh
 
-Six new landscape prompts, run with thinking off for now; xhigh can be added
-later. Cap: 12,288 tokens.
+Six landscape prompts, run in both modes. Off uses a 12,288-token cap; xhigh
+gets 24,576 tokens so the comparison is fair.
 
-| Prompt | Valid | Checks | Tokens | Time | Note |
-|---|---|---:|---:|---:|---|
-| 3-Layer Mountain | yes | 4/4 | 464 | 5.2 s | Exactly 3 paths, no polygon |
-| Torii at sunset | yes | 3/3 | 5,224 | 47.7 s | clipPath, gradients, reflections |
-| Golden Gate in fog | yes | 3/3 | 5,248 | 49.9 s | feGaussianBlur, cables, sunrise |
-| Lighthouse cliff | yes | 3/3 | 8,621 | 80.8 s | Beam, stars, striped tower |
-| Lo-Fi city night | no | 0/3 | 12,288 | 114.2 s | Hit the cap before closing the SVG |
-| Monument Valley | yes | 3/3 | 4,759 | 44.0 s | Warm gradients, layers, stars |
+| Prompt | Thinking off | xhigh | Result |
+|---|---|---|---|
+| 3-Layer Mountain | **4/4** ? 464 tok ? 5.2 s | 4/4 ? 1,494 tok ? 17.6 s | Off is 3? cheaper |
+| Torii at sunset | **3/3** ? 5,224 tok ? 47.7 s | 0/3 ? 24,576 tok ? 268.9 s | Off wins; xhigh hit cap |
+| Golden Gate in fog | **3/3** ? 5,248 tok ? 49.9 s | 3/3 ? 16,678 tok ? 154.0 s | Both pass; xhigh is more detailed |
+| Lighthouse cliff | **3/3** ? 8,621 tok ? 80.8 s | 3/3 ? 15,162 tok ? 136.1 s | Both pass; off is cheaper |
+| Lo-Fi city night | 0/3 ? 12,288 tok ? 114.2 s | 0/3 ? 24,576 tok ? 227.3 s | Both hit the cap |
+| Monument Valley | **3/3** ? 4,759 tok ? 44.0 s | 0/3 ? 24,576 tok ? 225.1 s | Off wins; xhigh hit cap |
 
-**5/6 valid.** The mountain prompt is the efficiency star: 464 tokens for the
-full 3-layer constraint. The lo-fi city prompt is the next candidate for a
-larger budget or a two-pass approach.
+**Thinking off: 5/6. xhigh: 3/6.** xhigh produced a gorgeous Golden Gate and
+lighthouse, but it spent 15k?24.6k tokens and up to 269 seconds per image. For
+landscape batches, thinking off is the practical mode; xhigh is only worth it
+when the extra detail matters and you can afford the budget.
 
 <table>
 <tr>
-<td align="center"><img src="benchmarks/2026-12-04_svg-landscape-off/previews/off/torii-sunset.png" width="260" alt="Torii"><br><sub>Torii ? 5,224 tok</sub></td>
-<td align="center"><img src="benchmarks/2026-12-04_svg-landscape-off/previews/off/golden-gate-fog.png" width="260" alt="Golden Gate"><br><sub>Golden Gate ? 5,248 tok</sub></td>
-<td align="center"><img src="benchmarks/2026-12-04_svg-landscape-off/previews/off/lighthouse-cliff.png" width="260" alt="Lighthouse"><br><sub>Lighthouse ? 8,621 tok</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="benchmarks/2026-12-04_svg-landscape-off/previews/off/mountain-3layer.png" width="260" alt="Mountain"><br><sub>Mountain ? 464 tok</sub></td>
-<td align="center"><img src="benchmarks/2026-12-04_svg-landscape-off/previews/off/monument-valley.png" width="260" alt="Monument Valley"><br><sub>Monument Valley ? 4,759 tok</sub></td>
-<td align="center"><sub>Lo-Fi city: no complete SVG at 12,288 tokens.</sub></td>
+<td align="center"><img src="benchmarks/2026-12-04_svg-landscape-off-vs-xhigh/previews/off/torii-sunset.png" width="240" alt="Torii"><br><sub>Torii ? off</sub></td>
+<td align="center"><img src="benchmarks/2026-12-04_svg-landscape-off-vs-xhigh/previews/off/golden-gate-fog.png" width="240" alt="Golden Gate off"><br><sub>Golden Gate ? off</sub></td>
+<td align="center"><img src="benchmarks/2026-12-04_svg-landscape-off-vs-xhigh/previews/xhigh/golden-gate-fog.png" width="240" alt="Golden Gate xhigh"><br><sub>Golden Gate ? xhigh</sub></td>
+<td align="center"><img src="benchmarks/2026-12-04_svg-landscape-off-vs-xhigh/previews/xhigh/lighthouse-cliff.png" width="240" alt="Lighthouse xhigh"><br><sub>Lighthouse ? xhigh</sub></td>
 </tr>
 </table>
 
-Report: [`benchmarks/2026-12-04_svg-landscape-off/report.md`](benchmarks/2026-12-04_svg-landscape-off/report.md).
+Report: [`benchmarks/2026-12-04_svg-landscape-off-vs-xhigh/report.md`](benchmarks/2026-12-04_svg-landscape-off-vs-xhigh/report.md).
 
 ## Reproduce the benchmarks
 
@@ -434,10 +432,15 @@ python scripts/benchmark_thinking_mode.py --tag my-thinking-mode
 # SVG generation: thinking off (add --modes xhigh for the slow path)
 python scripts/benchmark_svg_generation.py --tag my-svg-matrix
 
-# Landscape batch, thinking off
+# Landscape batch: off at 12k
 python scripts/benchmark_svg_generation.py --modes off `
   --only mountain-3layer,torii-sunset,golden-gate-fog,lighthouse-cliff,lofi-city-night,monument-valley `
   --tag my-landscape-off
+
+# Landscape xhigh at 24k
+python scripts/benchmark_svg_generation.py --modes xhigh `
+  --only mountain-3layer,torii-sunset,golden-gate-fog,lighthouse-cliff,lofi-city-night,monument-valley `
+  --max-tokens 24576 --tag my-landscape-xhigh
 
 # Machine spec snapshot
 powershell -NoProfile -ExecutionPolicy Bypass `
@@ -468,7 +471,7 @@ benchmarks/
   2026-12-04_reasoning-effort/ # report.md, results.json, summary.csv
   2026-12-04_thinking-off-vs-on/ # report.md, results.json, summary.csv
   2026-12-04_svg-off-vs-xhigh/ # report.md, svg/, previews/, results.json
-  2026-12-04_svg-landscape-off/ # landscape batch, off-only
+  2026-12-04_svg-landscape-off-vs-xhigh/ # landscape batch, off vs xhigh
 ```
 
 ## Limitations and next steps

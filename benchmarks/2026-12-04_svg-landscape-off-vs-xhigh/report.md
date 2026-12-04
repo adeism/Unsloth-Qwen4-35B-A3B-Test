@@ -1,39 +1,40 @@
-# SVG Generation: Thinking Off — 2026-12-04_svg-landscape-off
+# SVG Generation: Thinking Off vs xhigh — 2026-12-04_svg-landscape-off-vs-xhigh
 
-Run: **2026-12-04 17:00 SE Asia Standard Time**  
+Run: **2026-12-04 17:47 SE Asia Standard Time**  
 Backend: Unsloth Studio Desktop (llama.cpp)  
 Model: `unsloth/Qwen4-35B-A3B-GGUF` (Q4_K - Medium)  
-Max output: 12288 token · temperature 0 · one sample per prompt/mode
+Max output: 24576 token · temperature 0 · one sample per prompt/mode
 
 ## Summary
 
 | Mode | Valid SVG | Avg structural score | Total tokens | Median latency | Total time |
 |---|---:|---:|---:|---:|---:|
 | off | 5/6 | 83% | 36,604 | 48.79 s | 341.7 s |
+| xhigh | 3/6 | 50% | 107,062 | 189.52 s | 1028.9 s |
 
 ## Structural checks
 
-| Prompt | Check | off |
-|---|---|---|
-| 3-Layer Mountain Landscape | canvas_600_400 | PASS |
-| 3-Layer Mountain Landscape | exactly_three_paths | PASS |
-| 3-Layer Mountain Landscape | no_polygon | PASS |
-| 3-Layer Mountain Landscape | sky_gradient | PASS |
-| Japanese Torii Gate at Sunset | clip_path | PASS |
-| Japanese Torii Gate at Sunset | gradients | PASS |
-| Japanese Torii Gate at Sunset | reflection_detail | PASS |
-| Golden Gate Bridge in Fog | gaussian_blur | PASS |
-| Golden Gate Bridge in Fog | line_detail | PASS |
-| Golden Gate Bridge in Fog | gradients | PASS |
-| Lighthouse on a Rocky Cliff | beam_shape | PASS |
-| Lighthouse on a Rocky Cliff | gradients | PASS |
-| Lighthouse on a Rocky Cliff | stars | PASS |
-| Lo-Fi City Skyline at Night | window_detail | FAIL |
-| Lo-Fi City Skyline at Night | gradients | FAIL |
-| Lo-Fi City Skyline at Night | reflection_detail | FAIL |
-| Monument Valley at Dusk | layers_paths | PASS |
-| Monument Valley at Dusk | gradients | PASS |
-| Monument Valley at Dusk | stars | PASS |
+| Prompt | Check | off | xhigh |
+|---|---|---|---|
+| 3-Layer Mountain Landscape | canvas_600_400 | PASS | PASS |
+| 3-Layer Mountain Landscape | exactly_three_paths | PASS | PASS |
+| 3-Layer Mountain Landscape | no_polygon | PASS | PASS |
+| 3-Layer Mountain Landscape | sky_gradient | PASS | PASS |
+| Japanese Torii Gate at Sunset | clip_path | PASS | FAIL |
+| Japanese Torii Gate at Sunset | gradients | PASS | FAIL |
+| Japanese Torii Gate at Sunset | reflection_detail | PASS | FAIL |
+| Golden Gate Bridge in Fog | gaussian_blur | PASS | PASS |
+| Golden Gate Bridge in Fog | line_detail | PASS | PASS |
+| Golden Gate Bridge in Fog | gradients | PASS | PASS |
+| Lighthouse on a Rocky Cliff | beam_shape | PASS | PASS |
+| Lighthouse on a Rocky Cliff | gradients | PASS | PASS |
+| Lighthouse on a Rocky Cliff | stars | PASS | PASS |
+| Lo-Fi City Skyline at Night | window_detail | FAIL | FAIL |
+| Lo-Fi City Skyline at Night | gradients | FAIL | FAIL |
+| Lo-Fi City Skyline at Night | reflection_detail | FAIL | FAIL |
+| Monument Valley at Dusk | layers_paths | PASS | FAIL |
+| Monument Valley at Dusk | gradients | PASS | FAIL |
+| Monument Valley at Dusk | stars | PASS | FAIL |
 
 ## Per-prompt results
 
@@ -46,10 +47,11 @@ Max output: 12288 token · temperature 0 · one sample per prompt/mode
 | Mode | Valid | Score | Tokens | Time | Finish | SVG size |
 |---|---:|---:|---:|---:|---|---:|
 | off | yes | 4/4 | 464 | 5.19 s | stop | 721 |
+| xhigh | yes | 4/4 | 1494 | 17.63 s | stop | 730 |
 
-| Thinking off |
-|---|
-| ![mountain-3layer off](previews/off/mountain-3layer.png) |
+| Thinking off | xhigh |
+|---|---|
+| ![mountain-3layer off](previews/off/mountain-3layer.png) | ![mountain-3layer xhigh](previews/xhigh/mountain-3layer.png) |
 
 ### Japanese Torii Gate at Sunset
 
@@ -60,10 +62,11 @@ Max output: 12288 token · temperature 0 · one sample per prompt/mode
 | Mode | Valid | Score | Tokens | Time | Finish | SVG size |
 |---|---:|---:|---:|---:|---|---:|
 | off | yes | 3/3 | 5224 | 47.73 s | stop | 10,847 |
+| xhigh | NO | - | 24576 | 268.88 s | length | - |
 
-| Thinking off |
-|---|
-| ![torii-sunset off](previews/off/torii-sunset.png) |
+| Thinking off | xhigh |
+|---|---|
+| ![torii-sunset off](previews/off/torii-sunset.png) | no SVG generated |
 
 ### Golden Gate Bridge in Fog
 
@@ -74,10 +77,11 @@ Max output: 12288 token · temperature 0 · one sample per prompt/mode
 | Mode | Valid | Score | Tokens | Time | Finish | SVG size |
 |---|---:|---:|---:|---:|---|---:|
 | off | yes | 3/3 | 5248 | 49.85 s | stop | 10,830 |
+| xhigh | yes | 3/3 | 16678 | 153.95 s | stop | 10,177 |
 
-| Thinking off |
-|---|
-| ![golden-gate-fog off](previews/off/golden-gate-fog.png) |
+| Thinking off | xhigh |
+|---|---|
+| ![golden-gate-fog off](previews/off/golden-gate-fog.png) | ![golden-gate-fog xhigh](previews/xhigh/golden-gate-fog.png) |
 
 ### Lighthouse on a Rocky Cliff
 
@@ -88,10 +92,11 @@ Max output: 12288 token · temperature 0 · one sample per prompt/mode
 | Mode | Valid | Score | Tokens | Time | Finish | SVG size |
 |---|---:|---:|---:|---:|---|---:|
 | off | yes | 3/3 | 8621 | 80.76 s | stop | 15,401 |
+| xhigh | yes | 3/3 | 15162 | 136.12 s | stop | 12,165 |
 
-| Thinking off |
-|---|
-| ![lighthouse-cliff off](previews/off/lighthouse-cliff.png) |
+| Thinking off | xhigh |
+|---|---|
+| ![lighthouse-cliff off](previews/off/lighthouse-cliff.png) | ![lighthouse-cliff xhigh](previews/xhigh/lighthouse-cliff.png) |
 
 ### Lo-Fi City Skyline at Night
 
@@ -102,10 +107,11 @@ Max output: 12288 token · temperature 0 · one sample per prompt/mode
 | Mode | Valid | Score | Tokens | Time | Finish | SVG size |
 |---|---:|---:|---:|---:|---|---:|
 | off | NO | - | 12288 | 114.21 s | length | - |
+| xhigh | NO | - | 24576 | 227.27 s | length | - |
 
-| Thinking off |
-|---|
-| no SVG generated |
+| Thinking off | xhigh |
+|---|---|
+| no SVG generated | no SVG generated |
 
 ### Monument Valley at Dusk
 
@@ -116,10 +122,11 @@ Max output: 12288 token · temperature 0 · one sample per prompt/mode
 | Mode | Valid | Score | Tokens | Time | Finish | SVG size |
 |---|---:|---:|---:|---:|---|---:|
 | off | yes | 3/3 | 4759 | 43.95 s | stop | 8,711 |
+| xhigh | NO | - | 24576 | 225.09 s | length | - |
 
-| Thinking off |
-|---|
-| ![monument-valley off](previews/off/monument-valley.png) |
+| Thinking off | xhigh |
+|---|---|
+| ![monument-valley off](previews/off/monument-valley.png) | no SVG generated |
 
 ## Method and caveats
 

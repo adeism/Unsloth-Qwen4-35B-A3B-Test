@@ -1,9 +1,12 @@
 {
-  "tag": "2026-12-04_svg-landscape-off",
-  "timestamp": "2026-12-04T10:00:35.011634+00:00",
+  "tag": "2026-12-04_svg-landscape-off-vs-xhigh",
+  "timestamp": "2026-12-04T17:47:00+07:00",
   "base_url": "http://127.0.0.1:12836/v1",
   "model": "unsloth/Qwen4-35B-A3B-GGUF",
-  "max_tokens": 12288,
+  "max_tokens": {
+    "off": 12288,
+    "xhigh": 24576
+  },
   "environment": {
     "os": "Microsoft Windows 11 Pro Education (10.0.26200)",
     "python": "3.11.11",
@@ -29,6 +32,10 @@
   "summary": {
     "off": {
       "valid_svg": 5,
+      "total": 6
+    },
+    "xhigh": {
+      "valid_svg": 3,
       "total": 6
     }
   },
@@ -56,6 +63,49 @@
         "height": 400,
         "viewbox": null,
         "bytes": 721,
+        "counts": {
+          "svg": 1,
+          "defs": 1,
+          "linearGradient": 1,
+          "stop": 2,
+          "rect": 1,
+          "path": 3
+        },
+        "no_script": true,
+        "no_external": true,
+        "checks": {
+          "canvas_600_400": true,
+          "exactly_three_paths": true,
+          "no_polygon": true,
+          "sky_gradient": true
+        },
+        "score": 4,
+        "total_checks": 4
+      }
+    },
+    {
+      "id": "mountain-3layer",
+      "title": "3-Layer Mountain Landscape",
+      "prompt": "Create a 600x400 SVG landscape with exactly 3 <path> elements. Layer 1: background mountains (dark blue). Layer 2: midground (teal). Layer 3: foreground (navy). Add a 2-color sky gradient behind them. No <polygon> for mountains.",
+      "focus": "exactly 3 path layers, 600x400 canvas, sky gradient, no polygon",
+      "checks": [
+        "canvas_600_400",
+        "exactly_three_paths",
+        "no_polygon",
+        "sky_gradient"
+      ],
+      "mode": "xhigh",
+      "finish_reason": "stop",
+      "completion_tokens": 1494,
+      "prompt_tokens": 112,
+      "elapsed_sec": 17.63,
+      "validation": {
+        "parse_ok": true,
+        "root_svg": true,
+        "width": 600,
+        "height": 400,
+        "viewbox": "0 0 600 400",
+        "bytes": 730,
         "counts": {
           "svg": 1,
           "defs": 1,
@@ -126,6 +176,23 @@
       }
     },
     {
+      "id": "torii-sunset",
+      "title": "Japanese Torii Gate at Sunset",
+      "prompt": "Generate a detailed SVG landscape of a traditional Japanese Torii gate standing in calm water at sunset. Include distant misty mountains, a glowing orange sun, reflection ripples on the water surface, and subtle clouds.",
+      "focus": "torii geometry, sunset gradient, water reflection and ripples",
+      "checks": [
+        "clip_path",
+        "gradients",
+        "reflection_detail"
+      ],
+      "mode": "xhigh",
+      "finish_reason": "length",
+      "completion_tokens": 24576,
+      "prompt_tokens": 87,
+      "elapsed_sec": 268.88,
+      "validation": null
+    },
+    {
       "id": "golden-gate-fog",
       "title": "Golden Gate Bridge in Fog",
       "prompt": "Generate an SVG illustration of the Golden Gate Bridge partially shrouded in morning fog, with rolling coastal hills, calm bay water, and soft sunrise light.",
@@ -161,6 +228,56 @@
           "path": 11,
           "line": 28,
           "polygon": 4
+        },
+        "no_script": true,
+        "no_external": true,
+        "checks": {
+          "gaussian_blur": true,
+          "line_detail": true,
+          "gradients": true
+        },
+        "score": 3,
+        "total_checks": 3
+      }
+    },
+    {
+      "id": "golden-gate-fog",
+      "title": "Golden Gate Bridge in Fog",
+      "prompt": "Generate an SVG illustration of the Golden Gate Bridge partially shrouded in morning fog, with rolling coastal hills, calm bay water, and soft sunrise light.",
+      "focus": "suspension cables, towers, fog blur, depth",
+      "checks": [
+        "gaussian_blur",
+        "line_detail",
+        "gradients"
+      ],
+      "mode": "xhigh",
+      "finish_reason": "stop",
+      "completion_tokens": 16678,
+      "prompt_tokens": 76,
+      "elapsed_sec": 153.95,
+      "validation": {
+        "parse_ok": true,
+        "root_svg": true,
+        "width": 1200,
+        "height": 800,
+        "viewbox": "0 0 1200 800",
+        "bytes": 10177,
+        "counts": {
+          "svg": 1,
+          "title": 1,
+          "defs": 1,
+          "linearGradient": 8,
+          "stop": 28,
+          "radialGradient": 2,
+          "filter": 3,
+          "feGaussianBlur": 3,
+          "g": 8,
+          "rect": 37,
+          "path": 17,
+          "ellipse": 13,
+          "circle": 2,
+          "line": 17,
+          "use": 2
         },
         "no_script": true,
         "no_external": true,
@@ -226,6 +343,55 @@
       }
     },
     {
+      "id": "lighthouse-cliff",
+      "title": "Lighthouse on a Rocky Cliff",
+      "prompt": "Create a dramatic vector SVG landscape of a striped lighthouse perched on a jagged rocky cliff at twilight, casting a glowing beam of light across dark ocean waves under a starry sky.",
+      "focus": "light beam, striped tower, cliff geometry, night contrast",
+      "checks": [
+        "beam_shape",
+        "gradients",
+        "stars"
+      ],
+      "mode": "xhigh",
+      "finish_reason": "stop",
+      "completion_tokens": 15162,
+      "prompt_tokens": 83,
+      "elapsed_sec": 136.12,
+      "validation": {
+        "parse_ok": true,
+        "root_svg": true,
+        "width": 1200,
+        "height": 800,
+        "viewbox": "0 0 1200 800",
+        "bytes": 12165,
+        "counts": {
+          "svg": 1,
+          "defs": 1,
+          "linearGradient": 7,
+          "stop": 29,
+          "radialGradient": 2,
+          "clipPath": 1,
+          "path": 20,
+          "mask": 1,
+          "rect": 15,
+          "circle": 46,
+          "ellipse": 15,
+          "g": 7,
+          "polygon": 6,
+          "line": 14
+        },
+        "no_script": true,
+        "no_external": true,
+        "checks": {
+          "beam_shape": true,
+          "gradients": true,
+          "stars": true
+        },
+        "score": 3,
+        "total_checks": 3
+      }
+    },
+    {
       "id": "lofi-city-night",
       "title": "Lo-Fi City Skyline at Night",
       "prompt": "Generate a detailed SVG of a sprawling city skyline at night with glowing skyscraper windows, a suspension bridge across a river, reflections in the water, and a crescent moon.",
@@ -240,6 +406,23 @@
       "completion_tokens": 12288,
       "prompt_tokens": 80,
       "elapsed_sec": 114.21,
+      "validation": null
+    },
+    {
+      "id": "lofi-city-night",
+      "title": "Lo-Fi City Skyline at Night",
+      "prompt": "Generate a detailed SVG of a sprawling city skyline at night with glowing skyscraper windows, a suspension bridge across a river, reflections in the water, and a crescent moon.",
+      "focus": "window lights, skyline depth, bridge, water reflections, moon",
+      "checks": [
+        "window_detail",
+        "gradients",
+        "reflection_detail"
+      ],
+      "mode": "xhigh",
+      "finish_reason": "length",
+      "completion_tokens": 24576,
+      "prompt_tokens": 80,
+      "elapsed_sec": 227.27,
       "validation": null
     },
     {
@@ -286,6 +469,23 @@
         "score": 3,
         "total_checks": 3
       }
+    },
+    {
+      "id": "monument-valley",
+      "title": "Monument Valley at Dusk",
+      "prompt": "Generate a layered minimalist vector SVG landscape of Monument Valley desert buttes at dusk, featuring warm terracotta and deep purple gradients, winding canyon shadows, and a starry twilight sky.",
+      "focus": "warm monochromatic gradients, layered buttes, canyon shadows, stars",
+      "checks": [
+        "layers_paths",
+        "gradients",
+        "stars"
+      ],
+      "mode": "xhigh",
+      "finish_reason": "length",
+      "completion_tokens": 24576,
+      "prompt_tokens": 82,
+      "elapsed_sec": 225.09,
+      "validation": null
     }
   ]
 }
