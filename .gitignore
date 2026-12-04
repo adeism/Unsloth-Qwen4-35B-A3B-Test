@@ -1,0 +1,13 @@
+# Junk browser/cache artifacts
+AppData/
+Microsoft/
+unsloth-tmp/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Results (simpan manual yang bagus saja, jangan commit semua run)
+results/*
+!results/.gitkeep
