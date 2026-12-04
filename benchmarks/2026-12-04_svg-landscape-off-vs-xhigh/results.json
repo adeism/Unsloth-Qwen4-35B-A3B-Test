@@ -487,5 +487,142 @@
       "elapsed_sec": 225.09,
       "validation": null
     }
-  ]
+  ],
+  "retry_32k": {
+    "note": "higher budget retries for the remaining failures",
+    "xhigh": [
+      {
+        "id": "torii-sunset",
+        "mode": "xhigh",
+        "budget": 32768,
+        "title": "Japanese Torii Gate at Sunset",
+        "prompt": "Generate a detailed SVG landscape of a traditional Japanese Torii gate standing in calm water at sunset. Include distant misty mountains, a glowing orange sun, reflection ripples on the water surface, and subtle clouds.",
+        "focus": "torii geometry, sunset gradient, water reflection and ripples",
+        "checks": [
+          "clip_path",
+          "gradients",
+          "reflection_detail"
+        ],
+        "completion_tokens": 32768,
+        "elapsed_sec": 304.77,
+        "finish_reason": "length",
+        "validation": null
+      },
+      {
+        "id": "lofi-city-night",
+        "mode": "xhigh",
+        "budget": 32768,
+        "title": "Lo-Fi City Skyline at Night",
+        "prompt": "Generate a detailed SVG of a sprawling city skyline at night with glowing skyscraper windows, a suspension bridge across a river, reflections in the water, and a crescent moon.",
+        "focus": "window lights, skyline depth, bridge, water reflections, moon",
+        "checks": [
+          "window_detail",
+          "gradients",
+          "reflection_detail"
+        ],
+        "completion_tokens": 28011,
+        "elapsed_sec": 257.98,
+        "finish_reason": "stop",
+        "validation": {
+          "parse_ok": true,
+          "root_svg": true,
+          "width": 1200,
+          "height": 800,
+          "viewbox": "0 0 1200 800",
+          "bytes": 16597,
+          "counts": {
+            "svg": 1,
+            "title": 1,
+            "defs": 1,
+            "linearGradient": 3,
+            "stop": 15,
+            "radialGradient": 2,
+            "pattern": 5,
+            "rect": 104,
+            "filter": 2,
+            "feGaussianBlur": 2,
+            "feMerge": 1,
+            "feMergeNode": 2,
+            "mask": 1,
+            "circle": 52,
+            "clipPath": 1,
+            "ellipse": 10,
+            "g": 15,
+            "animate": 10,
+            "path": 6,
+            "line": 17,
+            "use": 1
+          },
+          "no_script": true,
+          "no_external": true,
+          "checks": {
+            "window_detail": true,
+            "gradients": true,
+            "reflection_detail": true
+          },
+          "score": 3,
+          "total_checks": 3
+        }
+      },
+      {
+        "id": "monument-valley",
+        "mode": "xhigh",
+        "budget": 32768,
+        "title": "Monument Valley at Dusk",
+        "prompt": "Generate a layered minimalist vector SVG landscape of Monument Valley desert buttes at dusk, featuring warm terracotta and deep purple gradients, winding canyon shadows, and a starry twilight sky.",
+        "focus": "warm monochromatic gradients, layered buttes, canyon shadows, stars",
+        "checks": [
+          "layers_paths",
+          "gradients",
+          "stars"
+        ],
+        "completion_tokens": 24711,
+        "elapsed_sec": 229.33,
+        "finish_reason": "stop",
+        "validation": {
+          "parse_ok": true,
+          "root_svg": true,
+          "width": 1200,
+          "height": 800,
+          "viewbox": "0 0 1200 800",
+          "bytes": 10356,
+          "counts": {
+            "svg": 1,
+            "title": 1,
+            "defs": 1,
+            "linearGradient": 11,
+            "stop": 31,
+            "radialGradient": 2,
+            "clipPath": 3,
+            "path": 40,
+            "mask": 1,
+            "circle": 43,
+            "rect": 2,
+            "g": 8,
+            "ellipse": 5
+          },
+          "no_script": true,
+          "no_external": true,
+          "checks": {
+            "layers_paths": true,
+            "gradients": true,
+            "stars": true
+          },
+          "score": 3,
+          "total_checks": 3
+        }
+      }
+    ],
+    "off": [
+      {
+        "id": "lofi-city-night",
+        "mode": "off",
+        "budget": 32768,
+        "completion_tokens": 32768,
+        "elapsed_sec": 292.39,
+        "finish_reason": "length",
+        "validation": null
+      }
+    ]
+  }
 }

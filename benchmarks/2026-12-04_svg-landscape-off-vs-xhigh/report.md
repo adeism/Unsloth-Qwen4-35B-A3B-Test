@@ -128,6 +128,33 @@ Max output: 24576 token · temperature 0 · one sample per prompt/mode
 |---|---|
 | ![monument-valley off](previews/off/monument-valley.png) | no SVG generated |
 
+## Retry at 32,768 tokens
+
+The remaining failures were retried with a larger budget.
+
+| Prompt | xhigh @24,576 | xhigh @32,768 |
+|---|---|---|
+| Torii at sunset | no SVG ? 0 bytes ? 268.9 s | no SVG ? 0 bytes ? 304.8 s |
+| Lo-Fi city night | no SVG ? 24,576 tok ? 227.3 s | **3/3** ? 28,011 tok ? 258.0 s |
+| Monument Valley | no SVG ? 24,576 tok ? 225.1 s | **3/3** ? 24,711 tok ? 229.3 s |
+
+Thinking off was also retried for Lo-Fi city at 32,768 tokens: it produced 68,559
+characters of SVG but never closed the root element. That prompt keeps appending
+buildings; it needs a structural limit or a two-pass strategy, not just more
+budget.
+
+The torii xhigh case is different: it produced **0 bytes** of visible output at
+both 24k and 32k, meaning the entire budget went to reasoning. Thinking off
+solved the torii in 5,224 tokens, so the practical result is already there.
+
+Every prompt now has at least one complete SVG: the landscape batch is 5/6 in
+each mode, and the two cross-mode failures (Lo-Fi off, Torii xhigh) are covered
+by the other mode.
+
+| Lo-Fi xhigh @32k | Monument Valley xhigh @32k |
+|---|---|
+| ![lofi retry](retry-32k/previews/xhigh/lofi-city-night.png) | ![monument retry](retry-32k/previews/xhigh/monument-valley.png) |
+
 ## Method and caveats
 
 - `off` disables the reasoning trace; `xhigh` uses `reasoning_effort=xhigh`.
