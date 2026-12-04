@@ -25,7 +25,7 @@ quantization, one session.
 | 32k prefill | ~3,260 tok/s · 9.9 s |
 | Reasoning effort | low 19/20 · high 20/20 · xhigh 20/20 |
 | Thinking off | 17/20 · ~60% fewer tokens |
-| SVG (thinking off) | 5/6 valid · 3/3 structural checks on 4 prompts |
+| SVG (thinking off) | 5/6 valid · all checks passed except cyberpunk |
 | SVG xhigh (1 sample) | 2/2 · 4,532 tokens |
 
 Detailed artifacts:
