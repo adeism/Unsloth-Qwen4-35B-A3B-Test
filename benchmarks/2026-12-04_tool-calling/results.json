@@ -1,0 +1,1200 @@
+{
+  "tag": "2026-12-04_tool-calling",
+  "rows": [
+    {
+      "scenario": {
+        "id": "weather-single",
+        "prompt": "What is the weather in Jakarta? Use the tools.",
+        "tools": [
+          "get_weather"
+        ],
+        "final_any": [
+          "30",
+          "30°",
+          "30 c"
+        ]
+      },
+      "runs": [
+        {
+          "id": "weather-single",
+          "ok": true,
+          "tool_ok": true,
+          "final_ok": true,
+          "called": [
+            "get_weather"
+          ],
+          "final": "The current weather in Jakarta is **30°C**.",
+          "elapsed_sec": 2.41,
+          "steps": 2,
+          "transcript": [
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Jakarta\"}"
+                  },
+                  "id": "zAi3AaGqy31lQTJ3peMWimuU90L2wi07"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "The current weather in Jakarta is **30°C**."
+            }
+          ]
+        },
+        {
+          "id": "weather-single",
+          "ok": true,
+          "tool_ok": true,
+          "final_ok": true,
+          "called": [
+            "get_weather"
+          ],
+          "final": "The current weather in Jakarta is **30°C**.",
+          "elapsed_sec": 0.68,
+          "steps": 2,
+          "transcript": [
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Jakarta\"}"
+                  },
+                  "id": "08po6liHyxnNFLOC8OErwjMMwy5vKNUQ"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "The current weather in Jakarta is **30°C**."
+            }
+          ]
+        },
+        {
+          "id": "weather-single",
+          "ok": true,
+          "tool_ok": true,
+          "final_ok": true,
+          "called": [
+            "get_weather"
+          ],
+          "final": "The current weather in Jakarta is **30°C**.",
+          "elapsed_sec": 0.65,
+          "steps": 2,
+          "transcript": [
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Jakarta\"}"
+                  },
+                  "id": "cjaT9S3T2duwf4gL9uwaAmMG5WIkvwnW"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "The current weather in Jakarta is **30°C**."
+            }
+          ]
+        },
+        {
+          "id": "weather-single",
+          "ok": true,
+          "tool_ok": true,
+          "final_ok": true,
+          "called": [
+            "get_weather"
+          ],
+          "final": "The current weather in Jakarta is **30°C**.",
+          "elapsed_sec": 0.64,
+          "steps": 2,
+          "transcript": [
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Jakarta\"}"
+                  },
+                  "id": "1PU6RK3ieCxEV87m9Xu6Ru0k1tlfkVMn"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "The current weather in Jakarta is **30°C**."
+            }
+          ]
+        },
+        {
+          "id": "weather-single",
+          "ok": true,
+          "tool_ok": true,
+          "final_ok": true,
+          "called": [
+            "get_weather"
+          ],
+          "final": "The current weather in Jakarta is **30°C**.",
+          "elapsed_sec": 0.75,
+          "steps": 2,
+          "transcript": [
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Jakarta\"}"
+                  },
+                  "id": "l8hkgblC5ZXAH1i2yUZnHEDdxe1TucGD"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "The current weather in Jakarta is **30°C**."
+            }
+          ]
+        }
+      ],
+      "success": 5,
+      "total": 5,
+      "avg_steps": 2,
+      "avg_latency": 1.03
+    },
+    {
+      "scenario": {
+        "id": "weather-parallel",
+        "prompt": "Get the current weather for Jakarta and London. Use the tools.",
+        "tools": [
+          "get_weather",
+          "get_weather"
+        ],
+        "final_any": [
+          "30",
+          "15"
+        ]
+      },
+      "runs": [
+        {
+          "id": "weather-parallel",
+          "ok": true,
+          "tool_ok": true,
+          "final_ok": true,
+          "called": [
+            "get_weather",
+            "get_weather"
+          ],
+          "final": "Here are the current weather conditions for both cities:\n\n*   **Jakarta:** 30°C\n*   **London:** 15°C",
+          "elapsed_sec": 1.9,
+          "steps": 3,
+          "transcript": [
+            {
+              "role": "assistant",
+              "content": "I'll get the current weather for both cities for you.",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Jakarta\"}"
+                  },
+                  "id": "MMOpUlrr6ovFHvx0rjyEOLiOp3ulbpSp"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"London\"}"
+                  },
+                  "id": "6ag1cjvJJRDjTiX5D2zcEyZbDI3k6HUo"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "Here are the current weather conditions for both cities:\n\n*   **Jakarta:** 30°C\n*   **London:** 15°C"
+            }
+          ]
+        },
+        {
+          "id": "weather-parallel",
+          "ok": true,
+          "tool_ok": true,
+          "final_ok": true,
+          "called": [
+            "get_weather",
+            "get_weather"
+          ],
+          "final": "Here are the current weather conditions for both cities:\n\n*   **Jakarta:** 30°C\n*   **London:** 15°C",
+          "elapsed_sec": 2.88,
+          "steps": 2,
+          "transcript": [
+            {
+              "role": "assistant",
+              "content": "I'll fetch the current weather for both cities for you.",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Jakarta\"}"
+                  },
+                  "id": "6DBILWdoHCExuDc8AcO7xY28gQJNDKFF"
+                },
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"London\"}"
+                  },
+                  "id": "IfpDxiutyaIJxhWokV7P1AEY0FZuulfa"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "Here are the current weather conditions for both cities:\n\n*   **Jakarta:** 30°C\n*   **London:** 15°C"
+            }
+          ]
+        },
+        {
+          "id": "weather-parallel",
+          "ok": true,
+          "tool_ok": true,
+          "final_ok": true,
+          "called": [
+            "get_weather",
+            "get_weather"
+          ],
+          "final": "Here's the current weather for both cities:\n\n- **Jakarta**: 30°C\n- **London**: 15°C\n\nJakarta is significantly warmer than London at the moment, with a difference of 15 degrees Celsius!",
+          "elapsed_sec": 1.7,
+          "steps": 2,
+          "transcript": [
+            {
+              "role": "assistant",
+              "content": "I'll get the current weather for both Jakarta and London for you.",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Jakarta\"}"
+                  },
+                  "id": "WRYH8B1x86KYw1ezXP5K8mtj93kXaqFf"
+                },
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"London\"}"
+                  },
+                  "id": "kr9KLIIVFOM8wjj3bZPtwWmS55l546nJ"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "Here's the current weather for both cities:\n\n- **Jakarta**: 30°C\n- **London**: 15°C\n\nJakarta is significantly warmer than London at the moment, with a difference of 15 degrees Celsius!"
+            }
+          ]
+        },
+        {
+          "id": "weather-parallel",
+          "ok": true,
+          "tool_ok": true,
+          "final_ok": true,
+          "called": [
+            "get_weather",
+            "get_weather"
+          ],
+          "final": "Here are the current weather conditions for both cities:\n\n*   **Jakarta:** 30°C\n*   **London:** 15°C",
+          "elapsed_sec": 1.47,
+          "steps": 2,
+          "transcript": [
+            {
+              "role": "assistant",
+              "content": "I'll fetch the current weather for both cities simultaneously.",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Jakarta\"}"
+                  },
+                  "id": "cBaDX1o7109wmi9qLN0ClgR1jHrM0Tli"
+                },
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"London\"}"
+                  },
+                  "id": "u8mYzI7Qs1N43Oy2ufZ6sPygU5c3kBSI"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "Here are the current weather conditions for both cities:\n\n*   **Jakarta:** 30°C\n*   **London:** 15°C"
+            }
+          ]
+        },
+        {
+          "id": "weather-parallel",
+          "ok": true,
+          "tool_ok": true,
+          "final_ok": true,
+          "called": [
+            "get_weather",
+            "get_weather"
+          ],
+          "final": "Here are the current weather conditions for both cities:\n\n*   **Jakarta:** 30°C\n*   **London:** 15°C",
+          "elapsed_sec": 1.71,
+          "steps": 2,
+          "transcript": [
+            {
+              "role": "assistant",
+              "content": "I'll fetch the current weather for both cities simultaneously.",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Jakarta\"}"
+                  },
+                  "id": "KZBMjsXp7ax2I7X2U1MXSE7O4dWdP6JO"
+                },
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"London\"}"
+                  },
+                  "id": "nRfOvfKPfAvcjm35NyaWfobTMF2jYe4U"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "Here are the current weather conditions for both cities:\n\n*   **Jakarta:** 30°C\n*   **London:** 15°C"
+            }
+          ]
+        }
+      ],
+      "success": 5,
+      "total": 5,
+      "avg_steps": 2.2,
+      "avg_latency": 1.93
+    },
+    {
+      "scenario": {
+        "id": "calc-tool",
+        "prompt": "What is 25 degrees Celsius in Fahrenheit? Use the calculate tool.",
+        "tools": [
+          "calculate"
+        ],
+        "final_any": [
+          "77"
+        ]
+      },
+      "runs": [
+        {
+          "id": "calc-tool",
+          "ok": true,
+          "tool_ok": true,
+          "final_ok": true,
+          "called": [
+            "calculate"
+          ],
+          "final": "25 degrees Celsius is equal to **77 degrees Fahrenheit**.",
+          "elapsed_sec": 0.99,
+          "steps": 2,
+          "transcript": [
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "calculate",
+                    "arguments": "{\"expression\":\"(25 * 9/5) + 32\"}"
+                  },
+                  "id": "3c6W7CctbtHD0Bki2Dz8s7KNhKvAc4ts"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "25 degrees Celsius is equal to **77 degrees Fahrenheit**."
+            }
+          ]
+        },
+        {
+          "id": "calc-tool",
+          "ok": true,
+          "tool_ok": true,
+          "final_ok": true,
+          "called": [
+            "calculate"
+          ],
+          "final": "25 degrees Celsius is equal to **77 degrees Fahrenheit**.",
+          "elapsed_sec": 0.85,
+          "steps": 2,
+          "transcript": [
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "calculate",
+                    "arguments": "{\"expression\":\"(25 * 9/5) + 32\"}"
+                  },
+                  "id": "UsiZescekPgh4b4Qq5KauIlKJfNiFfzU"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "25 degrees Celsius is equal to **77 degrees Fahrenheit**."
+            }
+          ]
+        },
+        {
+          "id": "calc-tool",
+          "ok": true,
+          "tool_ok": true,
+          "final_ok": true,
+          "called": [
+            "calculate"
+          ],
+          "final": "25 degrees Celsius is equal to **77 degrees Fahrenheit**.",
+          "elapsed_sec": 1.69,
+          "steps": 2,
+          "transcript": [
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "calculate",
+                    "arguments": "{\"expression\":\"(25 * 9/5) + 32\"}"
+                  },
+                  "id": "eMreFBCRNi0w0qyXFqfGkCttKW8yeUd5"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "25 degrees Celsius is equal to **77 degrees Fahrenheit**."
+            }
+          ]
+        },
+        {
+          "id": "calc-tool",
+          "ok": true,
+          "tool_ok": true,
+          "final_ok": true,
+          "called": [
+            "calculate"
+          ],
+          "final": "25 degrees Celsius is equal to **77 degrees Fahrenheit**.",
+          "elapsed_sec": 0.86,
+          "steps": 2,
+          "transcript": [
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "calculate",
+                    "arguments": "{\"expression\":\"(25 * 9/5) + 32\"}"
+                  },
+                  "id": "ZIOsaPp0F17L8EmisDVVX0kHWhKEteAx"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "25 degrees Celsius is equal to **77 degrees Fahrenheit**."
+            }
+          ]
+        },
+        {
+          "id": "calc-tool",
+          "ok": true,
+          "tool_ok": true,
+          "final_ok": true,
+          "called": [
+            "calculate"
+          ],
+          "final": "25 degrees Celsius is equal to **77 degrees Fahrenheit**.",
+          "elapsed_sec": 0.78,
+          "steps": 2,
+          "transcript": [
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "calculate",
+                    "arguments": "{\"expression\":\"(25 * 9/5) + 32\"}"
+                  },
+                  "id": "eV34T6mYjZKwRp0lxl3UTmBF17fyC60G"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "25 degrees Celsius is equal to **77 degrees Fahrenheit**."
+            }
+          ]
+        }
+      ],
+      "success": 5,
+      "total": 5,
+      "avg_steps": 2,
+      "avg_latency": 1.03
+    },
+    {
+      "scenario": {
+        "id": "multi-step",
+        "prompt": "Get the weather in Tokyo, then calculate 22*9/5+32 using the tools.",
+        "tools": [
+          "get_weather",
+          "calculate"
+        ],
+        "final_any": [
+          "22",
+          "71.6"
+        ]
+      },
+      "runs": [
+        {
+          "id": "multi-step",
+          "ok": true,
+          "tool_ok": true,
+          "final_ok": true,
+          "called": [
+            "get_weather",
+            "calculate"
+          ],
+          "final": "Here are the results:\n\n- **Weather in Tokyo:** 22°C\n- **Calculation (22 × 9 / 5 + 32):** 71.6\n\nThis is actually the formula to convert Celsius to Fahrenheit! So 22°C = 71.6°F. 🌤️",
+          "elapsed_sec": 2.3,
+          "steps": 2,
+          "transcript": [
+            {
+              "role": "assistant",
+              "content": "I'll get the weather in Tokyo and perform the calculation at the same time.",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Tokyo\"}"
+                  },
+                  "id": "LJA2Vza5fToEgrMVd40DmujOtrIcw3xp"
+                },
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "calculate",
+                    "arguments": "{\"expression\":\"22*9/5+32\"}"
+                  },
+                  "id": "khR9f7w14lMGl7dwHtHusiQ1Bj4XoVbz"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "Here are the results:\n\n- **Weather in Tokyo:** 22°C\n- **Calculation (22 × 9 / 5 + 32):** 71.6\n\nThis is actually the formula to convert Celsius to Fahrenheit! So 22°C = 71.6°F. 🌤️"
+            }
+          ]
+        },
+        {
+          "id": "multi-step",
+          "ok": true,
+          "tool_ok": true,
+          "final_ok": true,
+          "called": [
+            "get_weather",
+            "calculate"
+          ],
+          "final": "Here are the results:\n\n- **Weather in Tokyo:** 22°C\n- **Calculation (22 × 9 / 5 + 32):** 71.6\n\nThis is actually the Fahrenheit conversion of 22°C! (°F = °C × 9/5 + 32)",
+          "elapsed_sec": 2.1,
+          "steps": 2,
+          "transcript": [
+            {
+              "role": "assistant",
+              "content": "I'll get the weather in Tokyo and perform the calculation at the same time.",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Tokyo\"}"
+                  },
+                  "id": "r5cu4fffJqyJPhrN37zkrNc4Y2iWK9CA"
+                },
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "calculate",
+                    "arguments": "{\"expression\":\"22*9/5+32\"}"
+                  },
+                  "id": "1uoRYvyUdS7xpMFulG7VQrPL2lK3Mvt6"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "Here are the results:\n\n- **Weather in Tokyo:** 22°C\n- **Calculation (22 × 9 / 5 + 32):** 71.6\n\nThis is actually the Fahrenheit conversion of 22°C! (°F = °C × 9/5 + 32)"
+            }
+          ]
+        },
+        {
+          "id": "multi-step",
+          "ok": true,
+          "tool_ok": true,
+          "final_ok": true,
+          "called": [
+            "get_weather",
+            "calculate"
+          ],
+          "final": "Here are the results:\n\n- **Weather in Tokyo**: 22°C\n- **Calculation (22×9/5+32)**: 71.6\n\nNote: The formula 22×9/5+32 is the conversion from Celsius to Fahrenheit. So 22°C equals **71.6°F**.",
+          "elapsed_sec": 2.8,
+          "steps": 2,
+          "transcript": [
+            {
+              "role": "assistant",
+              "content": "I'll get the weather in Tokyo and perform the calculation for you.",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Tokyo\"}"
+                  },
+                  "id": "6Um66KPgSMaMh63xHo2rGDNeCE5aCl2H"
+                },
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "calculate",
+                    "arguments": "{\"expression\":\"22*9/5+32\"}"
+                  },
+                  "id": "DL3eza78swqkNoCu0fFM4BcjPIpnXIFc"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "Here are the results:\n\n- **Weather in Tokyo**: 22°C\n- **Calculation (22×9/5+32)**: 71.6\n\nNote: The formula 22×9/5+32 is the conversion from Celsius to Fahrenheit. So 22°C equals **71.6°F**."
+            }
+          ]
+        },
+        {
+          "id": "multi-step",
+          "ok": true,
+          "tool_ok": true,
+          "final_ok": true,
+          "called": [
+            "get_weather",
+            "calculate"
+          ],
+          "final": "Here are the results:\n\n- **Weather in Tokyo:** 22°C\n- **Calculation (22 × 9 ÷ 5 + 32):** 71.6\n\nInterestingly, this calculation converts 22°C to Fahrenheit, which equals **71.6°F**!",
+          "elapsed_sec": 2.61,
+          "steps": 3,
+          "transcript": [
+            {
+              "role": "assistant",
+              "content": "I'll get the weather in Tokyo and perform the calculation for you.",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Tokyo\"}"
+                  },
+                  "id": "yODzuEUJLNSdmrnFLJ1pFKyxMevLaKVt"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "calculate",
+                    "arguments": "{\"expression\":\"22*9/5+32\"}"
+                  },
+                  "id": "sbgdASJcxlkZHM4Fgv48azFZgx0eHvbR"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "Here are the results:\n\n- **Weather in Tokyo:** 22°C\n- **Calculation (22 × 9 ÷ 5 + 32):** 71.6\n\nInterestingly, this calculation converts 22°C to Fahrenheit, which equals **71.6°F**!"
+            }
+          ]
+        },
+        {
+          "id": "multi-step",
+          "ok": true,
+          "tool_ok": true,
+          "final_ok": true,
+          "called": [
+            "get_weather",
+            "calculate"
+          ],
+          "final": "Here are the results:\n\n- **Weather in Tokyo**: 22°C\n- **Calculation (22 × 9 ÷ 5 + 32)**: 71.6\n\nThis calculation converts 22°C to Fahrenheit, which equals 71.6°F.",
+          "elapsed_sec": 1.96,
+          "steps": 2,
+          "transcript": [
+            {
+              "role": "assistant",
+              "content": "I'll get the weather in Tokyo and perform the calculation for you.",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Tokyo\"}"
+                  },
+                  "id": "uV9uTTdTovXOtotyu3SNlDN2nZqZ9HcY"
+                },
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "calculate",
+                    "arguments": "{\"expression\":\"22*9/5+32\"}"
+                  },
+                  "id": "Hi5J6LIjGgsFXXen8wON4Z7SPFZmom2L"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "Here are the results:\n\n- **Weather in Tokyo**: 22°C\n- **Calculation (22 × 9 ÷ 5 + 32)**: 71.6\n\nThis calculation converts 22°C to Fahrenheit, which equals 71.6°F."
+            }
+          ]
+        }
+      ],
+      "success": 5,
+      "total": 5,
+      "avg_steps": 2.2,
+      "avg_latency": 2.35
+    },
+    {
+      "scenario": {
+        "id": "error-recovery",
+        "prompt": "Get the weather in Atlantis. Use the tools.",
+        "tools": [
+          "get_weather"
+        ],
+        "final_any": [
+          "not found",
+          "unknown",
+          "couldn't",
+          "could not",
+          "no data",
+          "error"
+        ]
+      },
+      "runs": [
+        {
+          "id": "error-recovery",
+          "ok": true,
+          "tool_ok": true,
+          "final_ok": true,
+          "called": [
+            "get_weather"
+          ],
+          "final": "I attempted to retrieve the weather for Atlantis, but the tool returned an error indicating that the city was not found.\n\nThis is expected, as Atlantis is a legendary island first described by Plato and is not a real geographical location with current weather data.",
+          "elapsed_sec": 1.32,
+          "steps": 2,
+          "transcript": [
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Atlantis\"}"
+                  },
+                  "id": "pIxsRVVlAfpCTdEDCagDA5nYP9GVAfJP"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "I attempted to retrieve the weather for Atlantis, but the tool returned an error indicating that the city was not found.\n\nThis is expected, as Atlantis is a legendary island first described by Plato and is not a real geographical location with current weather data."
+            }
+          ]
+        },
+        {
+          "id": "error-recovery",
+          "ok": true,
+          "tool_ok": true,
+          "final_ok": true,
+          "called": [
+            "get_weather"
+          ],
+          "final": "I attempted to retrieve the weather for Atlantis, but the tool returned an error indicating that the city was not found.\n\nThis is expected, as Atlantis is a legendary city and does not exist in the real world.",
+          "elapsed_sec": 1.06,
+          "steps": 2,
+          "transcript": [
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Atlantis\"}"
+                  },
+                  "id": "MzoC0oEIwUB04r90DF7MAnTFjWJ38gwc"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "I attempted to retrieve the weather for Atlantis, but the tool returned an error indicating that the city was not found.\n\nThis is expected, as Atlantis is a legendary city and does not exist in the real world."
+            }
+          ]
+        },
+        {
+          "id": "error-recovery",
+          "ok": true,
+          "tool_ok": true,
+          "final_ok": true,
+          "called": [
+            "get_weather"
+          ],
+          "final": "I attempted to retrieve the weather for Atlantis, but the tool returned an error indicating that the city was not found.\n\nThis is likely because Atlantis is a legendary city and does not exist in the real world.",
+          "elapsed_sec": 1.22,
+          "steps": 2,
+          "transcript": [
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Atlantis\"}"
+                  },
+                  "id": "Eq8veCXeOlOanNv3tmzj4OoZXtylEOyC"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "I attempted to retrieve the weather for Atlantis, but the tool returned an error indicating that the city was not found.\n\nThis is likely because Atlantis is a legendary city and does not exist in the real world."
+            }
+          ]
+        },
+        {
+          "id": "error-recovery",
+          "ok": true,
+          "tool_ok": true,
+          "final_ok": true,
+          "called": [
+            "get_weather"
+          ],
+          "final": "I attempted to retrieve the weather for Atlantis, but the tool returned an error indicating that the city was not found.\n\nThis is expected, as Atlantis is a legendary city and does not exist in the real world. Consequently, there is no weather data available for it.",
+          "elapsed_sec": 0.9,
+          "steps": 2,
+          "transcript": [
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Atlantis\"}"
+                  },
+                  "id": "jUi5FWV6vFxwWiD3bCFJP38frdCcQXJK"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "I attempted to retrieve the weather for Atlantis, but the tool returned an error indicating that the city was not found.\n\nThis is expected, as Atlantis is a legendary city and does not exist in the real world. Consequently, there is no weather data available for it."
+            }
+          ]
+        },
+        {
+          "id": "error-recovery",
+          "ok": true,
+          "tool_ok": true,
+          "final_ok": true,
+          "called": [
+            "get_weather"
+          ],
+          "final": "I attempted to retrieve the weather for Atlantis, but the tool returned an error indicating that the city was not found.\n\nThis is expected, as Atlantis is a legendary city and does not exist in the real world. Consequently, there is no weather data available for it.",
+          "elapsed_sec": 0.82,
+          "steps": 2,
+          "transcript": [
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Atlantis\"}"
+                  },
+                  "id": "NQnIgZbQ1IkhRTpjYRBUlIJIfdOvm3PX"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "I attempted to retrieve the weather for Atlantis, but the tool returned an error indicating that the city was not found.\n\nThis is expected, as Atlantis is a legendary city and does not exist in the real world. Consequently, there is no weather data available for it."
+            }
+          ]
+        }
+      ],
+      "success": 5,
+      "total": 5,
+      "avg_steps": 2,
+      "avg_latency": 1.06
+    },
+    {
+      "scenario": {
+        "id": "search-tool",
+        "prompt": "Search the web for the capital of France, then answer.",
+        "tools": [
+          "search_web"
+        ],
+        "final_any": [
+          "Paris"
+        ]
+      },
+      "runs": [
+        {
+          "id": "search-tool",
+          "ok": true,
+          "tool_ok": true,
+          "final_ok": true,
+          "called": [
+            "search_web"
+          ],
+          "final": "The capital of France is **Paris**.",
+          "elapsed_sec": 0.51,
+          "steps": 2,
+          "transcript": [
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "search_web",
+                    "arguments": "{\"query\":\"capital of France\"}"
+                  },
+                  "id": "lw6PIAuPDd6kAvCWDTxNrvFRAWIHdqvW"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "The capital of France is **Paris**."
+            }
+          ]
+        },
+        {
+          "id": "search-tool",
+          "ok": true,
+          "tool_ok": true,
+          "final_ok": true,
+          "called": [
+            "search_web"
+          ],
+          "final": "The capital of France is **Paris**.",
+          "elapsed_sec": 0.45,
+          "steps": 2,
+          "transcript": [
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "search_web",
+                    "arguments": "{\"query\":\"capital of France\"}"
+                  },
+                  "id": "62H8uPN3bWPZ6HpsmuZJgCZkn6Jtai7T"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "The capital of France is **Paris**."
+            }
+          ]
+        },
+        {
+          "id": "search-tool",
+          "ok": true,
+          "tool_ok": true,
+          "final_ok": true,
+          "called": [
+            "search_web"
+          ],
+          "final": "The capital of France is **Paris**.",
+          "elapsed_sec": 0.45,
+          "steps": 2,
+          "transcript": [
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "search_web",
+                    "arguments": "{\"query\":\"capital of France\"}"
+                  },
+                  "id": "KQO0p1pA8lP0eE2jQ8swD6ZF8t8zVchM"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "The capital of France is **Paris**."
+            }
+          ]
+        },
+        {
+          "id": "search-tool",
+          "ok": true,
+          "tool_ok": true,
+          "final_ok": true,
+          "called": [
+            "search_web"
+          ],
+          "final": "The capital of France is **Paris**.",
+          "elapsed_sec": 0.45,
+          "steps": 2,
+          "transcript": [
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "search_web",
+                    "arguments": "{\"query\":\"capital of France\"}"
+                  },
+                  "id": "AgcpwfnzsfcZvQq7KdBqKZF6wnFFdxfU"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "The capital of France is **Paris**."
+            }
+          ]
+        },
+        {
+          "id": "search-tool",
+          "ok": true,
+          "tool_ok": true,
+          "final_ok": true,
+          "called": [
+            "search_web"
+          ],
+          "final": "The capital of France is **Paris**.",
+          "elapsed_sec": 0.44,
+          "steps": 2,
+          "transcript": [
+            {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "search_web",
+                    "arguments": "{\"query\":\"capital of France\"}"
+                  },
+                  "id": "rgFpAGKTpWCqox6fyoEB1Q046ZjSS3jR"
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "The capital of France is **Paris**."
+            }
+          ]
+        }
+      ],
+      "success": 5,
+      "total": 5,
+      "avg_steps": 2,
+      "avg_latency": 0.46
+    }
+  ],
+  "environment": {
+    "os": "Microsoft Windows 11 Pro Education (10.0.26200)",
+    "python": "3.11.11",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900K",
+    "ram_gib": 127.8,
+    "cpu_cores": 24,
+    "cpu_threads": 32,
+    "motherboard": "Micro-Star International Co., Ltd. MEG Z790 ACE (MS-7D86)",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "gpu_driver": "616.92",
+    "gpu_name": "NVIDIA GeForce RTX 4090",
+    "vram_mib": 24564.0,
+    "gpu_power_limit_w": 450.0
+  }
+}

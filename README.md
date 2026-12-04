@@ -79,7 +79,7 @@ the exact commands to reproduce every number.
 | Prefix cache | **16.7?** warm prefill (927 ms ? 55 ms) |
 | Long output | 6,400 tok ? 109 tok/s ? no 8-gram loops |
 | Indonesian | 11/12 heuristic ? code-switch 1/2 |
-| Tool / JSON | **20/20** each ? 0.27 s / 0.29 s |
+| Tool calling | **30/30** deep ? JSON **20/20** |
 | Energy | **Rp 736 / 1M tok** ? GPU board only |
 | Strict SVG | landscape **6/6** in both modes |
 
@@ -98,6 +98,7 @@ Detailed artifacts:
 - [Long output](benchmarks/2026-12-04_long-output/report.md)
 - [Indonesian](benchmarks/2026-12-04_indonesian/report.md)
 - [Tool / JSON](benchmarks/2026-12-04_tool-json/report.md)
+- [Deep tool calling](benchmarks/2026-12-04_tool-calling/report.md)
 - [Energy](benchmarks/2026-12-04_energy/report.md)
 - [Chat traps report](benchmarks/2026-12-04_chat-traps-20/report.md)
 - [Machine spec (JSON)](benchmarks/specs.json)
@@ -479,8 +480,9 @@ No meaningful looping up to 6.4k tokens. All runs hit the output cap by design.
 
 ### Tool calling and JSON
 
-- Tool call: **20/20** ? median 0.27 s
+- Simple tool call: **20/20** ? median 0.27 s
 - JSON schema: **20/20** ? median 0.29 s
+- Deep tool calling: **30/30** across 6 scenarios ? single, parallel, calculator, multi-step, error recovery, and search. Avg 1.0?2.4 s per conversation.
 
 ### Energy and cost
 
@@ -540,6 +542,7 @@ python scripts/benchmark_prefix_cache.py --tag my-prefix
 python scripts/benchmark_long_output.py --tag my-long
 python scripts/benchmark_indonesian.py --tag my-id
 python scripts/benchmark_tool_json.py --tag my-tools
+python scripts/benchmark_tool_calling.py --tag my-tool-calling
 python scripts/benchmark_energy.py --tag my-energy
 
 # Machine spec snapshot
@@ -563,7 +566,8 @@ scripts/
   benchmark_prefix_cache.py   # cold vs warm prefill
   benchmark_long_output.py    # 2k/4k/6k stability
   benchmark_indonesian.py     # Indonesian register/slang
-  benchmark_tool_json.py      # tool calls + JSON schema
+  benchmark_tool_json.py      # simple tool calls + JSON schema
+  benchmark_tool_calling.py   # deep multi-tool orchestration
   benchmark_energy.py         # GPU energy and cost
   run_chat_traps.py           # chat-trap subtest runner
   collect_specs.ps1           # hardware/software spec collector
@@ -585,7 +589,8 @@ benchmarks/
   2026-12-04_prefix-cache/     # cold vs warm
   2026-12-04_long-output/      # 2k/4k/6k stability
   2026-12-04_indonesian/       # language smoke test
-  2026-12-04_tool-json/        # tool + JSON reliability
+  2026-12-04_tool-json/        # simple tool + JSON reliability
+  2026-12-04_tool-calling/     # deep multi-tool scenarios
   2026-12-04_energy/           # power and cost
 ```
 
