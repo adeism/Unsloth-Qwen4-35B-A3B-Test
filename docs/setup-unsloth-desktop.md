@@ -123,7 +123,9 @@ The Qwen4 chat template accepts `reasoning_effort` values `low`, `high`, and
 
 On the 20-trap suite on this machine, `low` was fastest and cheapest but missed
 one trap; `high` and `xhigh` both scored 20/20, with `high` using slightly fewer
-tokens. See the [reasoning effort report](../benchmarks/2026-12-04_reasoning-effort/report.md).
+tokens. Turning thinking off entirely scores 17/20 while using ~60% fewer
+tokens; see the [reasoning effort report](../benchmarks/2026-12-04_reasoning-effort/report.md)
+and [thinking off vs on report](../benchmarks/2026-12-04_thinking-off-vs-on/report.md).
 
 ## Reproducing on another machine
 

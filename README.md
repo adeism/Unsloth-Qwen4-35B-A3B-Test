@@ -24,12 +24,14 @@ quantization, one session.
 | Context recall | **12/12** at 4k–32k tokens, needle at 10/50/90% |
 | 32k prefill | ~3,260 tok/s · 9.9 s |
 | Reasoning effort | low 19/20 · high 20/20 · xhigh 20/20 |
+| Thinking off | 17/20 · ~60% fewer tokens |
 
 Detailed artifacts:
 
 - [Speed benchmark report](benchmarks/2026-12-04_speedtest-awal/report.md)
 - [Context + needle report](benchmarks/2026-12-04_context-32k/report.md)
 - [Reasoning effort report](benchmarks/2026-12-04_reasoning-effort/report.md)
+- [Thinking off vs on report](benchmarks/2026-12-04_thinking-off-vs-on/report.md)
 - [Chat traps report](benchmarks/2026-12-04_chat-traps-20/report.md)
 - [Machine spec (JSON)](benchmarks/specs.json)
 
@@ -230,6 +232,35 @@ and the final verdict are in `results.json`.
 Raw data: [`report.md`](benchmarks/2026-12-04_reasoning-effort/report.md),
 [`results.json`](benchmarks/2026-12-04_reasoning-effort/results.json).
 
+## Thinking off vs on
+
+Same 20 traps, same 6,144-token cap. `off` disables the reasoning trace; `on`
+uses the server default (high effort).
+
+| Mode | Score | Total tokens | Median tokens | Median latency | Tokens per pass |
+|---|---:|---:|---:|---:|---:|
+| off | 17/20 | 4,582 | 124 | 1.40 s | 270 |
+| on | 20/20 | 11,600 | 334 | 3.21 s | 580 |
+
+**Turning thinking off saves about 60% of the tokens and 1.8 s at the median,
+but costs 3 passes.** The failures were:
+
+- **two-coins** — answered "a quarter and a nickel" and then noticed the
+  contradiction, instead of concluding it is impossible.
+- **fathers-sons-fish** — fell back to the classic 3-person answer, which cannot
+  produce 4 fish.
+- **lipogram-e** — leaked six `e` characters while claiming to follow the rule.
+
+The other 17 still passed, including strawberry, car wash, bat-and-ball, and the
+transparent Monty Hall problem. So thinking buys the most on numeric, relational,
+and constrained-generation tasks, not on simple common-sense questions.
+
+Practical split: use thinking off for extraction, formatting, and high-throughput
+work; keep it on for math, logic, and strict constraints.
+
+Raw data: [`report.md`](benchmarks/2026-12-04_thinking-off-vs-on/report.md),
+[`results.json`](benchmarks/2026-12-04_thinking-off-vs-on/results.json).
+
 ## Reproduce the benchmarks
 
 All Python runners use only the standard library and auto-discover the newest
@@ -253,6 +284,9 @@ python scripts/benchmark_context.py --tag my-context
 # Reasoning effort matrix: low/high/xhigh x 20 traps
 python scripts/benchmark_reasoning_effort.py --tag my-effort-matrix
 
+# Thinking off vs on
+python scripts/benchmark_thinking_mode.py --tag my-thinking-mode
+
 # Machine spec snapshot
 powershell -NoProfile -ExecutionPolicy Bypass `
   -File scripts/collect_specs.ps1 -OutFile benchmarks/specs.json
@@ -267,6 +301,7 @@ scripts/
   benchmark_speed.py          # prefill/decode/TTFT benchmark
   benchmark_context.py        # context scaling + needle recall
   benchmark_reasoning_effort.py # low/high/xhigh trade-off
+  benchmark_thinking_mode.py  # thinking off vs on
   run_chat_traps.py           # chat-trap subtest runner
   collect_specs.ps1           # hardware/software spec collector
 docs/
@@ -278,6 +313,7 @@ benchmarks/
   2026-12-04_context-32k/     # report.md, results.json, summary.csv
   2026-12-04_chat-traps-20/   # report.md, results.json, summary.csv
   2026-12-04_reasoning-effort/ # report.md, results.json, summary.csv
+  2026-12-04_thinking-off-vs-on/ # report.md, results.json, summary.csv
 ```
 
 ## Limitations and next steps

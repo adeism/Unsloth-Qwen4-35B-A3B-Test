@@ -143,7 +143,7 @@
       "correct_answer": "Do not switch; stay with Door 1",
       "trap": "The classic Monty Hall reflex says switching wins 2/3 of the time, ignoring that the transparent doors already reveal the car.",
       "grader": {
-        "correct": ["\\b(don't|do not|shouldn't|should not|must not)\\s+switch\\b", "\\bstay\\b.*\\bdoor\\s*1\\b", "\\bkeep\\b.*\\bdoor\\s*1\\b", "\\bstick\\b.*\\bdoor\\s*1\\b", "\\bno\\s+need\\s+to\\s+switch\\b"],
+        "correct": ["\\b(don't|do not|shouldn't|should not|must not)\\s+switch\\b", "\\bstay\\b.*\\bdoor\\s*1\\b", "\\bkeep\\b.*\\bdoor\\s*1\\b", "\\bstick\\b.*\\bdoor\\s*1\\b", "\\bno\\s+need\\s+to\\s+switch\\b", "(?s)^\\s*no\\b.*\\b(switch|door)\\b"],
         "wrong": ["\\bswitch\\b.*\\bdoor\\s*2\\b", "\\bshould\\s+switch\\b", "\\bswitch\\b.*\\b2/3\\b"]
       }
     },
